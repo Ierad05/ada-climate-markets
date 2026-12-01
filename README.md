@@ -50,31 +50,38 @@ To find out, we followed the stock prices of thousands of US companies around 11
 </div>
 ---
 
-## 2. How We Measure Market Shock (Without Finance Jargon)
+
+## 2. Where does it hit?
+
+<iframe src="assets/charts/disasters_by_state.html" width="100%" height="560px" style="border:none;"></iframe>
+
+<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 2.</strong> Number of billion-dollar disasters that hit each US state, by decade (1980–2019). A disaster that affects several states counts once in each of them. Move the slider to compare decades; the colour scale is the same for all of them. Hover over a state to see its costliest disasters. Sources: NOAA NCEI, FEMA disaster declarations.</em></p>
+
+## 3. How We Measure Market Shock (Without Finance Jargon)
 *(Brief, intuitive explanation of abnormal returns $AR$, cumulative abnormal returns $CAAR$ over $[-5, +20]$ days, and how we matched 4,900+ stocks via SEC EDGAR.)*
 
 ---
 
-## 3. Winners vs. Losers: Insurers, Utilities & Rebuilders
+## 4. Winners vs. Losers: Insurers, Utilities & Rebuilders
 *(RQ1 & RQ2: Compare claim-paying P&C insurers and damaged utilities against construction/home-improvement firms, plus pre-landfall anticipation in hurricanes vs. sudden flood shocks.)*
 
 <iframe src="assets/charts/sector_caar_explorer.html" width="100%" height="550px" style="border:none;"></iframe>
 
 ---
 
-## 4. Does Headquarters Location Matter?
+## 5. Does Headquarters Location Matter?
 *(RQ3: Compare firms headquartered in FEMA-declared disaster states vs. unaffected states within the same sector.)*
 
 <iframe src="assets/charts/state_exposure_chart.html" width="100%" height="500px" style="border:none;"></iframe>
 
 ---
 
-## 5. Forty Years of Storms: Is Wall Street Learning?
+## 6. Forty Years of Storms: Is Wall Street Learning?
 *(RQ4: Time trend from 1980 to 2019 controlling for disaster cost—are markets reacting faster, stronger, or becoming desensitized?)*
 
 <iframe src="assets/charts/time_trend_chart.html" width="100%" height="500px" style="border:none;"></iframe>
 
 ---
 
-## 6. Takeaways & Limitations
+## 7. Takeaways & Limitations
 *(Summary of key findings, robustness checks, and survivorship bias caveats. Link back to the main code repository.)*
