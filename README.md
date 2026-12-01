@@ -7,8 +7,7 @@
 ## 1. The Hook: When a Billion-Dollar Storm Hits the Coast
 *(Ines: Intro narrative setting up the 118 NOAA billion-dollar disasters from 1980–2019 and the core question—does Wall Street react when physical climate risk strikes?)*
 
-<iframe src="assets/charts/us_disaster_map.html" width="100%" height="550px" style="border:none;"></iframe>
-
+<iframe src="assets/charts/disasters_over_time.html" width="100%" height="660px" style="border:none;"></iframe>
 ---
 
 ## 2. How We Measure Market Shock (Without Finance Jargon)
