@@ -1,9 +1,7 @@
 theme: jekyll-theme-minimal
-title: ADA Template Website
-description: A template website for ADA
-show_downloads: True
+title: Wall Street vs. Extreme Weather
+description: Do US stock markets price in billion-dollar climate disasters? (EPFL CS-401 ADA Project, Group 19)
+show_downloads: False
 navigation:
-  - title: Home
-    url: /
-  - title: Example
-    url: example
+- title: Story
+  url: /
