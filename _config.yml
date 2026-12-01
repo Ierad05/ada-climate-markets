@@ -5,3 +5,5 @@ show_downloads: False
 navigation:
 - title: Story
   url: /
+plugins:
+  - jekyll-readme-index
