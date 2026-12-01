@@ -1,119 +1,41 @@
-Text can be **bold** , _italic_, or ~~strikethrough~~.
+# Wall Street vs. Extreme Weather
+*Do US stock markets price in billion-dollar climate disasters?*  
+**EPFL CS-401 Applied Data Analysis • Group 19**
 
-[Link to another page](./another-page.html).
+---
 
-There should be whitespace between paragraphs.
+## 1. The Hook: When a Billion-Dollar Storm Hits the Coast
+*(Ines: Intro narrative setting up the 118 NOAA billion-dollar disasters from 1980–2019 and the core question—does Wall Street react when physical climate risk strikes?)*
 
-There should be whitespace between paragraphs. We recommend including a README, or a file with information about your project.
+<iframe src="assets/charts/us_disaster_map.html" width="100%" height="550px" style="border:none;"></iframe>
 
-# Header 1
+---
 
-This is a normal paragraph following a header. GitHub is a code hosting platform for version control and collaboration. It lets you and others work together on projects from anywhere.
+## 2. How We Measure Market Shock (Without Finance Jargon)
+*(Brief, intuitive explanation of abnormal returns $AR$, cumulative abnormal returns $CAAR$ over $[-5, +20]$ days, and how we matched 4,900+ stocks via SEC EDGAR.)*
 
-## Header 2
+---
 
-> This is a blockquote following a header.
->
-> When something is important enough, you do it even if the odds are not in your favor.
+## 3. Winners vs. Losers: Insurers, Utilities & Rebuilders
+*(RQ1 & RQ2: Compare claim-paying P&C insurers and damaged utilities against construction/home-improvement firms, plus pre-landfall anticipation in hurricanes vs. sudden flood shocks.)*
 
-### Header 3
+<iframe src="assets/charts/sector_caar_explorer.html" width="100%" height="550px" style="border:none;"></iframe>
 
-```js
-// Javascript code with syntax highlighting.
-var fun = function lang(l) {
-  dateformat.i18n = require('./lang/' + l)
-  return true;
-}
-```
+---
 
-```ruby
-# Ruby code with syntax highlighting
-GitHubPages::Dependencies.gems.each do |gem, version|
-  s.add_dependency(gem, "= #{version}")
-end
-```
+## 4. Does Headquarters Location Matter?
+*(RQ3: Compare firms headquartered in FEMA-declared disaster states vs. unaffected states within the same sector.)*
 
-#### Header 4
+<iframe src="assets/charts/state_exposure_chart.html" width="100%" height="500px" style="border:none;"></iframe>
 
-*   This is an unordered list following a header.
-*   This is an unordered list following a header.
-*   This is an unordered list following a header.
+---
 
-##### Header 5
+## 5. Forty Years of Storms: Is Wall Street Learning?
+*(RQ4: Time trend from 1980 to 2019 controlling for disaster cost—are markets reacting faster, stronger, or becoming desensitized?)*
 
-1.  This is an ordered list following a header.
-2.  This is an ordered list following a header.
-3.  This is an ordered list following a header.
+<iframe src="assets/charts/time_trend_chart.html" width="100%" height="500px" style="border:none;"></iframe>
 
-###### Header 6
+---
 
-| head1        | head two          | three |
-|:-------------|:------------------|:------|
-| ok           | good swedish fish | nice  |
-| out of stock | good and plenty   | nice  |
-| ok           | good `oreos`      | hmm   |
-| ok           | good `zoute` drop | yumm  |
-
-### There's a horizontal rule below this.
-
-* * *
-
-### Here is an unordered list:
-
-*   Item foo
-*   Item bar
-*   Item baz
-*   Item zip
-
-### And an ordered list:
-
-1.  Item one
-1.  Item two
-1.  Item three
-1.  Item four
-
-### And a nested list:
-
-- level 1 item
-  - level 2 item
-  - level 2 item
-    - level 3 item
-    - level 3 item
-- level 1 item
-  - level 2 item
-  - level 2 item
-  - level 2 item
-- level 1 item
-  - level 2 item
-  - level 2 item
-- level 1 item
-
-### Small image
-
-![Octocat](https://github.githubassets.com/images/icons/emoji/octocat.png)
-
-### Large image
-
-![Branching](https://guides.github.com/activities/hello-world/branching.png)
-
-
-### Definition lists can be used with HTML syntax.
-
-<dl>
-<dt>Name</dt>
-<dd>Godzilla</dd>
-<dt>Born</dt>
-<dd>1952</dd>
-<dt>Birthplace</dt>
-<dd>Japan</dd>
-<dt>Color</dt>
-<dd>Green</dd>
-</dl>
-
-```
-Long, single-line code blocks should not wrap. They should horizontally scroll if they are too long. This line should be long enough to demonstrate this.
-```
-
-```
-The final element.
-```
+## 6. Takeaways & Limitations
+*(Summary of key findings, robustness checks, and survivorship bias caveats. Link back to the main code repository.)*
