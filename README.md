@@ -8,6 +8,8 @@
 *(Ines: Intro narrative setting up the 118 NOAA billion-dollar disasters from 1980–2019 and the core question—does Wall Street react when physical climate risk strikes?)*
 
 <iframe src="assets/charts/disasters_over_time.html" width="100%" height="660px" style="border:none;"></iframe>
+
+<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 1.</strong> Billion-dollar weather disasters in the United States, 1980–2024, by type (top) and their total cost in billion USD, CPI-adjusted (bottom). The three types we study are in colour. Hover over a bar to see the costliest disasters of that year; switch to "By decade" for the long-term trend. The two cost peaks are 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: NOAA NCEI.</em></p>
 ---
 
 ## 2. How We Measure Market Shock (Without Finance Jargon)
