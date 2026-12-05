@@ -1,3 +1,7 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
 
 <div id="hero">
   <div class="hero-content">
@@ -9,9 +13,13 @@
   <div class="hero-arrow" onclick="enterSite()">⌄</div>
 </div>
 <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
 <style>
   html { scroll-behavior: smooth; }
   body { overflow-x: hidden; }
+  body, p, li { font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.7; color: #333; }
+  h1, h2, h3, h4 { font-family: 'Anton', serif; color: #111; }
+  strong, b { font-weight: 700; }
   #hero {
     position: relative;
     width: 100vw; height: 100vh;
@@ -46,9 +54,6 @@
     cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s;
   }
   #back-to-top.visible { opacity: 1; visibility: visible; }
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Source+Sans+3:wght@300;400;600&display=swap');
-  body, p, li { font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.7; color: #333; }
-  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #111; }
   @media (min-width: 961px) {
     header { display: none; }
     .wrapper { width: 90%; max-width: 1100px; margin: 0 auto; }
@@ -57,18 +62,36 @@
   }
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.4s ease, transform 0.4s ease; }
   .reveal.visible { opacity: 1; transform: none; }
-  section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; }
-    section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; border-bottom: none; }
+  section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; border-bottom: none; }
   section h2::after { content: ""; display: block; width: 60px; height: 3px; background: #d64545; margin: 0.4em auto 0; }
-    .chart-toggle { margin: 2em 0; }
+  .chart-toggle { margin: 2em 0; }
   .chart-toggle summary { list-style: none; cursor: pointer; text-align: center; font-weight: 600; letter-spacing: 0.05em; padding: 1em 2em; border: 2px solid #222; border-radius: 40px; max-width: 420px; margin: 0 auto; transition: background 0.3s, color 0.3s; }
-  .chart-toggle summary::-webkit-details-marker { display: none; }
+  .chart-toggle summary { list-style: none; cursor: pointer; text-align: center; font-weight: 600; letter-spacing: 0.05em; padding: 1em 2em; border: 2px solid #2a78d6; border-radius: 6px; background: #2a78d6; color: #fff; max-width: 420px; margin: 0 auto; transition: background 0.3s, border-color 0.3s; }
   .chart-toggle summary:hover { background: #222; color: #fff; }
-  .chart-toggle[open] summary { margin-bottom: 1.5em; background: #222; color: #fff; }
-    .big-question { font-family: 'Playfair Display', serif; font-size: 2.0em; font-weight: 800; text-align: center; line-height: 1.2; color: #111; margin: 1.5em 0 0.3em; }
+  .chart-toggle summary:hover { background: #1d5fae; border-color: #1d5fae; }
+  .chart-toggle[open] summary { margin-bottom: 1.5em; background: #1d5fae; border-color: #1d5fae; }
   .big-question-sub { text-align: center; font-style: italic; color: #777; font-size: 1.4em; margin-bottom: 2em; }
   .questions { text-align: center; margin: 2.5em auto; max-width: 700px; }
   .q { font-size: 1.2em; font-weight: 600; line-height: 1.4; margin: 1.6em 0; }
+  .cards-hint { text-align: center; color: #888; font-style: italic; font-size: 0.95em; }
+  .suspects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5em; margin: 1.5em 0 3em; }
+  .suspect { height: 300px; perspective: 1000px; cursor: pointer; }
+  .suspect-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+  .suspect.flipped .suspect-inner { transform: rotateY(180deg); }
+  .suspect-front, .suspect-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid #222; border-radius: 12px; padding: 1.5em; box-sizing: border-box; background: #fff; }
+  .suspect-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; transition: box-shadow 0.3s; }
+  .suspect:hover .suspect-front { box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+  .suspect-back { transform: rotateY(180deg); background: #222; color: #fff; }
+  .suspect-back .suspect-name { color: #fff; font-size: 1.3em; margin-bottom: 0.6em; }
+  .suspect-back strong { color: #fff; }
+  .suspect-icon { font-size: 3.5em; }
+  .suspect-name { font-family: 'Caveat', cursive; font-size: 2.2em; font-weight: 700; }
+  .suspect-tag { padding: 0.3em 1em; border-radius: 20px; font-size: 0.75em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+  .tag-pays { background: #111; }
+  .tag-gets { background: #111; }
+  .tag-both { background: #111; }
+  .suspect-line { font-family: 'Caveat', cursive; font-size: 1.35em; line-height: 1.3; }
+  .suspect-back .suspect-name { font-size: 1.9em; }
 </style>
 <script>
   (function () {
@@ -92,10 +115,6 @@
 
 ---
 
-
-<style>
-
-</style>
 
 
 ## Prologue: the day New Orleans drowned
@@ -134,6 +153,20 @@ Katrina was not an exception. Between 1980 and 2024, the United States was hit b
 
 In the 1980s, a billion-dollar disaster struck the US about three times a year. In the 2020s, it is more than twenty. Every one of them sends a bill worth billions. And every bill has to be paid by someone. Insurers pay the claims. Power companies rebuild their lines. Families lose their homes.
 
+
+
+
+
+## Where does it hit?
+To follow the money, we first need to follow the climate disasters. Where do they hit, and has that changed over forty years? Here is every billion-dollar disaster in the United States, decade by decade, from 1980 to 2019.
+
+
+<iframe src="assets/charts/disasters_by_state.html" width="100%" height="560px" style="border:none;"></iframe>
+
+<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 2.</strong> Number of billion-dollar disasters that hit each US state, by decade (1980–2019). A disaster that affects several states counts once in each of them. Move the slider to compare decades; the colour scale is the same for all of them. Hover over a state to see its costliest disasters. Sources: NOAA NCEI, FEMA disaster declarations.</em></p>
+
+
+
 So here is our (uncomfortable) research question:
 
 <div class="questions">
@@ -145,7 +178,47 @@ So here is our (uncomfortable) research question:
 
 
 
-To find out, we followed the stock prices of thousands of US companies around 118 hurricanes, floods and severe storms between 1980 and 2019. For each disaster, we asked a simple question: did these companies do better or worse than the market would have predicted, and did it depend on what they do and where they are?
+To find out, we followed the stock prices of thousands of US companies around 118 hurricanes, floods and severe storms between 1980 and 2019. For each disaster, we asked a simple question: did these companies do better or worse than the market would have predicted, and did it depend on what they do and where they are? With the help of good datascientists, we found two suspects that may use climate disaster as source of money. 
+
+
+<p class="cards-hint">Click on a suspect to open their file.</p>
+<div class="suspects">
+  <div class="suspect" onclick="this.classList.toggle('flipped')">
+    <div class="suspect-inner">
+      <div class="suspect-front">
+        <div class="suspect-icon"></div>
+        <div class="suspect-name">The Financial Insurers</div>
+        <div class="suspect-tag tag-pays">Pays</div>
+      </div>
+      <div class="suspect-back">
+        <div class="suspect-name">The Financial Insurers</div>
+        <div class="suspect-line"><strong>Who:</strong> Travelers, W.R Berkley Corporation, Prudential Financial... </div>
+        <div class="suspect-line"><strong>Role:</strong> pay the claims of homeowners and businesses after the disaster.</div>
+        <div class="suspect-line"><strong>Hypothesis:</strong> their stock should fall when a climate disaster hits.</div>
+      </div>
+    </div>
+  </div>
+  <div class="suspect" onclick="this.classList.toggle('flipped')">
+    <div class="suspect-inner">
+      <div class="suspect-front">
+        <div class="suspect-icon"></div>
+        <div class="suspect-name">The Utilities</div>
+        <div class="suspect-tag tag-both">Pays… then recovers?</div>
+      </div>
+      <div class="suspect-back">
+        <div class="suspect-name">The Utilities</div>
+        <div class="suspect-line"><strong>Who:</strong> electricity, gas and water companies.</div>
+        <div class="suspect-line"><strong>Role:</strong> rebuild damaged lines and plants, often passing the costs on to customers later.</div>
+        <div class="suspect-line"><strong>Hypothesis:</strong> losers at first, maybe winners in the end.</div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+
+
+
 
 # Before we start: what's your guess?
 
@@ -171,11 +244,7 @@ To find out, we followed the stock prices of thousands of US companies around 11
 ---
 
 
-## 2. Where does it hit?
 
-<iframe src="assets/charts/disasters_by_state.html" width="100%" height="560px" style="border:none;"></iframe>
-
-<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 2.</strong> Number of billion-dollar disasters that hit each US state, by decade (1980–2019). A disaster that affects several states counts once in each of them. Move the slider to compare decades; the colour scale is the same for all of them. Hover over a state to see its costliest disasters. Sources: NOAA NCEI, FEMA disaster declarations.</em></p>
 
 ## 3. How We Measure Market Shock (Without Finance Jargon)
 *(Brief, intuitive explanation of abnormal returns $AR$, cumulative abnormal returns $CAAR$ over $[-5, +20]$ days, and how we matched 4,900+ stocks via SEC EDGAR.)*
