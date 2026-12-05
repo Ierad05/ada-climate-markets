@@ -1,29 +1,149 @@
-# Wall Street vs. Extreme Weather
-*Do US stock markets price in billion-dollar climate disasters?*  
-**EPFL CS-401 Applied Data Analysis • Group 19**
+
+<div id="hero">
+  <div class="hero-content">
+    <p class="hero-kicker">EPFL CS-401 Applied Data Analysis · Group 19</p>
+    <h1 class="hero-title">Wall Street vs. Extreme Weather</h1>
+    <p class="hero-question">Do US stock markets price in billion-dollar climate disasters?</p>
+    <button class="hero-button" onclick="enterSite()">Get started</button>
+  </div>
+  <div class="hero-arrow" onclick="enterSite()">⌄</div>
+</div>
+<button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+<style>
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
+  #hero {
+    position: relative;
+    width: 100vw; height: 100vh;
+    margin-left: calc(50% - 50vw);
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.2) 100%),
+                url("assets/img/hero.jpg") center / cover no-repeat;
+    display: flex; align-items: center;
+    padding: 0 8vw; box-sizing: border-box;
+    margin-bottom: 3em;
+  }
+  .hero-content { max-width: 650px; color: #fff; }
+  .hero-kicker { font-size: 0.95em; letter-spacing: 0.15em; text-transform: uppercase; color: #ccc; margin: 0 0 1em; }
+  #hero .hero-title { font-size: clamp(2.5em, 6vw, 4.5em); line-height: 1.05; color: #fff; margin: 0 0 0.4em; border: none; }
+  .hero-question { font-size: clamp(1.2em, 2.2vw, 1.8em); font-weight: 300; color: #eee; margin: 0 0 2.5em; }
+  .hero-button {
+    background: transparent; color: #fff;
+    border: 1.5px solid #fff; border-radius: 40px;
+    padding: 1em 3em; font-size: 0.9em; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s, color 0.3s;
+  }
+  .hero-button:hover { background: #fff; color: #000; }
+  .hero-arrow {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    color: #fff; font-size: 2.5em; cursor: pointer; opacity: 0.7;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
+  #back-to-top {
+    position: fixed; bottom: 25px; right: 25px; z-index: 1000;
+    width: 45px; height: 45px; border-radius: 50%;
+    border: none; background: rgba(0,0,0,0.6); color: #fff; font-size: 1.3em;
+    cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s;
+  }
+  #back-to-top.visible { opacity: 1; visibility: visible; }
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Source+Sans+3:wght@300;400;600&display=swap');
+  body, p, li { font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.7; color: #333; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: #111; }
+  @media (min-width: 961px) {
+    header { display: none; }
+    .wrapper { width: 90%; max-width: 1100px; margin: 0 auto; }
+    section { width: 100%; float: none; }
+    footer { width: 100%; float: none; position: static; }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.4s ease, transform 0.4s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; }
+    section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; border-bottom: none; }
+  section h2::after { content: ""; display: block; width: 60px; height: 3px; background: #d64545; margin: 0.4em auto 0; }
+    .chart-toggle { margin: 2em 0; }
+  .chart-toggle summary { list-style: none; cursor: pointer; text-align: center; font-weight: 600; letter-spacing: 0.05em; padding: 1em 2em; border: 2px solid #222; border-radius: 40px; max-width: 420px; margin: 0 auto; transition: background 0.3s, color 0.3s; }
+  .chart-toggle summary::-webkit-details-marker { display: none; }
+  .chart-toggle summary:hover { background: #222; color: #fff; }
+  .chart-toggle[open] summary { margin-bottom: 1.5em; background: #222; color: #fff; }
+    .big-question { font-family: 'Playfair Display', serif; font-size: 2.0em; font-weight: 800; text-align: center; line-height: 1.2; color: #111; margin: 1.5em 0 0.3em; }
+  .big-question-sub { text-align: center; font-style: italic; color: #777; font-size: 1.4em; margin-bottom: 2em; }
+  .questions { text-align: center; margin: 2.5em auto; max-width: 700px; }
+  .q { font-size: 1.2em; font-weight: 600; line-height: 1.4; margin: 1.6em 0; }
+</style>
+<script>
+  (function () {
+    var hero = document.getElementById("hero");
+    document.body.prepend(hero);
+    var cs = getComputedStyle(document.body);
+    hero.style.marginTop = -(parseFloat(cs.paddingTop) + parseFloat(cs.marginTop)) + "px";
+    var btn = document.getElementById("back-to-top");
+    window.addEventListener("scroll", function () {
+      btn.classList.toggle("visible", window.scrollY > window.innerHeight * 0.8);
+    });
+  })();
+  function enterSite() {
+    var hero = document.getElementById("hero");
+    window.scrollTo({ top: hero.offsetTop + hero.offsetHeight, behavior: "smooth" });
+  }
+</script>
+
+
+
 
 ---
 
-## 1. Does Wall Street see the storm coming?
 
-<p style="font-size:1.15em; color:#555;"><em>Do stock markets react to extreme climate disasters?</em></p>
+<style>
 
-<!-- TODO: add a photo of the Katrina damage (public-domain NOAA image), e.g.
-<img src="assets/img/katrina.jpg" alt="Flooded New Orleans after Hurricane Katrina" width="100%">
-<p style="font-size:0.85em; color:#777;">New Orleans after Hurricane Katrina, 2005. Credit: NOAA.</p>
--->
+</style>
 
-On the morning of 29 August 2005, Hurricane Katrina hits the coast of Louisiana. Within hours, levees fail and New Orleans floods. A thousand miles away, on Wall Street, trading goes on as usual. Somewhere in those stock prices are the companies that will have to pay for this.
+
+## Prologue: the day New Orleans drowned
+
+
+**Thursday, 25 August 2005.** A hurricane named Katrina crosses southern Florida. On Wall Street, it's an ordinary Thursday.
+
+**Monday, 29 August.** Katrina makes landfall in Louisiana. Within hours, the levees protecting New Orleans give way. Within days, most of the city is under water.
+
+It will become the costliest disaster in modern US history: around $200 billion in today's dollars.
+
+And on Wall Street? Trading goes on. The market barely blinks.
+
+A city drowns, and the market looks away. Or does it? Somewhere in those stock prices are the companies that will pay for this, and maybe some that will profit from it. Let's look closer.
+
+<details class="chart-toggle">
+<summary>See what happened </summary>
+<iframe src="assets/charts/katrina_prologue.html" width="100%" height="520px" style="border:none;"></iframe>
+</details>
+
+
+Utilities were already climbing before the storm reached the coast. Insurers, who would have to pay the claims, slid for two weeks before recovering. The market did see Katrina. It just didn't panic. 
+
+<p class="big-question">So who really profits from the storm?</p>
+<p class="big-question-sub">That is what we set out to investigate.</p>
+
+
+
+## The bill keeps growing
+
+Katrina was not an exception. Between 1980 and 2024, the United States was hit by 403 weather disasters that each cost more than a billion dollars, and they come more and more often.
 
 <iframe src="assets/charts/disasters_over_time.html" width="100%" height="660px" style="border:none;"></iframe>
 
-<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 1.</strong> Billion-dollar weather disasters in the United States, 1980–2024, by type (top) and their total cost in billion USD, CPI-adjusted (bottom). The three types we study are in colour. Hover over a bar to see the costliest disasters of that year; switch to "By decade" for the long-term trend. The two cost peaks are 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: NOAA NCEI.</em></p>
+<p style="font-size:0.9em; color:#555; margin-top:-0.5em;"><em><strong>Figure 2.</strong> Billion-dollar weather disasters in the United States, 1980–2024. The three types we study are in colour. Hover over a bar to see the costliest disasters of that year. Source: NOAA NCEI.</em></p>
 
-Katrina was not an exception. Between 1980 and 2024, the United States was hit by 403 weather disasters that each cost more than a billion dollars, and they come more and more often. Someone always pays the bill. Insurers cover the claims. Utilities rebuild their power lines. And some may even profit: someone has to sell the building materials and rebuild the roofs.
+In the 1980s, a billion-dollar disaster struck the US about three times a year. In the 2020s, it is more than twenty. Every one of them sends a bill worth billions. And every bill has to be paid by someone. Insurers pay the claims. Power companies rebuild their lines. Families lose their homes.
 
-So here is our question:
+So here is our (uncomfortable) research question:
 
-<p style="font-size:1.2em; text-align:center; margin:1.2em 0;"><strong>Does Wall Street "see" climate disasters, and does it see them better today than forty years ago?</strong></p>
+<div class="questions">
+  <div class="q">Is someone also getting richer? A trader betting against insurers the moment a storm forms? An investor who knows which firms will win the rebuilding?</div>
+</div>
+
+
+## Act I : The Suspects
+
+
 
 To find out, we followed the stock prices of thousands of US companies around 118 hurricanes, floods and severe storms between 1980 and 2019. For each disaster, we asked a simple question: did these companies do better or worse than the market would have predicted, and did it depend on what they do and where they are?
 
@@ -85,3 +205,19 @@ To find out, we followed the stock prices of thousands of US companies around 11
 
 ## 7. Takeaways & Limitations
 *(Summary of key findings, robustness checks, and survivorship bias caveats. Link back to the main code repository.)*
+
+
+
+
+<script>
+  var revealItems = document.querySelectorAll("section p, section h2, section h3, section iframe, section blockquote, section img, .wx-grid");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.target.classList.toggle("visible", e.isIntersecting); });
+  }, { threshold: 0.15 });
+  revealItems.forEach(function (el) { if (!el.closest("#hero")) { el.classList.add("reveal"); observer.observe(el); } });
+    document.querySelectorAll(".chart-toggle").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) { var f = d.querySelector("iframe"); if (f) f.src = f.src; }
+    });
+  });
+</script>

@@ -1,0 +1,7 @@
+{% case include.type %}{% when "sun" %}{% assign icon = "☀️" %}{% when "partly" %}{% assign icon = "🌤️" %}{% when "cloudy" %}{% assign icon = "☁️" %}{% when "rain" %}{% assign icon = "🌦️" %}{% when "storm" %}{% assign icon = "⛈️" %}{% else %}{% assign icon = "🌫️" %}{% endcase %}
+<div class="wx-card wx-{{ include.type }}">
+  <div class="wx-header"><span class="wx-sector">{{ include.sector }}</span><span class="wx-event">after {{ include.event }}</span></div>
+  <div class="wx-main"><span class="wx-icon">{{ icon }}</span><span class="wx-temp">{{ include.caar }}</span></div>
+  <div class="wx-forecast">{{ include.forecast }}</div>
+  <div class="wx-note">{{ include.note }}</div>
+</div>
