@@ -92,6 +92,26 @@
   .tag-both { background: #111; }
   .suspect-line { font-family: 'Caveat', cursive; font-size: 1.35em; line-height: 1.3; }
   .suspect-back .suspect-name { font-size: 1.9em; }
+  .kit-box { position: relative; margin: 3em 0; padding: 0.5em 2em 1.5em 4.5em; border: none; border-radius: 3px; color: #1f2a44; font-family: 'Caveat', cursive; background-color: #fdf8ec; background-image: linear-gradient(90deg, transparent 3.2em, #e8a0a0 3.2em, #e8a0a0 3.35em, transparent 3.35em), repeating-linear-gradient(transparent, transparent 1.95em, #d6e2ef 1.95em, #d6e2ef 2em); box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 10px 25px rgba(0,0,0,0.1); transform: rotate(-0.4deg); }
+  .kit-box::before { content: ""; position: absolute; top: -14px; left: 50%; width: 130px; height: 30px; transform: translateX(-50%) rotate(2deg); background: rgba(235, 220, 170, 0.75); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .kit-box summary { list-style: none; cursor: pointer; }
+  .kit-box summary::-webkit-details-marker { display: none; }
+  .kit-box > summary { padding: 0.8em 0 0.4em; font-size: 2em; font-weight: 700; color: #1f2a44; }
+  .kit-box > summary::after { content: "＋"; float: right; font-size: 0.7em; color: #b33; }
+  .kit-box[open] > summary::after { content: "－"; }
+  .kit-content, .kit-content p { font-family: 'Caveat', cursive; font-size: 1.45em; line-height: 1.38; color: #1f2a44; }
+  .kit-content strong { color: #b33; }
+  .kit-item { border-bottom: 1px dashed #b9c6d6; }
+  .kit-item > summary { padding: 0.4em 0; font-size: 1.15em; font-weight: 700; }
+  .kit-item > summary::after { content: "▾"; float: right; color: #b33; transition: transform 0.3s; }
+  .kit-item[open] > summary::after { transform: rotate(180deg); }
+  .kit-item p { font-size: 1em; margin: 0 0 0.8em; }
+  .kit-excluded > summary { color: #8a8f99; text-decoration: line-through; text-decoration-color: #b33; }
+  .kit-box + .kit-box { margin-top: -3em; border-top: 2px dashed #c9b98f; border-radius: 0 0 3px 3px; }
+  .kit-box + .kit-box::before { display: none; }
+  .assignment { text-align: center; max-width: 650px; margin: 2em auto 3em; }
+  .assignment p { font-family: 'Caveat', cursive; font-size: 1.6em; line-height: 1.35; color: #1f2a44; }
+  .assignment-stamp { display: inline-block; font-family: 'Courier New', monospace; font-weight: 700; font-size: 1.1em; letter-spacing: 0.2em; text-transform: uppercase; color: #b33; border: 3px solid #b33; padding: 0.3em 1em; transform: rotate(-4deg); opacity: 0.85; margin-bottom: 0.8em; }
 </style>
 <script>
   (function () {
@@ -170,15 +190,76 @@ To follow the money, we first need to follow the climate disasters. Where do the
 So here is our (uncomfortable) research question:
 
 <div class="questions">
-  <div class="q">Is someone also getting richer? A trader betting against insurers the moment a storm forms? An investor who knows which firms will win the rebuilding?</div>
+  <div class="q">Is someone also getting richer? A trader betting against insurers the moment a storm forms? An investor who knows which firms will win the rebuilding?<br></div>
 </div>
 
 
-## Act I : The Suspects
+<div class="assignment">
+  <div class="assignment-stamp">Case assigned</div>
+  <p><br>We can't crack this case alone. So, detective, the file is yours. Forty years of storms, thousands of companies, billions of dollars. Somewhere in there, someone is making money.<br> <strong>Your job is to find out who.</strong></p>
+</div>
+
+## Act I. Forensic Kit
+
+All investigators must have the basic skills needed to conduct the investigation as effectively as possible. 
+
+
+<details class="kit-box">
+<summary>Exhibit A — What counts as a "climate disaster"?</summary>
+<div class="kit-content">
+<p>We use the <strong>NOAA Billion-Dollar Disasters</strong> database: every US weather event since 1980 whose total damage exceeded <strong>one billion dollars</strong> (adjusted for inflation).</p>
+<p>Out of the seven types in the database, we keep only the three where the disaster has a clear <strong>"day 0"</strong>, the day it hits. That gives us <strong>116 events between 1980 and 2019</strong>.</p>
+<details class="kit-item">
+<summary>Tropical cyclones</summary>
+<p>Hurricanes and tropical storms, like Katrina (2005) or Harvey (2017). They are forecast days in advance, so markets have time to anticipate them.</p>
+</details>
+<details class="kit-item">
+<summary> Flooding</summary>
+<p>River and flash floods, often caused by days of heavy rain. Harder to predict than hurricanes, so the shock can be more sudden.</p>
+</details>
+<details class="kit-item">
+<summary>Severe storms</summary>
+<p>Tornadoes, hail and violent windstorms. The most frequent type, but each event is usually smaller and more local.</p>
+</details>
+<details class="kit-item kit-excluded">
+<summary>What we leave out</summary>
+<p>Droughts, wildfires, winter storms and freezes. They build up slowly over weeks or months, so there is no single day when the market can be expected to react.</p>
+</details>
+</div>
+</details>
+<details class="kit-box">
+<summary>Exhibit B — How do we know if the market reacted?</summary>
+<div class="kit-content">
+<p>Every day, a company's stock price goes up or down. To spot a reaction to a disaster, we need to separate the <strong>normal</strong> movements from the <strong>unusual</strong> ones.</p>
+<p>Our prices come from the <strong>Nasdaq Stock Market dataset</strong>: the daily prices of every stock (<strong>5800+</strong>) traded on US exchanges through Nasdaq from 1980 to 2020, published on Kaggle. Using company filings from the <strong>SEC EDGAR</strong> database, we matched <strong>4900+ stocks</strong> to their industry and the state of their headquarters.</p>
+<details class="kit-item">
+<summary> What is a return?</summary>
+<p>The return is simply how much a stock's price changed in one day, in percent. If a share goes from $100 to $102, its return that day is <strong>+2%</strong>.</p>
+</details>
+<details class="kit-item">
+<summary> The tide that lifts all boats</summary>
+<p>When the whole market rises, almost every stock rises with it. So a stock going up the day after a hurricane proves nothing: maybe the entire market went up. We need to know whether a boat rose <strong>more than the tide</strong>.</p>
+</details>
+<details class="kit-item">
+<summary> The abnormal return</summary>
+<p>For each company, we first learn how it usually moves with the market, during calm periods before the disaster. This tells us what its return <em>should</em> have been on any given day. The difference between what really happened and what we expected is the <strong>abnormal return</strong>, the part the market alone cannot explain.</p>
+</details>
+<details class="kit-item">
+<summary> Adding it up</summary>
+<p>A reaction can spread over several days, so we add up the abnormal returns day after day. That running total is the <strong>cumulative abnormal return (CAR)</strong>. We then average it over all the firms of a sector: if insurers as a group end up at −2%, they did 2% worse than the market predicted.</p>
+</details>
+<details class="kit-item">
+<summary> Our time window</summary>
+<p>We watch each disaster from <strong>5 trading days before</strong> it hits (to catch investors who see it coming) to <strong>20 trading days after</strong> (to catch slow reactions, as the damage becomes clear).</p>
+</details>
+</div>
+</details>
+
+## Act II : The Suspects
 
 
 
-To find out, we followed the stock prices of thousands of US companies around 118 hurricanes, floods and severe storms between 1980 and 2019. For each disaster, we asked a simple question: did these companies do better or worse than the market would have predicted, and did it depend on what they do and where they are? With the help of good datascientists, we found two suspects that may use climate disaster as source of money. 
+To find out, we followed the stock prices of thousands of US companies around 116 hurricanes, floods and severe storms between 1980 and 2019. For each disaster, we asked a simple question: did these companies do better or worse than the market would have predicted, and did it depend on what they do and where they are? With the help of good datascientists, we found two suspects that may use climate disaster as source of money. 
 
 
 <p class="cards-hint">Click on a suspect to open their file.</p>
@@ -192,7 +273,7 @@ To find out, we followed the stock prices of thousands of US companies around 11
       </div>
       <div class="suspect-back">
         <div class="suspect-name">The Financial Insurers</div>
-        <div class="suspect-line"><strong>Who:</strong> Travelers, W.R Berkley Corporation, Prudential Financial... </div>
+        <div class="suspect-line"><strong>Who:</strong> Travelers, W.R Berkley Corporation, Prudential Financial, Allstate... </div>
         <div class="suspect-line"><strong>Role:</strong> pay the claims of homeowners and businesses after the disaster.</div>
         <div class="suspect-line"><strong>Hypothesis:</strong> their stock should fall when a climate disaster hits.</div>
       </div>
@@ -220,7 +301,7 @@ To find out, we followed the stock prices of thousands of US companies around 11
 
 
 
-# Before we start: what's your guess?
+# What's your guess?
 
 <div style="background:#f6f8fa; border-left:4px solid #2a78d6; padding:1em 1.2em; margin:1em 0; border-radius:4px;">
 
@@ -246,8 +327,13 @@ To find out, we followed the stock prices of thousands of US companies around 11
 
 
 
-## 3. How We Measure Market Shock (Without Finance Jargon)
-*(Brief, intuitive explanation of abnormal returns $AR$, cumulative abnormal returns $CAAR$ over $[-5, +20]$ days, and how we matched 4,900+ stocks via SEC EDGAR.)*
+
+
+## ACT III. Suspect Interrogation
+
+You have been asked to look at suspects, and to see wether they win or lose. 
+
+**SUSPECT 1 : INSURERS** Your first hypothesis is to say that insurers need to pay the damages, and therefore, they lose money. 
 
 ---
 
