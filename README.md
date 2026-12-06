@@ -64,12 +64,12 @@
   .reveal.visible { opacity: 1; transform: none; }
   section h2 { text-align: center; font-size: 2.6em; margin: 2.5em 0 1em; border-bottom: none; }
   section h2::after { content: ""; display: block; width: 60px; height: 3px; background: #d64545; margin: 0.4em auto 0; }
-  .chart-toggle { margin: 2em 0; }
-  .chart-toggle summary { list-style: none; cursor: pointer; text-align: center; font-weight: 600; letter-spacing: 0.05em; padding: 1em 2em; border: 2px solid #222; border-radius: 40px; max-width: 420px; margin: 0 auto; transition: background 0.3s, color 0.3s; }
-  .chart-toggle summary { list-style: none; cursor: pointer; text-align: center; font-weight: 600; letter-spacing: 0.05em; padding: 1em 2em; border: 2px solid #2a78d6; border-radius: 6px; background: #2a78d6; color: #fff; max-width: 420px; margin: 0 auto; transition: background 0.3s, border-color 0.3s; }
-  .chart-toggle summary:hover { background: #222; color: #fff; }
-  .chart-toggle summary:hover { background: #1d5fae; border-color: #1d5fae; }
-  .chart-toggle[open] summary { margin-bottom: 1.5em; background: #1d5fae; border-color: #1d5fae; }
+  .chart-toggle { margin: 2.5em 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15)); }
+  .chart-toggle summary { list-style: none; cursor: pointer; position: relative; display: block; max-width: 420px; margin: 0 auto; padding: 0.7em 2.5em 1.4em; text-align: center; font-family: 'Caveat', cursive; font-size: 1.7em; font-weight: 700; color: #1f2a44; background: #fdf8ec; transform: rotate(-1.5deg); transition: transform 0.3s; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 90%, 96% 100%, 92% 91%, 88% 99%, 84% 90%, 80% 100%, 76% 92%, 72% 99%, 68% 90%, 64% 100%, 60% 91%, 56% 99%, 52% 90%, 48% 100%, 44% 92%, 40% 99%, 36% 90%, 32% 100%, 28% 91%, 24% 99%, 20% 90%, 16% 100%, 12% 92%, 8% 99%, 4% 90%, 0 100%); }
+  .chart-toggle summary::before { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: linear-gradient(225deg, transparent 50%, #e2d6b8 50%); }
+  .chart-toggle summary::-webkit-details-marker { display: none; }
+  .chart-toggle summary:hover { transform: rotate(0deg) scale(1.03); }
+  .chart-toggle[open] summary { margin-bottom: 1.5em; transform: rotate(0deg); }
   .big-question-sub { text-align: center; font-style: italic; color: #777; font-size: 1.4em; margin-bottom: 2em; }
   .questions { text-align: center; margin: 2.5em auto; max-width: 700px; }
   .q { font-size: 1.2em; font-weight: 600; line-height: 1.4; margin: 1.6em 0; }
@@ -78,15 +78,20 @@
   .suspect { height: 300px; perspective: 1000px; cursor: pointer; }
   .suspect-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
   .suspect.flipped .suspect-inner { transform: rotateY(180deg); }
-  .suspect-front, .suspect-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid #222; border-radius: 12px; padding: 1.5em; box-sizing: border-box; background: #fff; }
-  .suspect-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; transition: box-shadow 0.3s; }
-  .suspect:hover .suspect-front { box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
-  .suspect-back { transform: rotateY(180deg); background: #222; color: #fff; }
-  .suspect-back .suspect-name { color: #fff; font-size: 1.3em; margin-bottom: 0.6em; }
-  .suspect-back strong { color: #fff; }
-  .suspect-icon { font-size: 3.5em; }
-  .suspect-name { font-family: 'Caveat', cursive; font-size: 2.2em; font-weight: 700; }
-  .suspect-tag { padding: 0.3em 1em; border-radius: 20px; font-size: 0.75em; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+  .suspect-front, .suspect-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-sizing: border-box; }
+  .suspect-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9em; border-radius: 4px 14px 14px 4px; background-color: #6b2b2b; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px); box-shadow: inset 18px 0 0 rgba(0,0,0,0.28), inset 20px 0 0 rgba(255,255,255,0.08), 0 10px 22px rgba(0,0,0,0.25); transition: transform 0.3s, box-shadow 0.3s; }
+  .suspect:nth-child(2) .suspect-front { background-color: #1f2f4d; }
+  .suspect:nth-child(3) .suspect-front { background-color: #2f4a33; }
+  .suspect:hover .suspect-front { transform: translateY(-4px); box-shadow: inset 18px 0 0 rgba(0,0,0,0.28), inset 20px 0 0 rgba(255,255,255,0.08), 0 16px 28px rgba(0,0,0,0.3); }
+  .suspect-front::before { content: ""; position: absolute; top: 0; bottom: 0; right: 30px; width: 13px; background: #151515; box-shadow: -2px 0 4px rgba(0,0,0,0.35), inset 3px 0 0 rgba(255,255,255,0.08); }
+  .suspect-front::after { content: ""; position: absolute; bottom: -22px; right: 62px; width: 18px; height: 42px; background: #c9a227; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  .suspect-icon { display: none; }
+  .suspect-front .suspect-name { background: #f5efe0; color: #1f2a44; font-family: 'Caveat', cursive; font-size: 2em; font-weight: 700; padding: 0.15em 0.9em; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); transform: rotate(-2deg); margin-right: 25px; text-align: center; }
+  .suspect-tag { padding: 0.25em 0.9em; border: 2px solid #f5efe0; border-radius: 3px; color: #f5efe0; font-size: 0.75em; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-right: 25px; }
+  .suspect-back { transform: rotateY(180deg); padding: 1.2em 1.4em 1.2em 3.2em; border-radius: 14px 4px 4px 14px; color: #1f2a44; font-family: 'Caveat', cursive; background-color: #fdf8ec; background-image: linear-gradient(90deg, transparent 2.3em, #e8a0a0 2.3em, #e8a0a0 2.42em, transparent 2.42em), repeating-linear-gradient(transparent, transparent 1.75em, #d6e2ef 1.75em, #d6e2ef 1.8em); box-shadow: 0 10px 22px rgba(0,0,0,0.2); }
+  .suspect-back .suspect-name { font-family: 'Caveat', cursive; font-size: 1.9em; font-weight: 700; color: #b33; margin-bottom: 0.2em; }
+  .suspect-line { font-size: 1.25em; line-height: 1.4; }
+  .suspect-back strong { color: #1f2a44; }
   .tag-pays { background: #111; }
   .tag-gets { background: #111; }
   .tag-both { background: #111; }
@@ -196,7 +201,7 @@ So here is our (uncomfortable) research question:
 
 <div class="assignment">
   <div class="assignment-stamp">Case assigned</div>
-  <p><br>We can't crack this case alone. So, detective, the file is yours. Forty years of storms, thousands of companies, billions of dollars. Somewhere in there, someone is making money.<br> <strong>Your job is to find out who.</strong></p>
+  <p><br>We can't crack this case alone. So, detective, the file is yours. Forty years of climate disasters, thousands of companies, billions of dollars. Somewhere in there, someone is making money.<br> <strong>Your job is to find out who.</strong></p>
 </div>
 
 ## Act I. Forensic Kit
@@ -331,9 +336,16 @@ To find out, we followed the stock prices of thousands of US companies around 11
 
 ## ACT III. Suspect Interrogation
 
-You have been asked to look at suspects, and to see wether they win or lose. 
+You have been asked to look at suspects, and to see wether you're first assumptions looks right or not.
 
-**SUSPECT 1 : INSURERS** Your first hypothesis is to say that insurers need to pay the damages, and therefore, they lose money. 
+
+<details class="chart-toggle">
+<summary>See how suspect reacts</summary>
+<iframe src="assets/charts/sector_caar_by_type.html" width="100%" height="520px" style="border:none;"></iframe>
+<p style="font-size:0.9em; color:#555; margin-top:0.5em;"><em><strong>Figure 4.</strong> Average cumulative abnormal return of insurers and utilities around billion-dollar disasters, from 5 trading days before to 20 days after. Shaded areas show 95% confidence intervals across events. Click a disaster type to switch.</em></p>
+</details>
+
+
 
 ---
 
