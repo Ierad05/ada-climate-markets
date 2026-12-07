@@ -88,6 +88,7 @@
   .cast { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #edeff1; }
   .cast:last-child { border-bottom: none; }
   .cast-role { font-size: 12px !important; color: #555 !important; line-height: 1.35 !important; }
+  .quote { border-left: 4px solid #c5c1ad; padding: 2px 10px !important; margin: 4px 0 8px 0 !important; color: #555 !important; font-size: 14px !important; }
 </style>
 
 <div class="forum">
@@ -167,8 +168,11 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
-<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 4 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">Stats</span><span class="time">· 4 hr. ago</span></div>
+<div class="c-body">
+<div class="quote">about 3 a year in the '80s, more than 20 a year in the 2020s</div>
+<p>Careful with that trend. Part of it is climate, but part of it is simply that there's more stuff to destroy: more people and more buildings in exposed areas. The $1B threshold is fixed in constant dollars, so the same storm crosses it more easily today than in 1985.</p>
+</div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 <div class="comment">
