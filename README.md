@@ -268,48 +268,78 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>[Commentaire niveau 1]</p>
+<p>OK, enough anecdotes. I ran the whole thing: 116 disasters since 1980, about a hundred insurers and a hundred utilities. For every storm and every stock, I measured how much it beat or missed what the market predicted, then averaged everything by sector and disaster type.</p>
+<p>Three things jump out. <b>One:</b> nothing happens on landfall day. No crash, no panic. <b>Two:</b> after hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and −1.1 % after 20. <b>Three:</b> after floods and severe storms, basically nothing, for both sectors.</p>
+<p>But before you get excited: with only 29 hurricanes, a statistician would say p = 0.09. Not enough to be sure. And once you account for the fact that I tested three disaster types, it's even weaker.</p>
 <div class="chart">
 <iframe src="assets/charts/sector_caar_by_type.html" height="520"></iframe>
-<div class="chart-caption">[Phrase de résultat : CAAR au jour +20 = <span class="fill">[x%]</span> pour les assureurs, <span class="fill">[y%]</span> pour les services publics, p = <span class="fill">[p]</span>.]</div>
+<div class="chart-caption">CAAR at day +20 (from day 0): −1.14 % for insurers and −0.63 % for utilities after hurricanes; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Floods and severe storms: no clear reaction. Shaded areas: 95 % confidence intervals.</div>
 </div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">1.8k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>−1.1 % every hurricane, that's a free lunch. Short insurers on landfall, cover a month later, repeat every season. Or go long utilities and short insurers at the same time. How much would I have made?</p></div>
+<div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 3 : rendement de la stratégie]</p>
-<div class="todo">📊 Graphique à faire : un point + un intervalle par stratégie (short assureurs, long services publics, long/short)</div>
+<p>I backtested all three trades, from landfall to 20 trading days later. Shorting insurers after hurricanes would have beaten the market by <b>+1.1 %</b> per storm on average, but the 95 % range goes from −0.04 % to +2.3 %. Going long utilities after hurricanes actually <i>lost</i> 0.6 %. And the combo (long utilities, short insurers) made only +0.5 % after hurricanes, range −1.0 % to +2.1 %: worse than shorting insurers alone, because utilities dropped too.</p>
+<p>Funny thing: over all 116 disasters, the combo is the best of the three (+0.7 %, range −0.1 % to +1.5 %). But it leans on the utility numbers, and I don't trust those (see my placebo below).</p>
+<p>And all of that is before trading costs and borrowing fees, these are returns <i>relative</i> to the market (so you'd have to hedge it), and you'd get only 29 hurricane trades in 40 years. Not a free lunch. A free snack, maybe.</p>
+<div class="chart">
+<iframe src="assets/charts/strategy_returns.html" height="400"></iframe>
+<div class="chart-caption">Average return relative to the market of each trade, opened on day 0 and closed on day +20, before costs. Dot: average per disaster; bar: 95 % interval across disasters. Every bar crosses 0: none of these trades is reliably profitable.</div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">655</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
 <div class="comment">
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body">
+<p>Before anyone opens a position: is −0.7 % even real, or just noise? Stocks move every day for a hundred reasons. So I ran a placebo. I took every disaster, moved it to a random date of the same year with no disaster nearby, and re-ran the <i>exact</i> same analysis. 200 times.</p>
+<p>If our method invents effects, the fake dates should look just as bad as the real ones. They don't: the red line is the real hurricanes, and only about 1 fake date in 20 gives a drop that extreme. So the dip after hurricanes is probably not pure luck. But "1 in 20" is right at the edge, and the effect gets smaller if you drop the storms that hit during a market crash (Ike + Lehman, 2008). Suggestive, not proof.</p>
+<div class="chart">
+<iframe src="assets/charts/placebo_insurers_cyclones.html" height="440"></iframe>
+<div class="chart-caption">Test statistic of insurers after hurricanes (CAR over the 10 days after day 0): real disasters (red line) vs 200 random dates without any disaster. Bars in orange are fake dates at least as extreme as the real ones.</div>
+</div>
+<p>Same test for utilities: the method finds "losses" even on random dates, so their numbers are biased. I wouldn't trade anything on utilities from this data.</p>
+<details class="math">
+<summary>show the math</summary>
+<div class="math-content">
+\[ p_{emp} = \frac{1 + \#\{b : |t_b| \ge |t_{obs}|\}}{B + 1} \approx 0.05, \qquad B = 200 \]
+</div>
+</details>
+</div>
+<div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>−1 % is tiny because you're averaging the wrong crowd. "Insurers" in your data is a mix: property insurers, life insurers, brokers… A hurricane doesn't kill anyone's life policy. The guys who pay for roofs and flooded cars are the property &amp; casualty insurers. Split them out and I bet the drop is much bigger.</p></div>
+<div class="c-actions"><span>▲ <span class="score">389</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 3]</p>
-<div class="todo">📊 Graphique à faire : assureurs dommages (SIC 6331) vs reste de la finance</div>
+<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 55 firms) vs everyone else in the sector (51 firms). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the rest of the sector drops to −1.7 %.</p>
+<p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −3.5 % to 0 % for the rest) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
+<div class="chart">
+<iframe src="assets/charts/pc_vs_other_insurers.html" height="440"></iframe>
+<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 55 firms) and for the other firms of the sector (51 firms). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">210</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>So my utilities did... nothing? After hurricanes they're even slightly down. Fine. But averages hide stuff. I bet the ones actually sitting in the storm's path tell a different story.</p></div>
+<div class="c-actions"><span>▲ <span class="score">57</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
