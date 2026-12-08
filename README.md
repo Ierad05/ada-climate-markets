@@ -15,10 +15,29 @@
   .forum a { color: #0079d3; text-decoration: none; }
   .forum a:hover { text-decoration: underline; }
   /* ---------- Bandeau du subreddit ---------- */
-  .sub-banner { width: 100vw; margin-left: calc(50% - 50vw); height: 110px; background: linear-gradient(115deg, #13263f 0%, #1f4f8a 45%, #2a78d6 75%, #f2a900 130%); }
-  .sub-head { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; border-bottom: 1px solid #ccc; margin-bottom: 20px; }
+  .sub-banner { width: 100vw; margin-left: calc(50% - 50vw); height: 170px; position: relative; overflow: hidden; background: linear-gradient(180deg, #0b1626 0%, #16304f 55%, #1f4f8a 100%); }
+  .sub-banner svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .sub-banner svg * { vector-effect: non-scaling-stroke; }
+  .forum .sub-banner .day0 { position: absolute; left: calc(55% + 8px); top: 42px; font-family: 'IBM Plex Mono', monospace !important; font-size: 11px !important; color: #f2a900 !important; letter-spacing: 0.05em; }
+  .sub-banner .bolt { opacity: 0; animation: bolt 7s infinite; }
+  .sub-banner .flash { opacity: 0; animation: flashbg 7s infinite; }
+  @keyframes bolt { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 1; } 92.5% { opacity: 0.1; } 94% { opacity: 0.9; } 96% { opacity: 0; } }
+  @keyframes flashbg { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 0.18; } 92.5% { opacity: 0; } 94% { opacity: 0.12; } 96% { opacity: 0; } }
+  .sub-head { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; border-bottom: 1px solid #ccc; margin-bottom: 0; }
   .sub-head-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px 12px; display: flex; align-items: flex-end; gap: 14px; box-sizing: border-box; }
-  .sub-icon { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; margin-top: -28px; background: radial-gradient(circle at 35% 35%, #ffd35c, #f2a900 55%, #c47d00); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; }
+  .sub-icon { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; margin-top: -28px; background: radial-gradient(circle at 35% 35%, #2a4f80, #13263f 70%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sub-icon svg { animation: spin 14s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  .ticker { width: 100vw; margin-left: calc(50% - 50vw); margin-bottom: 20px; background: #0b1626; overflow: hidden; white-space: nowrap; border-bottom: 2px solid #f2a900; padding: 7px 0; }
+  .ticker-track { display: inline-flex; animation: tick 60s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-track > span { padding-right: 48px; }
+  .forum .ticker, .forum .ticker span { font-family: 'IBM Plex Mono', monospace !important; font-size: 13px !important; color: #d7e3f4 !important; line-height: 1.4 !important; }
+  .forum .ticker b { color: #f2a900 !important; }
+  .forum .ticker .dn { color: #ff6b5e !important; }
+  .forum .ticker .up { color: #3ddc84 !important; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .sub-banner *, .sub-icon svg, .ticker-track { animation: none !important; } }
   .sub-title { font-size: 26px !important; font-weight: 700; line-height: 1.1 !important; color: #1c1c1c; }
   .sub-name { font-size: 14px !important; color: #7c7c7c !important; }
   .sub-join { margin-left: auto; background: #0079d3; color: #fff !important; font-weight: 700; font-size: 14px !important; border-radius: 999px; padding: 6px 22px; }
@@ -92,11 +111,32 @@
 </style>
 
 <div class="forum">
-<div class="sub-banner"></div>
+<div class="sub-banner">
+<svg viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="rain" width="36" height="36" patternUnits="userSpaceOnUse"><line x1="28" y1="0" x2="20" y2="16" stroke="#9fc3ff" stroke-opacity="0.35" stroke-width="1.2"/><line x1="10" y1="18" x2="2" y2="34" stroke="#9fc3ff" stroke-opacity="0.25" stroke-width="1"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-16 36" dur="0.5s" repeatCount="indefinite"/></pattern>
+<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d4d" stop-opacity="0.35"/><stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/></linearGradient>
+</defs>
+<g stroke="#ffffff" stroke-opacity="0.06"><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="100" x2="1200" y2="100"/><line x1="0" y1="140" x2="1200" y2="140"/><line x1="200" y1="0" x2="200" y2="170"/><line x1="400" y1="0" x2="400" y2="170"/><line x1="600" y1="0" x2="600" y2="170"/><line x1="800" y1="0" x2="800" y2="170"/><line x1="1000" y1="0" x2="1000" y2="170"/></g>
+<path d="M0,95 L80,90 L160,93 L240,82 L320,86 L400,74 L480,78 L560,66 L620,70 L660,64 L700,104 L740,118 L790,112 L840,128 L900,120 L960,110 L1020,114 L1080,100 L1140,104 L1200,96 L1200,170 L0,170 Z" fill="url(#area)"/>
+<polyline points="0,95 80,90 160,93 240,82 320,86 400,74 480,78 560,66 620,70 660,64 700,104 740,118 790,112 840,128 900,120 960,110 1020,114 1080,100 1140,104 1200,96" fill="none" stroke="#ff5a4f" stroke-width="8" stroke-opacity="0.2"/>
+<polyline points="0,95 80,90 160,93 240,82 320,86 400,74 480,78 560,66 620,70 660,64 700,104 740,118 790,112 840,128 900,120 960,110 1020,114 1080,100 1140,104 1200,96" fill="none" stroke="#ff5a4f" stroke-width="2.5"/>
+<line x1="660" y1="40" x2="660" y2="170" stroke="#f2a900" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect width="1200" height="170" fill="url(#rain)"/>
+<g fill="#0a1422" opacity="0.85"><ellipse cx="150" cy="8" rx="220" ry="45"/><ellipse cx="420" cy="-2" rx="260" ry="50"/><ellipse cx="760" cy="6" rx="240" ry="45"/><ellipse cx="1050" cy="-2" rx="260" ry="52"/></g>
+<polyline class="bolt" points="712,20 694,58 710,58 688,104" fill="none" stroke="#fff6c2" stroke-width="3" stroke-linejoin="round"/>
+<rect class="flash" width="1200" height="170" fill="#ffffff"/>
+</svg>
+<span class="day0">DAY 0 · landfall</span>
+</div>
 <div class="sub-head"><div class="sub-head-inner">
-<div class="sub-icon">⛈️</div>
+<div class="sub-icon"><svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path fill="#f2a900" d="M12 3C8 3 5 5 4 8c2-1 4.5-1 6 0-3 1-5 3.5-5 6 0 3.9 3.1 7 7 7 4 0 7-2 8-5-2 1-4.5 1-6 0 3-1 5-3.5 5-6 0-3.9-3.1-7-7-7z"/><circle cx="12" cy="12" r="2.6" fill="#13263f"/></svg></div>
 <div><div class="sub-title">Climate Trades</div><div class="sub-name">r/ClimateTrades · where storms meet stock prices</div></div>
 <span class="sub-join">Joined</span>
+</div></div>
+<div class="ticker"><div class="ticker-track">
+<span><b>INSURERS</b> · HURRICANES · 10D <span class="dn">▼ 0.72%</span> p=0.09 &nbsp;|&nbsp; <b>INSURERS</b> · HURRICANES · 20D <span class="dn">▼ 1.14%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · HURRICANES <span class="dn">▼ 0.30%</span> &nbsp;|&nbsp; <b>INSURERS</b> · FLOODS <span class="dn">▼ 0.05%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · FLOODS <span class="up">▲ 0.38%</span> &nbsp;|&nbsp; <b>SHORT INSURERS</b> · 0→+20D <span class="up">▲ 1.1%</span> before costs &nbsp;|&nbsp; <b>PLACEBO</b> p≈0.05 &nbsp;|&nbsp; <b>HOLM</b> p=0.27 &nbsp;|&nbsp; <b>116</b> DISASTERS · 1980–2019 &nbsp;|&nbsp; <b>KATRINA</b> $200B</span>
+<span aria-hidden="true"><b>INSURERS</b> · HURRICANES · 10D <span class="dn">▼ 0.72%</span> p=0.09 &nbsp;|&nbsp; <b>INSURERS</b> · HURRICANES · 20D <span class="dn">▼ 1.14%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · HURRICANES <span class="dn">▼ 0.30%</span> &nbsp;|&nbsp; <b>INSURERS</b> · FLOODS <span class="dn">▼ 0.05%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · FLOODS <span class="up">▲ 0.38%</span> &nbsp;|&nbsp; <b>SHORT INSURERS</b> · 0→+20D <span class="up">▲ 1.1%</span> before costs &nbsp;|&nbsp; <b>PLACEBO</b> p≈0.05 &nbsp;|&nbsp; <b>HOLM</b> p=0.27 &nbsp;|&nbsp; <b>116</b> DISASTERS · 1980–2019 &nbsp;|&nbsp; <b>KATRINA</b> $200B</span>
 </div></div>
 <div class="forum-layout">
 <!-- ===================== COLONNE PRINCIPALE ===================== -->
@@ -110,7 +150,7 @@
 <p>Just found out Katrina did $200B of damage. Costliest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up the chart expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.</p>
 <div class="chart">
 <iframe src="assets/charts/katrina_prologue.html" height="520"></iframe>
-<div class="chart-caption">Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at τ = +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
+<div class="chart-caption">Day 0 is the Louisiana landfall (29 Aug 2005), when the levees fail. Insurers start falling right after it and lose about 2 % against the market by day +10, then recover. Utilities were already rising before landfall and keep going up. One storm only: an anecdote, not a result.</div>
 </div>
 <details class="edit">
 <summary>EDIT: read the whole thread. Verdict here (spoiler)</summary>
