@@ -144,52 +144,54 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 <!-- ===================== BRANCHE A ===================== -->
 <div class="comment branch">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">Long utilities</span><span class="time">· 5 hr. ago</span></div>
-<div class="c-body"><p> Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE the storm even hit, and almost +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later. </p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 5 hr. ago</span></div>
+<div class="c-body"><p>Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE the storm even hit, and almost +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later.</p></div>
+<div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
-<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair"> Ex-trader</span><span class="time">· 4 hr. ago</span></div>
+<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body"><p>I was on a trading desk in '05. Let me save you some money. Insurers pay the claims, sure, but they're reinsured, and the year after a big storm they hike premiums. Utilities? Regulated rates. They get to pass rebuilding costs on to their customers. That's why your chart looks the way it does. But here's the real problem: you're both arguing about ONE storm. That's an anecdote, not a trade.</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">2.3k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
 <!-- ===================== BRANCHE B ===================== -->
 <div class="comment branch">
-<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair"> Data</span><span class="time">· 4 hr. ago</span></div>
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>Fair point. So how many storms are we actually talking about? Ok, I checked. NOAA tracks every billion-dollar disaster in the US since 1980, and MAGIC: 403 of them, with their cost. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they have a clear "day 0". Grey: droughts, wildfires and freezes. They creep up over months, so no clean start date. You both are right, there is more damages, so more money to make !</p>
+<p>Fair point. So how many storms are we actually talking about? I checked: NOAA tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts, wildfires, winter storms and freezes, which creep up over weeks or months, so there's no clean start date.</p>
+<p>So it's not one storm, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_over_time.html" height="660"></iframe>
 <div class="chart-caption">Hover over a bar to see the costliest disasters of that year, or switch to "By decade". The two cost peaks: 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: NOAA NCEI.</div>
 </div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">1.3k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
-<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">Stats</span><span class="time">· 4 hr. ago</span></div>
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
 <div class="quote">about 3 a year in the '80s, more than 20 a year in the 2020s</div>
 <p>Careful with that trend. Part of it is climate, but part of it is simply that there's more stuff to destroy: more people and more buildings in exposed areas. The $1B threshold is fixed in constant dollars, so the same storm crosses it more easily today than in 1985.</p>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">742</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 2]</p>
+<p>And where do they hit? I matched each of the 116 disasters we study to the states where FEMA declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
+<p>Move the slider: from 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
-<iframe src="assets/charts/disasters_by_state.html" height="560"></iframe>
-<div class="chart-caption">[Ce qu'il faut voir.] Sources: NOAA NCEI, FEMA.</div>
+<iframe src="assets/charts/disasters_by_state.html" height="600"></iframe>
+<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades. Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
 </div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">615</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 3 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 3]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>See? Gulf coast utilities get hit every couple of years and they're still standing. Regulated monopolies, bro: the storm takes the lines down, the customers pay to rebuild them. That's why I'm long.</p></div>
+<div class="c-actions"><span>▲ <span class="score">88</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
@@ -220,7 +222,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <p>For insurers and utilities, that leaves <b>11,722</b> (stock, storm) pairs out of 17,700, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="420"></iframe>
-<div class="chart-caption">(Firm, disaster) pairs of insurers and utilities kept after each filter. Hover over a step to see the number of firms. Sources: Kaggle stock prices, SEC EDGAR.</div>
+<div class="chart-caption">(Firm, disaster) pairs of insurers and utilities kept after each filter: 17,700 at the start, 11,722 at the end (222 firms). Hover over a step to see the number of firms. Sources: Kaggle stock prices, SEC EDGAR.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
@@ -231,7 +233,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>And for the "bad day on Wall Street" part: think of the market as a class taking an exam every day. If the exam was hard and the whole class fell 2 %, an insurer that fell 2 % did nothing special. So for each stock, I first learn its habits over about a year before the storm: some stocks are nervous and overreact to the class, others barely move. That tells me what it <i>should</i> have done on any given day.</p>
-<p>The gap between what it did and what it should have done is the <b>abnormal return</b>. Add those gaps up from 5 days before the storm (forecasts!) to 20 days after: that's the <b>CAR</b>. Average it over all the insurers of a storm, then over all the storms: that's the <b>CAAR</b>, the curve you'll see everywhere below. I leave a month gap before the storm, so the "normal" behaviour can't already contain the storm.</p>
+<p>The gap between what it did and what it should have done is the <b>abnormal return</b>. Add those gaps up over a window around the storm: that's the <b>CAR</b>. Average it over all the insurers of a storm, then over all the storms: that's the <b>CAAR</b>, the number you'll see everywhere below. I leave a month gap before the storm, so the "normal" behaviour can't already contain the storm.</p>
 <div class="chart">
 <iframe src="assets/charts/windows_diagram.html" height="360"></iframe>
 <div class="chart-caption">Timeline for each disaster: the estimation window (about one year, 221 clean trading days that exclude other disasters) ends 30 days before day 0; the reaction is measured from 5 days before to 20 days after.</div>
@@ -239,8 +241,9 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
-\[ t = \frac{CAAR_s}{s_{CAR}/\sqrt{E_s}} \qquad \text{CI}_{95\%} = CAAR_s \pm t_{0.975,\,E_s-1}\,\frac{s_{CAR}}{\sqrt{E_s}} \]
-\[ s_{CAR} = \text{standard deviation of the } CAR_{e,s} \text{ across the } E_s \text{ disasters} \]
+\[ R_{i,t} = \alpha_i + \beta_i R_{m,t} + \varepsilon_{i,t} \]
+\[ AR_{i,\tau} = R_{i,\tau} - (\hat\alpha_i + \hat\beta_i R_{m,\tau}) \qquad CAR_i(\tau_1,\tau_2) = \sum_{\tau=\tau_1}^{\tau_2} AR_{i,\tau} \]
+\[ CAR_{e,s} = \frac{1}{N_{e,s}} \sum_{i \in s} CAR_{i,e} \qquad CAAR_s = \frac{1}{E_s} \sum_{e=1}^{E_s} CAR_{e,s} \]
 </div>
 </details>
 </div>
@@ -259,7 +262,8 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
-\[ t = \frac{\overline{CAAR}(\tau)}{s_{CAAR}/\sqrt{E}} \qquad \text{CI}_{95\%} = \overline{CAAR}(\tau) \pm t_{0.975,\,E-1}\,\frac{s_{CAAR}}{\sqrt{E}} \]
+\[ t = \frac{CAAR_s}{s_{CAR}/\sqrt{E_s}} \qquad \text{CI}_{95\%} = CAAR_s \pm t_{0.975,\,E_s-1}\,\frac{s_{CAR}}{\sqrt{E_s}} \]
+\[ s_{CAR} = \text{standard deviation of the } CAR_{e,s} \text{ across the } E_s \text{ disasters} \]
 </div>
 </details>
 </div>
@@ -269,13 +273,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>Starting 5 days before is smart. Hurricanes are on the news a week before they land, and the desks don't wait for landfall to start positioning. If you only looked from day 0, you'd miss part of the move.</p></div>
-<div class="c-actions"><span>▲ <span class="score">163</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<div class="c-body"><p>Starting 5 days before
 <!-- ===================== BRANCHE D (le cœur) ===================== -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 3 hr. ago</span></div>
@@ -319,7 +317,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <iframe src="assets/charts/placebo_insurers_cyclones.html" height="440"></iframe>
 <div class="chart-caption">Test statistic of insurers after hurricanes (CAR over the 10 days after day 0): real disasters (red line) vs 200 random dates without any disaster. Bars in orange are fake dates at least as extreme as the real ones.</div>
 </div>
-<p>Same test for utilities: the method finds "losses" even on random dates, so their numbers are biased. I wouldn't trade anything on utilities from this data.</p>
+<p>Same test for utilities, and that's where it breaks. On random dates, the test should flag a "significant" move about 5 % of the time. For utilities it does it <b>44.5 %</b> of the time, and the average fake t is −1.74. So the method finds losses for utilities even when nothing happened: their numbers are biased, and I wouldn't trade anything on utilities from this data.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
@@ -328,6 +326,48 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </details>
 </div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
+<div class="c-body"><p>Hold on. A buddy ran your data through the textbook event-study test (BMP) and got t = −5.1. That's a slam dunk. Why are you calling a "1 in 20" coin flip "suggestive"?</p></div>
+<div class="c-actions"><span>▲ <span class="score">389</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 1 hr. ago</span></div>
+<div class="c-body">
+<p>Because BMP counts every insurer as an independent bet. After a hurricane, all the insurers move together, so it sees nearly 1,300 (insurer, hurricane) pairs where there are really 29 storms. That's how you get −5.1.</p>
+<p>The Kolari–Pynnönen fix accounts for how much insurers move together. With it, the p-value goes from "basically zero" to <b>0.07</b>, almost exactly what the one-number-per-storm test gives (p = 0.09). Same data, honest count.</p>
+<details class="math">
+<summary>show the math</summary>
+<div class="math-content">
+\[ SCAR_{i,e} = \frac{CAR_{i,e}}{\hat\sigma_{i}\sqrt{L}} \qquad t_{BMP} = \frac{\overline{SCAR}}{s_{SCAR}/\sqrt{N}} \]
+\[ t_{KP} = t_{BMP}\,\sqrt{\frac{1-\bar r}{1+(N-1)\,\bar r}} \qquad \bar r = \text{average correlation between the firms' abnormal returns} \]
+</div>
+</details>
+</div>
+<div class="c-actions"><span>▲ <span class="score">702</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="comment">
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 58 min. ago</span></div>
+<div class="c-body">
+<p>Two more checks that don't care about the average at all. <b>Sign test:</b> on a normal day, about 49 % of insurers beat the market. After hurricanes, 45 % do. That's fewer, but not clearly fewer (p = 0.22). <b>Rank test:</b> p = 0.53.</p>
+<p>So the <i>typical</i> insurer doesn't clearly drop. The −0.7 % average comes from a handful of insurers that take a big hit and pull the mean down.</p>
+</div>
+<div class="c-actions"><span>▲ <span class="score">341</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="comment">
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 55 min. ago</span></div>
+<div class="c-body"><p>And one last tax: I tested three kinds of disasters (hurricanes, floods, severe storms), so I had three chances to get lucky. The Holm correction charges for that, and p = 0.09 becomes <b>0.27</b>.</p></div>
+<div class="c-actions"><span>▲ <span class="score">228</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="comment">
+<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 45 min. ago</span></div>
+<div class="c-body"><p>So the one test that says "huge" is the one that double-counts, and the honest ones all say "maybe". Got it. My short is looking less genius by the minute.</p></div>
+<div class="c-actions"><span>▲ <span class="score">611</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
@@ -356,6 +396,24 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 </div>
 <!-- ===================== BRANCHE E ===================== -->
+<!--
+À FAIRE (branche E) : "et les autres catastrophes / les utilities profitent de la reconstruction ?"
+IDÉE : GridBull pense que les utilities montent après une catastrophe (reconstruction, demande). Les données disent : rien.
+CHIFFRES (tableau récap 6.3.5, CAR [0, +10], nouveau run) :
+  - Utilities, toutes catastrophes : +0.11 %, p = 0.64
+  - Utilities, ouragans : -0.30 %, p = 0.63 (et -0.63 % à +20 jours) -> même légèrement négatif, l'inverse de son pari
+  - Utilities, inondations : +0.38 %, p = 0.32 ; orages violents : +0.21 %, p = 0.47
+  - Assureurs, inondations : -0.05 %, p = 0.92 ; orages violents : -0.17 %, p = 0.64
+  - Pondéré par le coût de la catastrophe : l'effet DIMINUE (-0.33 %) au lieu d'augmenter -> "plus c'est cher, plus ça baisse" est faux.
+    (vérifier dans results_P3 à quel secteur / type correspond ce -0.33 %)
+À RAPPELER : le placebo des utilities est biaisé (branche D : 44.5 % de faux positifs), donc même ces "rien" sont à prendre avec prudence.
+GRAPHE : sector_caar_explorer.html n'existe pas encore. À coder dans src/viz/story_figures.py :
+  CAAR par jour (-5 à +20) avec IC 95 %, un menu déroulant secteur x type de catastrophe. Puis remplacer le bloc "todo" par l'iframe.
+STRUCTURE PROPOSÉE : GridBull (niveau 1) "utilities = gagnantes de la reconstruction" -> pandas_and_chill montre l'explorer, rien nulle part
+  -> OldDeskTrader explique pourquoi (régulées : les tarifs sont fixés par l'État, la reconstruction ne leur rapporte rien tout de suite).
+  Option : un commentaire "downvoted" de GridBull qui insiste (voir l'exemple en bas).
+VOTES : remplacer [votes] par des nombres (ex. 274, 198). Aucun texte français visible : supprimer le div "todo" à la fin.
+-->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
@@ -372,6 +430,24 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 </div>
 <!-- ===================== BRANCHE F ===================== -->
+<!--
+À FAIRE (branche F) : "les entreprises situées dans les États touchés réagissent plus ?" (suite de la question de GridBull en fin de branche D)
+CHIFFRES (contrôle géographique, section 6.4, delta = écart des firmes dont le siège est dans un État touché, effets fixes par événement) :
+  - Assureurs : delta = +0.04 point, p = 0.93 -> aucune différence. Logique : un assureur de l'Illinois peut couvrir des maisons en Floride.
+  - Utilities : delta = -0.56 point, p = 0.099 -> les utilities locales font un peu pire (lignes détruites, coûts de réparation), mais limite.
+  - Utilities, ouragans seulement : delta = -0.85 point, p = 0.083 -> même chose, limite.
+  -> Cohérent avec le TL;DR du post ("about 0.6 points worse, but borderline"), garder les mêmes chiffres.
+LIMITES À DIRE : siège social != zone d'activité ; 17 catastrophes sans État FEMA identifié sont exclues de ce test ;
+  le placebo des utilities est biaisé (branche D).
+NE PAS répéter l'analyse P&C : elle est déjà dans la branche D.
+GRAPHE : il existe déjà ! dumbbell_exposure.html (généré par make_story_figures avec l'option all).
+  Remplacer le div "todo" par : <div class="chart"><iframe src="assets/charts/dumbbell_exposure.html" height="440"></iframe><div class="chart-caption">...</div></div>
+FORMULE pour un bloc "show the math" (réponse de sigma_hat) :
+  \[ CAR_{i,e} = \mu_e + \delta\,\text{InState}_{i,e} + \varepsilon_{i,e} \]
+  avec \mu_e un effet fixe par catastrophe et InState = 1 si le siège de la firme est dans un État déclaré sinistré par la FEMA.
+STRUCTURE PROPOSÉE : GridBull "les utilities dans l'œil du cyclone doivent souffrir" -> pandas_and_chill (graphe dumbbell)
+  -> sigma_hat (delta, p-values, "borderline", limites).
+-->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body"><p>[Commentaire niveau 1]</p></div>
@@ -395,6 +471,24 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 </div>
 <!-- ===================== BRANCHE G ===================== -->
+<!--
+À FAIRE (branche G) : "avec le changement climatique, la réaction empire ?"
+CHIFFRES (section 6.5) :
+  - Tendance dans le temps, toutes firmes : b = +0.005 point par décennie, p = 0.99 -> aucune tendance.
+  - Panel constant (seulement les firmes présentes sur toute la période) : assureurs b entre -0.60 et -1.12 point par décennie, p <= 0.012
+    -> tendance négative, MAIS exploratoire (pas prévu au départ, peu de firmes dans les années 80) : à présenter comme une piste, pas un résultat.
+LIMITES À DIRE : très peu de firmes par catastrophe dans les années 80 (filtre des 5 $, branche C) ; seules les entreprises encore cotées en 2020 sont dans les données (biais du survivant) ;
+  les coûts NOAA sont déjà corrigés de l'inflation.
+FORMULE : celle ci-dessous était fausse, elle ne correspondait pas au code. Remplacée par la régression réellement estimée
+  (CAR_pct ~ C(sector) + C(sector):decade + log_cost, avec decade = (year - 2000) / 10).
+  ATTENTION : le texte "méthode" de la section 6.5 dans results_P3 doit aussi être corrigé (il mentionne VIF, un modèle sans coût et des dummies de décennie qui n'ont pas été faits).
+GRAPHE : time_trend_chart.html n'existe pas encore. À coder dans story_figures.py : un point par catastrophe (CAR des assureurs [0, +10]) en fonction de l'année,
+  couleur = type, avec la droite de tendance (et éventuellement celle du panel constant en pointillé).
+STRUCTURE PROPOSÉE : OldDeskTrader "les ouragans sont de pire en pire, le marché doit réagir de plus en plus" -> sigma_hat : rien sur l'ensemble,
+  une pente négative seulement dans le panel constant, exploratoire.
+  Option : un commentaire "downvoted" de quelqu'un qui affirme "it's getting worse every decade, obviously" contredit par b = +0.005.
+FIN DU FIL : ajouter une dernière réponse de u/ShortTheStorm (OP) qui conclut "not shorting", cohérent avec l'EDIT du post.
+-->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
@@ -403,7 +497,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
-\[ CAAR_e = \gamma_0 + \gamma_1\,\text{year}_e + \gamma_2 \log(\text{cost}_e) + u_e \]
+\[ CAR_{e,s} = \gamma_s + b_s\,\text{decade}_e + c\,\log(\text{cost}_e) + \varepsilon_{e,s}, \qquad \text{decade}_e = \frac{\text{year}_e - 2000}{10} \]
 </div>
 </details>
 </div>
@@ -423,8 +517,6 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span></div>
 </div>
 -->
-</div>
-</div>
 <!-- ===================== BARRE LATÉRALE ===================== -->
 <div class="sidebar">
 <div class="side-box">
