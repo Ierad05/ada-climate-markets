@@ -239,9 +239,8 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
-\[ R_{i,t} = \alpha_i + \beta_i R_{m,t} + \varepsilon_{i,t} \]
-\[ AR_{i,t} = R_{i,t} - (\hat\alpha_i + \hat\beta_i R_{m,t}) \qquad CAR_i(\tau_1,\tau_2) = \sum_{t=\tau_1}^{\tau_2} AR_{i,t} \]
-\[ CAAR_{s,e}(\tau) = \frac{1}{N_{s,e}} \sum_{i \in s} CAR_{i,e}(-5,\tau) \]
+\[ t = \frac{CAAR_s}{s_{CAR}/\sqrt{E_s}} \qquad \text{CI}_{95\%} = CAAR_s \pm t_{0.975,\,E_s-1}\,\frac{s_{CAR}}{\sqrt{E_s}} \]
+\[ s_{CAR} = \text{standard deviation of the } CAR_{e,s} \text{ across the } E_s \text{ disasters} \]
 </div>
 </details>
 </div>
