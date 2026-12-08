@@ -198,32 +198,44 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <!-- ===================== BRANCHE C ===================== -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 4 hr. ago</span></div>
-<div class="c-body"><p>[Commentaire niveau 1]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>OK nerds, you got me. Katrina is one storm. But how do you even test this properly? Which storms do you take, which stocks, and how do you know a drop is because of the storm and not just a bad day on Wall Street?</p></div>
+<div class="c-actions"><span>▲ <span class="score">876</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 2 : les données]</p>
-<div class="todo">📊 Graphique à faire : entonnoir des événements 403 → 3 types → 1980–2019 → 116</div>
+<p>Storms first. I started from NOAA's 403 billion-dollar disasters and cut in three steps. <b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left. <b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test: 215 left. <b>3.</b> When two storms hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
+<p>That last step hurts (almost half the storms go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
+<div class="chart">
+<iframe src="assets/charts/events_funnel.html" height="380"></iframe>
+<div class="chart-caption">From all US billion-dollar disasters (1980–2024) to the 116 events of the study. Source: NOAA NCEI.</div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 3 : le nettoyage]</p>
-<div class="todo">📊 Graphique à faire : entonnoir des paires entreprise-événement (build_attrition_table)</div>
+<p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
+<p>For insurers and utilities, that leaves <span class="fill">[N]</span> (stock, storm) pairs out of <span class="fill">[N0]</span>. The $5 rule hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
+<div class="chart">
+<iframe src="assets/charts/pairs_funnel.html" height="420"></iframe>
+<div class="chart-caption">(Firm, disaster) pairs of insurers and utilities kept after each filter. Hover over a step to see the number of firms. Sources: Kaggle stock prices, SEC EDGAR.</div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse niveau 2 : la mesure]</p>
-<div class="todo">📊 Schéma à faire : fenêtre d'estimation [−250, −30], écart, fenêtre d'événement [−5, +20], jour 0</div>
+<p>And for the "bad day on Wall Street" part: think of the market as a class taking an exam every day. If the exam was hard and the whole class fell 2 %, an insurer that fell 2 % did nothing special. So for each stock, I first learn its habits over about a year before the storm: some stocks are nervous and overreact to the class, others barely move. That tells me what it <i>should</i> have done on any given day.</p>
+<p>The gap between what it did and what it should have done is the <b>abnormal return</b>. Add those gaps up from 5 days before the storm (forecasts!) to 20 days after: that's the <b>CAR</b>. Average it over all the insurers of a storm, then over all the storms: that's the <b>CAAR</b>, the curve you'll see everywhere below. I leave a month gap before the storm, so the "normal" behaviour can't already contain the storm.</p>
+<div class="chart">
+<iframe src="assets/charts/windows_diagram.html" height="360"></iframe>
+<div class="chart-caption">Timeline for each disaster: the estimation window (about one year, 221 clean trading days that exclude other disasters) ends 30 days before day 0; the reaction is measured from 5 days before to 20 days after.</div>
+</div>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
@@ -233,17 +245,18 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 </details>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">967</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 3]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>Stocks move 1 or 2 % on a random Tuesday for no reason. How do you know your average isn't just that noise? And forty insurers reacting to the same storm on the same day aren't forty independent bets.</p></div>
+<div class="c-actions"><span>▲ <span class="score">248</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse]</p>
+<p>Exactly, and that's the trap most backtests fall into. A typical stock does move about ±1.3 % a day against the market, so one storm proves nothing. And the insurers of the same storm move together, so I don't count them separately: I average them into <b>one number per storm</b>, and test across storms. That leaves 29 hurricanes, not 1,285 "observations". Fewer, but honest.</p>
+<p>Then I ask: is the average across storms far enough from zero, given how much it varies from storm to storm? That's the t-test and the 95 % interval below. If the interval contains zero, I can't rule out that nothing happened.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
@@ -251,14 +264,14 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 </details>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 3]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>Starting 5 days before is smart. Hurricanes are on the news a week before they land, and the desks don't wait for landfall to start positioning. If you only looked from day 0, you'd miss part of the move.</p></div>
+<div class="c-actions"><span>▲ <span class="score">163</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
