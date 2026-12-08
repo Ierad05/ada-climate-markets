@@ -223,10 +223,10 @@
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
 <p>And where do they hit? I matched each of the 116 disasters we study to the states where FEMA declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
-<p>Move the slider: from 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
+<p>Move the slider, and click any state to see which disasters hit it. From 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
-<iframe src="assets/charts/disasters_by_state.html" height="600"></iframe>
-<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades. Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
+<iframe src="assets/charts/disasters_by_state_panel.html" height="540"></iframe>
+<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades. Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">615</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
