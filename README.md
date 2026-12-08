@@ -217,7 +217,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
-<p>For insurers and utilities, that leaves <span class="fill">[N]</span> (stock, storm) pairs out of <span class="fill">[N0]</span>. The $5 rule hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
+<p>For insurers and utilities, that leaves <b>11,722</b> (stock, storm) pairs out of 17,700, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="420"></iframe>
 <div class="chart-caption">(Firm, disaster) pairs of insurers and utilities kept after each filter. Hover over a step to see the number of firms. Sources: Kaggle stock prices, SEC EDGAR.</div>
