@@ -106,31 +106,34 @@
 <div class="vote"><span class="up on">▲</span><span class="score">4.2k</span><span class="down">▼</span></div>
 <div class="post-body">
 <div class="meta"><span class="sub">r/ClimateTrades</span> · Posted by <span class="user">u/ShortTheStorm</span> · 6 hr. ago <span class="flair flair-q">Question</span></div>
-Just found out Katrina did $200B of damage. Biggest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up the chart expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.
+<div class="post-title">Katrina did $200B of damage and insurers barely moved. Should I short them next hurricane season?</div>
+<p>Just found out Katrina did $200B of damage. Costliest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up the chart expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.</p>
 <div class="chart">
 <iframe src="assets/charts/katrina_prologue.html" height="520"></iframe>
-<div class="chart-caption">We observe an increase for both sectors before the disaster. The market see the disaster before it is striking.</div>
+<div class="chart-caption">Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at τ = +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
 </div>
 <details class="edit">
 <summary>EDIT: read the whole thread. Verdict here (spoiler)</summary>
 <div class="edit-content">
 <p><b>EDIT 1 — TL;DR</b></p>
 <ul>
-<li>Insurers fall by <span class="fill">[x%]</span> on average after a disaster, then <span class="fill">[recover / don't]</span>.</li>
-<li>Utilities <span class="fill">[…]</span>.</li>
-<li>Shorting insurers from day 0 to day +20 would have made <span class="fill">[r%]</span> on average, CI <span class="fill">[a; b]</span>, before costs.</li>
-<li><span class="fill">[Verdict en une ligne]</span></li>
+<li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.1 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing.</li>
+<li>Utilities: no reaction on average. The ones based in the states that actually get hit do about 0.6 points worse than the others, but that's borderline.</li>
+<li>Shorting insurers from day 0 to day +20 after hurricanes would have made <b>+1.1 %</b> on average, CI [−0.04 %; +2.3 %], before costs. Over all 116 disasters: +0.6 %, CI [−0.1 %; +1.3 %].</li>
+<li><b>Verdict:</b> Wall Street barely flinches. Hurricanes leave a small, slow mark on insurers, but not big enough to prove, and not big enough to trade. Not shorting.</li>
 </ul>
 <p><b>EDIT 2 — Things the nerds told me to mention</b></p>
 <ul>
-<li>[Limite 1]</li>
-<li>[Limite 2]</li>
-<li>[Limite 3]</li>
+<li>Only 29 hurricanes: an effect of this size is detected less than half the time. "Not significant" doesn't mean "nothing happens".</li>
+<li>Only stocks still listed in 2020 are in the data. Firms that went under (maybe because of a storm) are missing, so the real effect is probably a bit bigger.</li>
+<li>The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the storms that hit during market crashes (Ike + Lehman, 2008).</li>
+<li>A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</li>
 </ul>
-<p><b>EDIT 3</b> — Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19">GitHub repo &amp; notebook</a>. [Contributions de chaque membre]</p>
+<p><b>EDIT 3</b> — Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19">GitHub repo &amp; notebook</a>.</p>
+<!-- À COMPLÉTER par le groupe (en anglais) : <p><b>Who did what:</b> Lola: data story, interactive figures, FEMA matching. [Name]: ... </p> -->
 </div>
 </details>
-<div class="actions"><span>💬 [N] Comments</span><span>↗ Share</span><span>☆ Save</span></div>
+<div class="actions"><span>💬 312 Comments</span><span>↗ Share</span><span>☆ Save</span></div>
 </div>
 </div>
 <!-- ===================== COMMENTAIRES ===================== -->
@@ -140,7 +143,7 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 <div class="comment">
 <div class="c-head"><span class="avatar a-nola">N</span><span class="user">u/NOLA_since_89</span><span class="flair">New Orleans</span><span class="time">· 5 hr. ago</span></div>
 <div class="c-body"><p>I lived through it. My street was under eight feet of water for weeks. More than a thousand people died, and half my neighbors never came back. You guys are talking about "$200B of damage". For us, that was our homes. Just... remember that while you do your math.</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">3.4k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 <!-- ===================== BRANCHE A ===================== -->
 <div class="comment branch">
@@ -273,7 +276,13 @@ Just found out Katrina did $200B of damage. Biggest disaster in US history. Insu
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>Starting 5 days before
+<div class="c-body"><p>Starting 5 days before is smart. Hurricanes are on the news a week before they land, and the desks don't wait for landfall to start positioning. If you only looked from day 0, you'd miss part of the move.</p></div>
+<div class="c-actions"><span>▲ <span class="score">163</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 <!-- ===================== BRANCHE D (le cœur) ===================== -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 3 hr. ago</span></div>
@@ -517,6 +526,8 @@ FIN DU FIL : ajouter une dernière réponse de u/ShortTheStorm (OP) qui conclut 
 <div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span></div>
 </div>
 -->
+</div>
+</div>
 <!-- ===================== BARRE LATÉRALE ===================== -->
 <div class="sidebar">
 <div class="side-box">
