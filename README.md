@@ -25,7 +25,7 @@
   @keyframes flashbg { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 0.18; } 92.5% { opacity: 0; } 94% { opacity: 0.12; } 96% { opacity: 0; } }
   .sub-head { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; border-bottom: 1px solid #ccc; margin-bottom: 0; }
   .sub-head-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px 12px; display: flex; align-items: flex-end; gap: 14px; box-sizing: border-box; }
-  .sub-icon { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; margin-top: -28px; background: radial-gradient(circle at 35% 35%, #2a4f80, #13263f 70%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sub-icon { position: relative; z-index: 2; width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; margin-top: -28px; background: radial-gradient(circle at 35% 35%, #2a4f80, #13263f 70%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .sub-icon svg { animation: spin 14s linear infinite; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
   .ticker { width: 100vw; margin-left: calc(50% - 50vw); margin-bottom: 20px; background: #0b1626; overflow: hidden; white-space: nowrap; border-bottom: 2px solid #f2a900; padding: 7px 0; }
