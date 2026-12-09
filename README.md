@@ -180,7 +180,6 @@
 <!-- ===================== COMMENTAIRES ===================== -->
 <div class="comments">
 <div class="sort">Sort by: <b>Best</b> ▾</div>
-<!-- Commentaire humain en haut du fil -->
 <div class="comment">
 <div class="c-head"><span class="avatar a-nola">N</span><span class="user">u/NOLA_since_89</span><span class="flair">New Orleans</span><span class="time">· 5 hr. ago</span></div>
 <div class="c-body"><p>I lived through it. My street was under eight feet of water for weeks. More than a thousand people died, and half my neighbors never came back. You guys are talking about "$200B of damage". For us, that was our homes. Just... remember that while you do your math.</p></div>
@@ -206,7 +205,7 @@
 <p>Fair point. So how many storms are we actually talking about? I checked: NOAA tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts, wildfires, winter storms and freezes, which creep up over weeks or months, so there's no clean start date.</p>
 <p>So it's not one storm, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
-<iframe src="assets/charts/disasters_over_time.html" height="660"></iframe>
+<iframe src="assets/charts/disasters_over_time.html" height="600"></iframe>
 <div class="chart-caption">Hover over a bar to see the costliest disasters of that year, or switch to "By decade". The two cost peaks: 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: NOAA NCEI.</div>
 </div>
 </div>
