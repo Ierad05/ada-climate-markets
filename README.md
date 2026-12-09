@@ -508,41 +508,63 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 </div>
   
 <!-- ===================== BRANCHE F ===================== -->
-<!--
-À FAIRE (branche F) : "les entreprises situées dans les États touchés réagissent plus ?" (suite de la question de GridBull en fin de branche D)
-CHIFFRES (contrôle géographique, section 6.4, delta = écart des firmes dont le siège est dans un État touché, effets fixes par événement) :
-  - Assureurs : delta = +0.04 point, p = 0.93 -> aucune différence. Logique : un assureur de l'Illinois peut couvrir des maisons en Floride.
-  - Utilities : delta = -0.56 point, p = 0.099 -> les utilities locales font un peu pire (lignes détruites, coûts de réparation), mais limite.
-  - Utilities, ouragans seulement : delta = -0.85 point, p = 0.083 -> même chose, limite.
-  -> Cohérent avec le TL;DR du post ("about 0.6 points worse, but borderline"), garder les mêmes chiffres.
-LIMITES À DIRE : siège social != zone d'activité ; 17 catastrophes sans État FEMA identifié sont exclues de ce test ;
-  le placebo des utilities est biaisé (branche D).
-NE PAS répéter l'analyse P&C : elle est déjà dans la branche D.
-GRAPHE : il existe déjà ! dumbbell_exposure.html (généré par make_story_figures avec l'option all).
-  Remplacer le div "todo" par : <div class="chart"><iframe src="assets/charts/dumbbell_exposure.html" height="440"></iframe><div class="chart-caption">...</div></div>
-FORMULE pour un bloc "show the math" (réponse de sigma_hat) :
-  \[ CAR_{i,e} = \mu_e + \delta\,\text{InState}_{i,e} + \varepsilon_{i,e} \]
-  avec \mu_e un effet fixe par catastrophe et InState = 1 si le siège de la firme est dans un État déclaré sinistré par la FEMA.
-STRUCTURE PROPOSÉE : GridBull "les utilities dans l'œil du cyclone doivent souffrir" -> pandas_and_chill (graphe dumbbell)
-  -> sigma_hat (delta, p-values, "borderline", limites).
--->
+<!-- Numbers: geographic test of results_P3 (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
+     CHECK them against the table printed by make_story_figures --all before publishing. -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>[Commentaire niveau 1]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body"><p>Back to my Louisiana question. Your averages mix a utility in Ohio with one whose power lines are literally underwater. Split them. The ones sitting in the storm's path HAVE to do worse.</p></div>
+<div class="c-actions"><span>▲ <span class="score">612</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>[Réponse]</p>
-<div class="todo">📊 state_exposure_chart.html (pas encore dans assets/charts). Remplace ce bloc par un &lt;div class="chart"&gt; avec l'iframe quand le fichier existe.</div>
+<p>Ok I checked. FEMA tells me which states got a major disaster declaration for each storm, and SEC filings tell me where each company has its headquarters. So for the <i>same</i> storm and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
+<p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 storms, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. Use the menu to flip between sectors and disaster types.</p>
+<div class="chart">
+<iframe src="assets/charts/state_exposure_chart.html" height="540"></iframe>
+<div class="chart-caption">Cumulative return against the market from day 0, for firms headquartered in a FEMA-declared state (solid) vs the same sector elsewhere (dotted). Only storms with firms in both groups. Shaded: 95 % interval across storms. Sources: FEMA, SEC EDGAR, Kaggle prices.</div>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">488</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 3]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-body">
+<p>Two things before anyone celebrates. <b>One:</b> a headquarters is not where the assets are. An insurer in Hartford can write half its home policies in Florida, so "HQ in the hit state" says almost nothing about its losses. That's why insurers show no gap. Utilities are different: their wires and plants are mostly in their home state, so for them the test actually means something.</p>
+<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 storms (mostly hail) have no FEMA-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same storm, the bias we found for utilities in the placebo should cancel out. So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
+<div class="chart">
+<iframe src="assets/charts/state_exposure_delta.html" height="440"></iframe>
+<div class="chart-caption">Extra return over the 10 days after the storm of firms headquartered in a hit state, compared with the same sector elsewhere in the same storm. Diamond: estimate; bar: 95 % interval.</div>
+</div>
+<details class="math">
+<summary>show the math</summary>
+<div class="math-content">
+\[ CAR_{i,e}(0,+10) = \delta \cdot \text{InState}_{i,e} + \mu_e + \varepsilon_{i,e} \]
+\[ \text{InState}_{i,e} = 1 \text{ if the HQ of firm } i \text{ is in a state with a FEMA major disaster declaration for event } e \]
+\[ \mu_e = \text{one intercept per disaster (absorbs everything common to the disaster)}, \quad \text{SE clustered by disaster} \]
+</div>
+</details>
+</div>
+<div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 52 min. ago</span></div>
+<div class="c-body"><p>Matches what we saw on the desk. Nobody shorted Travelers because it's in Connecticut. But a Gulf Coast utility with downed lines? That's repair bills before the regulator lets you pass them on. The rate hike comes, just not within ten days.</p></div>
+<div class="c-actions"><span>▲ <span class="score">174</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="comment downvoted">
+<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 58 min. ago</span></div>
+<div class="c-body"><p>Galaxy brain move: only short the insurers headquartered in Florida when the hurricane hits Florida. 🚀</p></div>
+<div class="c-actions"><span>▲ <span class="score">-37</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 55 min. ago</span></div>
+<div class="c-body"><p>Insurers in the hit state vs elsewhere: +0.04 points. Literally zero. Read the chart, my guy.</p></div>
+<div class="c-actions"><span>▲ <span class="score">256</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
