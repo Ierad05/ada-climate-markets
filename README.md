@@ -8,7 +8,7 @@
   html, body { background: #dae0e6 !important; }
   body { margin: 0 !important; padding: 0 !important; overflow-x: hidden; }
   header, footer { display: none !important; }
-  .wrapper { width: auto !important; max-width: 1100px; margin: 0 auto !important; padding: 0 16px 80px; box-sizing: border-box; }
+  .wrapper { width: auto !important; max-width: 1360px; margin: 0 auto !important; padding: 0 20px 80px; box-sizing: border-box; }
   section { width: 100% !important; float: none !important; padding: 0 !important; max-width: none !important; }
   .forum, .forum p, .forum li, .forum div { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; line-height: 1.55; color: #1c1c1c; }
   .forum p { margin: 0 0 0.7em; }
@@ -24,7 +24,7 @@
   @keyframes bolt { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 1; } 92.5% { opacity: 0.1; } 94% { opacity: 0.9; } 96% { opacity: 0; } }
   @keyframes flashbg { 0%, 90%, 100% { opacity: 0; } 91% { opacity: 0.18; } 92.5% { opacity: 0; } 94% { opacity: 0.12; } 96% { opacity: 0; } }
   .sub-head { width: 100vw; margin-left: calc(50% - 50vw); background: #fff; border-bottom: 1px solid #ccc; margin-bottom: 0; }
-  .sub-head-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px 12px; display: flex; align-items: flex-end; gap: 14px; box-sizing: border-box; }
+  .sub-head-inner { max-width: 1360px; margin: 0 auto; padding: 0 20px 12px; display: flex; align-items: flex-end; gap: 14px; box-sizing: border-box; }
   .sub-icon { position: relative; z-index: 2; width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; margin-top: -28px; background: radial-gradient(circle at 35% 35%, #2a4f80, #13263f 70%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .sub-icon svg { animation: spin 14s linear infinite; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
@@ -42,7 +42,7 @@
   .sub-name { font-size: 14px !important; color: #7c7c7c !important; }
   .sub-join { margin-left: auto; background: #0079d3; color: #fff !important; font-weight: 700; font-size: 14px !important; border-radius: 999px; padding: 6px 22px; }
   /* ---------- Mise en page : fil + barre latérale ---------- */
-  .forum-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .forum-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
   @media (max-width: 900px) { .forum-layout { grid-template-columns: 1fr; } .sidebar { order: -1; } }
   /* ---------- Post principal ---------- */
   .post { display: flex; background: #fff; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
@@ -65,7 +65,7 @@
   .a-short { background: #ff4500; } .a-grid { background: #e0a800; } .a-pandas { background: #2e9e5b; }
   .a-sigma { background: #6a4bc4; } .a-old { background: #7a6250; } .a-nola { background: #2a78d6; }
   /* ---------- Graphiques et blocs à produire ---------- */
-  .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; }
+  .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; overflow-x: auto; }
   .chart iframe { display: block; width: 100%; border: none; }
   .chart-caption { font-size: 12px !important; color: #7c7c7c !important; padding: 4px 6px 2px; }
   .todo { border: 2px dashed #f2a900; background: #fffbea; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px !important; color: #7a5b00 !important; }
