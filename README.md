@@ -135,8 +135,8 @@
 <span class="sub-join">Joined</span>
 </div></div>
 <div class="ticker"><div class="ticker-track">
-<span><b>INSURERS</b> · HURRICANES · 10D <span class="dn">▼ 0.72%</span> p=0.09 &nbsp;|&nbsp; <b>INSURERS</b> · HURRICANES · 20D <span class="dn">▼ 1.14%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · HURRICANES <span class="dn">▼ 0.30%</span> &nbsp;|&nbsp; <b>INSURERS</b> · FLOODS <span class="dn">▼ 0.05%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · FLOODS <span class="up">▲ 0.38%</span> &nbsp;|&nbsp; <b>SHORT INSURERS</b> · 0→+20D <span class="up">▲ 1.1%</span> before costs &nbsp;|&nbsp; <b>PLACEBO</b> p≈0.05 &nbsp;|&nbsp; <b>HOLM</b> p=0.27 &nbsp;|&nbsp; <b>116</b> DISASTERS · 1980–2019 &nbsp;|&nbsp; <b>KATRINA</b> $200B</span>
-<span aria-hidden="true"><b>INSURERS</b> · HURRICANES · 10D <span class="dn">▼ 0.72%</span> p=0.09 &nbsp;|&nbsp; <b>INSURERS</b> · HURRICANES · 20D <span class="dn">▼ 1.14%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · HURRICANES <span class="dn">▼ 0.30%</span> &nbsp;|&nbsp; <b>INSURERS</b> · FLOODS <span class="dn">▼ 0.05%</span> &nbsp;|&nbsp; <b>UTILITIES</b> · FLOODS <span class="up">▲ 0.38%</span> &nbsp;|&nbsp; <b>SHORT INSURERS</b> · 0→+20D <span class="up">▲ 1.1%</span> before costs &nbsp;|&nbsp; <b>PLACEBO</b> p≈0.05 &nbsp;|&nbsp; <b>HOLM</b> p=0.27 &nbsp;|&nbsp; <b>116</b> DISASTERS · 1980–2019 &nbsp;|&nbsp; <b>KATRINA</b> $200B</span>
+<span><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,722</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
+<span aria-hidden="true"><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,722</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
 </div></div>
 <div class="forum-layout">
 <!-- ===================== COLONNE PRINCIPALE ===================== -->
@@ -230,13 +230,6 @@
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">615</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 3 hr. ago</span></div>
-<div class="c-body"><p>See? Gulf coast utilities get hit every couple of years and they're still standing. Regulated monopolies, bro: the storm takes the lines down, the customers pay to rebuild them. That's why I'm long.</p></div>
-<div class="c-actions"><span>▲ <span class="score">88</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -331,12 +324,34 @@
 <p>Three things jump out. <b>One:</b> nothing happens on landfall day. No crash, no panic. <b>Two:</b> after hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and −1.1 % after 20. <b>Three:</b> after floods and severe storms, basically nothing, for both sectors.</p>
 <p>But before you get excited: with only 29 hurricanes, a statistician would say p = 0.09. Not enough to be sure. And once you account for the fact that I tested three disaster types, it's even weaker.</p>
 <div class="chart">
-<iframe src="assets/charts/sector_caar_by_type.html" height="520"></iframe>
-<div class="chart-caption">CAAR at day +20 (from day 0): −1.14 % for insurers and −0.63 % for utilities after hurricanes; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Floods and severe storms: no clear reaction. Shaded areas: 95 % confidence intervals.</div>
+<iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
+<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type: use the menu to switch between insurers and utilities, and between all disasters, hurricanes, floods and severe storms. After hurricanes: −1.14 % for insurers and −0.63 % for utilities at day +20; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Shaded bands: 95 % confidence intervals across events.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">1.8k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body">
+<p>Fellas, i feel like we're only looking at utilities when there's hurricanes, but thats not the full picture. Shouldn't we also talk about floods and storms? Like, utilities should clearly be winners in this case since the power demand would obviously spike...</p>
+</div>
+<div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body">
+<p>I checked it all since I think it's indeed important to look at every type of disaster. None of these reactions is statistically significant, at least with the data I could find.</p>
+<p>Overall, utilities show nothing (+0.11 %):</p>
+<ul>
+<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.63 % at day +20), which is the opposite of what you suggested.</li>
+<li>For floods (+0.38 %) and severe storms (+0.21 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
+</ul>
+<p>Same goes for insurers, for floods (−0.05 %) as well as severe storms (−0.17 %). Pick any of them in the menu of sigma_hat's chart above to see the curves.</p>
+</div>
+<div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body"><p>−1.1 % every hurricane, that's a free lunch. Short insurers on landfall, cover a month later, repeat every season. Or go long utilities and short insurers at the same time. How much would I have made?</p></div>
@@ -437,93 +452,21 @@
 </div>
 </div>
 </div>
-<div class="comment">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>So my utilities did... nothing? After hurricanes they're even slightly down. Fine. But averages hide stuff. I bet the ones actually sitting in the storm's path tell a different story.</p></div>
-<div class="c-actions"><span>▲ <span class="score">57</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
-</div>
-<!-- ===================== BRANCHE E ===================== -->
-<!--
-À FAIRE (branche E) : "et les autres catastrophes / les utilities profitent de la reconstruction ?"
-CHIFFRES (tableau récap 6.3.5, CAR [0, +10]) :
-- Utilities, toutes catastrophes : +0.11 %, p = 0.64
-- Utilities, ouragans : -0.30 %, p = 0.63 (et -0.63 % à +20 jours)
-- Utilities, inondations : +0.38 %, p = 0.32 ; orages violents : +0.21 %, p = 0.47
-- Assureurs, inondations : -0.09 %, p = 0.86 ; orages violents : -0.20 %, p = 0.60
-- Pondéré par le coût de la catastrophe : -0.33 % (vérifier dans results_P3 à quel secteur / type correspond ce chiffre)
-- Placebo utilities biaisé : 44.5 % de faux positifs (branche D)
-VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, 194, -42) et supprimer les commentaires/placeholders avant publication.
--->
-<div class="comment branch">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body">
-<p>Fellas, i feel like we're only looking at utilities when there's hurricanes, but thats not the full picture. Shouldn't we also talk about floods and storms? Like, utilities should clearly be winners in this case since they have to repair the grid, and the power demand would obviously spike...</p>
-</div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body">
-<p>I checked it all since I think it's indeed important to look at every type of disaster. The impact of severe climate disasters is statistically not significant, at least with the data I could find.</p>
-<p>Overall, utilities show nothing (+0.11 %):</p>
-<ul>
-<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.63 % at day +20), which is the opposite of what you suggested.</li>
-<li>For floods (+0.38 %) and severe storms (+0.21 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
-</ul>
-<p>Same goes for insurers, for floods (−0.09 %) as well as severe storms (−0.20 %).</p>
-<p>Here's the interactive chart, so you can visualize and precisely see the numbers behind what I'm summarizing. You have a drop-down menu so you can choose any type of disaster and pick between insurers and utilities.</p>
-<div class="chart">
-<iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
-<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type. Use the dropdown menu to switch between insurers and utilities across all disasters, hurricanes, floods, and severe storms. Shaded bands show 95 % confidence intervals across events.</div>
-</div>
-</div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body">
-<p>u/GridBull I don't want you to take it the wrong way, but data analysis is not just throwing out a hypothesis and assuming you're right, you have to be skeptical about your assumptions and test them rigorously.</p>
-<p>And let's not forget: the utility placebo test from earlier gave us a <b>44.5 %</b> false-positive rate. So even if a number <i>did</i> look positive on utilities, you couldn't really trust the test anyway.</p>
-</div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
-<div class="comment">
-<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>
-First off, the rates are fixed by state regulators, so the prices won't spike and there is no real immediate benefit for utilities: regulated utilities eventually pass rebuilding costs on to customers through rate cases. It's the same for grid repair costs : the rebuilding isn't going to happen over a few days, it takes years, there is not immediate earnings, so no incentive for trading. 
-So there is an impact, but it's more long-term and diluted, which is the opposite of what we are talking about. 
-</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-<div class="comment downvoted">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>Cool spreadsheets nerds, I'm still staying long utilities—dividends don't care about your p-values.</p></div>
-<div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
-  
 <!-- ===================== BRANCHE F ===================== -->
 <!-- Numbers: geographic test of results_P3 (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
      CHECK them against the table printed by make_story_figures --all before publishing. -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>Back to my Louisiana question. Your averages mix a utility in Ohio with one whose power lines are literally underwater. Split them. The ones sitting in the storm's path HAVE to do worse.</p></div>
+<div class="c-body"><p>So my utilities did... nothing? After hurricanes they're even slightly down. Fine. But averages hide stuff: your averages mix a utility in Ohio with one whose power lines are literally underwater. Split them. The ones sitting in the storm's path HAVE to do worse.</p></div>
 <div class="c-actions"><span>▲ <span class="score">612</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
 <p>Ok I checked. FEMA tells me which states got a major disaster declaration for each storm, and SEC filings tell me where each company has its headquarters. So for the <i>same</i> storm and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
-<p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 storms, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. Use the menu to flip between sectors and disaster types.</p>
-<div class="chart">
-<iframe src="assets/charts/state_exposure_chart.html" height="540"></iframe>
-<div class="chart-caption">Cumulative return against the market from day 0, for firms headquartered in a FEMA-declared state (solid) vs the same sector elsewhere (dotted). Only storms with firms in both groups. Shaded: 95 % interval across storms. Sources: FEMA, SEC EDGAR, Kaggle prices.</div>
-</div>
+<p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 storms, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. sigma_hat's chart below has all eight comparisons.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">488</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
@@ -531,7 +474,7 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
 <p>Two things before anyone celebrates. <b>One:</b> a headquarters is not where the assets are. An insurer in Hartford can write half its home policies in Florida, so "HQ in the hit state" says almost nothing about its losses. That's why insurers show no gap. Utilities are different: their wires and plants are mostly in their home state, so for them the test actually means something.</p>
-<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 storms (mostly hail) have no FEMA-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same storm, the bias we found for utilities in the placebo should cancel out. So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
+<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 storms (mostly hail) have no FEMA-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same storm, the bias we found for utilities in the placebo should mostly cancel out (that is our guess, we did not test it). So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
 <div class="chart">
 <iframe src="assets/charts/state_exposure_delta.html" height="440"></iframe>
 <div class="chart-caption">Extra return over the 10 days after the storm of firms headquartered in a hit state, compared with the same sector elsewhere in the same storm. Diamond: estimate; bar: 95 % interval.</div>
@@ -546,25 +489,6 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 </details>
 </div>
 <div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 52 min. ago</span></div>
-<div class="c-body"><p>Matches what we saw on the desk. Nobody shorted Travelers because it's in Connecticut. But a Gulf Coast utility with downed lines? That's repair bills before the regulator lets you pass them on. The rate hike comes, just not within ten days.</p></div>
-<div class="c-actions"><span>▲ <span class="score">174</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="comment downvoted">
-<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 58 min. ago</span></div>
-<div class="c-body"><p>Galaxy brain move: only short the insurers headquartered in Florida when the hurricane hits Florida. 🚀</p></div>
-<div class="c-actions"><span>▲ <span class="score">-37</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 55 min. ago</span></div>
-<div class="c-body"><p>Insurers in the hit state vs elsewhere: +0.04 points. Literally zero. Read the chart, my guy.</p></div>
-<div class="c-actions"><span>▲ <span class="score">256</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
 </div>
@@ -608,18 +532,6 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 </div>
 </div>
 </div>
-<div class="comment downvoted">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 48 min. ago</span></div>
-<div class="c-body"><p>Storms are 7x more frequent than in the '80s. Obviously the market freaks out more every decade, no chart needed.</p></div>
-<div class="c-actions"><span>▲ <span class="score">-18</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 42 min. ago</span></div>
-<div class="c-body"><p>More storms, same shrug. Look at the dots. Been there in '92, been there in '05, still unimpressed.</p></div>
-<div class="c-actions"><span>▲ <span class="score">97</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
 </div>
 </div>
 <!-- ===================== FIN DU FIL : OP ===================== -->
@@ -628,13 +540,6 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 <div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p></div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
-<!-- Exemple de commentaire contredit par les données : ajoute la classe "downvoted"
-<div class="comment downvoted">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>[Texte]</p></div>
-<div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span></div>
-</div>
--->
 </div>
 </div>
 <!-- ===================== BARRE LATÉRALE ===================== -->
@@ -666,6 +571,5 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 </div>
 </div>
 </div>
-
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
