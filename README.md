@@ -468,7 +468,7 @@ VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, -42) et supprimer 
 <div class="c-body">
 <p>[Draft — u/pandas_and_chill (empirical data scientist): introduces the interactive sector × disaster type explorer. Utilities show nothing across all disasters (+0.11%, p = 0.64), slightly negative after hurricanes (-0.30% at +10d, -0.63% at +20d), and flat after floods (+0.38%, p = 0.32) and severe storms (+0.21%, p = 0.47). Insurers are also flat after floods (-0.05%, p = 0.92) and severe storms (-0.17%, p = 0.64). Cost-weighting shrinks the effect (-0.33%) rather than amplifying it. Caveat: utility placebo has a 44.5% false-positive rate.]</p>
 <div class="chart">
-<iframe src="assets/charts/sector_caar_explorer.html" height="550"></iframe>
+<iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
 <div class="chart-caption">[Draft caption — Daily CAAR (-5 to +20 trading days) by sector and disaster type, with 95% confidence bands across events.]</div>
 </div>
 </div>
