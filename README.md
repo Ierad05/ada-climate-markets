@@ -68,6 +68,7 @@
   .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; overflow-x: auto; }
   .chart iframe { display: block; width: 100%; border: none; }
   .chart-caption { font-size: 12px !important; color: #7c7c7c !important; padding: 4px 6px 2px; }
+  .forum .post-body > p, .forum .c-body > p, .forum .c-body > ul { max-width: 78ch; }
   .todo { border: 2px dashed #f2a900; background: #fffbea; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px !important; color: #7a5b00 !important; }
   .fill { background: #fff3a8; padding: 0 4px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 0.92em !important; }
   /* ---------- EDIT du post (verdict) ---------- */
@@ -149,8 +150,8 @@
 <div class="post-title">Katrina did $200B of damage and insurers barely moved. Should I short them next hurricane season?</div>
 <p>Just found out Katrina did $200B of damage. Costliest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up the chart expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.</p>
 <div class="chart">
-<iframe src="assets/charts/katrina_prologue.html" height="520"></iframe>
-<div class="chart-caption">Day 0 is the Louisiana landfall (29 Aug 2005), when the levees fail. Insurers start falling right after it and lose about 2 % against the market by day +10, then recover. Utilities were already rising before landfall and keep going up. One storm only: an anecdote, not a result.</div>
+<iframe src="assets/charts/katrina_prologue.html" height="480"></iframe>
+<div class="chart-caption">Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at day +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
 </div>
 <details class="edit">
 <summary>EDIT: read the whole thread. Verdict here (spoiler)</summary>
