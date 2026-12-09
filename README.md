@@ -571,44 +571,62 @@ So there is an impact, but it's more long-term and diluted, which is the opposit
 </div>
 </div>
 <!-- ===================== BRANCHE G ===================== -->
-<!--
-À FAIRE (branche G) : "avec le changement climatique, la réaction empire ?"
-CHIFFRES (section 6.5) :
-  - Tendance dans le temps, toutes firmes : b = +0.005 point par décennie, p = 0.99 -> aucune tendance.
-  - Panel constant (seulement les firmes présentes sur toute la période) : assureurs b entre -0.60 et -1.12 point par décennie, p <= 0.012
-    -> tendance négative, MAIS exploratoire (pas prévu au départ, peu de firmes dans les années 80) : à présenter comme une piste, pas un résultat.
-LIMITES À DIRE : très peu de firmes par catastrophe dans les années 80 (filtre des 5 $, branche C) ; seules les entreprises encore cotées en 2020 sont dans les données (biais du survivant) ;
-  les coûts NOAA sont déjà corrigés de l'inflation.
-FORMULE : celle ci-dessous était fausse, elle ne correspondait pas au code. Remplacée par la régression réellement estimée
-  (CAR_pct ~ C(sector) + C(sector):decade + log_cost, avec decade = (year - 2000) / 10).
-  ATTENTION : le texte "méthode" de la section 6.5 dans results_P3 doit aussi être corrigé (il mentionne VIF, un modèle sans coût et des dummies de décennie qui n'ont pas été faits).
-GRAPHE : time_trend_chart.html n'existe pas encore. À coder dans story_figures.py : un point par catastrophe (CAR des assureurs [0, +10]) en fonction de l'année,
-  couleur = type, avec la droite de tendance (et éventuellement celle du panel constant en pointillé).
-STRUCTURE PROPOSÉE : OldDeskTrader "les ouragans sont de pire en pire, le marché doit réagir de plus en plus" -> sigma_hat : rien sur l'ensemble,
-  une pente négative seulement dans le panel constant, exploratoire.
-  Option : un commentaire "downvoted" de quelqu'un qui affirme "it's getting worse every decade, obviously" contredit par b = +0.005.
-FIN DU FIL : ajouter une dernière réponse de u/ShortTheStorm (OP) qui conclut "not shorting", cohérent avec l'EDIT du post.
--->
+<!-- Numbers: results_P3 6.5 outputs (CAR(0,+10), CAR ~ C(sector) + C(sector):decade + log_cost, SE clustered by event).
+     Constant panel: CHECK the exact slope in 6.6 before adding a number. -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
+<div class="c-body"><p>Last thing. In '92, Andrew put several insurers out of business and nobody saw it coming. Since then we got catastrophe models, cat bonds, way more reinsurance. So which is it: did the market learn to shrug storms off, or is it more nervous now that every season costs more?</p></div>
+<div class="c-actions"><span>▲ <span class="score">395</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 50 min. ago</span></div>
 <div class="c-body">
-<p>[Commentaire niveau 1]</p>
-<div class="todo">📊 time_trend_chart.html (pas encore dans assets/charts). Remplace ce bloc par un &lt;div class="chart"&gt; avec l'iframe quand le fichier existe.</div>
+<p>Ok I checked. One dot per storm since 1980: how much insurers beat or missed the market in the 10 days after. Hover a dot for the storm's name and cost, click the legend to hide a disaster type.</p>
+<p>Honestly? It's a cloud. Single storms swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.89), already controlling for the fact that storms got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. <b>The bill grew. The reaction to each storm didn't.</b></p>
+<div class="chart">
+<iframe src="assets/charts/time_trend_chart.html" height="460"></iframe>
+<div class="chart-caption">Return of the insurer portfolio against the market over the 10 days after each disaster, 1980–2019. Colour: disaster type. Solid line: trend over all insurers (at the median disaster cost). Dashed: only the insurers listed over the whole period (exploratory).</div>
+</div>
+</div>
+<div class="c-actions"><span>▲ <span class="score">281</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 45 min. ago</span></div>
+<div class="c-body">
+<p>"Flat" means "we can't see a change", not "nothing changed". 116 storms over 40 years, with only a handful of insurers per storm in the '80s (the $5 rule from earlier), is not much to see a trend. What the data does say: a change of more than about 2 points over the four decades is unlikely. Utilities: flat too (−0.10 points per decade, p = 0.62). And bigger disasters don't clearly hit harder (p = 0.25).</p>
+<p>One hint in OldDeskTrader's direction: if I keep only the insurers listed over the whole period (the dashed line), the drop does get stronger over time. But that's a small group of survivors, and remember that firms which went under aren't in our data at all. Exploratory, not a result.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
 \[ CAR_{e,s} = \gamma_s + b_s\,\text{decade}_e + c\,\log(\text{cost}_e) + \varepsilon_{e,s}, \qquad \text{decade}_e = \frac{\text{year}_e - 2000}{10} \]
+\[ \hat b_{ins} = +0.04 \ [-0.49, +0.57],\ p = 0.89 \qquad \hat b_{util} = -0.10 \ [-0.51, +0.30],\ p = 0.62 \qquad \hat c = -0.16,\ p = 0.25 \]
+\[ \text{SE clustered by event; costs in 2024 USD (NOAA, CPI-adjusted)} \]
 </div>
 </details>
 </div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-actions"><span>▲ <span class="score">203</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+<div class="comment downvoted">
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 48 min. ago</span></div>
+<div class="c-body"><p>Storms are 7x more frequent than in the '80s. Obviously the market freaks out more every decade, no chart needed.</p></div>
+<div class="c-actions"><span>▲ <span class="score">-18</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
-<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 45 min. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
-<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 42 min. ago</span></div>
+<div class="c-body"><p>More storms, same shrug. Look at the dots. Been there in '92, been there in '05, still unimpressed.</p></div>
+<div class="c-actions"><span>▲ <span class="score">97</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
+</div>
+</div>
+</div>
+<!-- ===================== FIN DU FIL : OP ===================== -->
+<div class="comment branch">
+<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 30 min. ago</span></div>
+<div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p></div>
+<div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 <!-- Exemple de commentaire contredit par les données : ajoute la classe "downvoted"
 <div class="comment downvoted">
