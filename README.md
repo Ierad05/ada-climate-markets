@@ -484,7 +484,7 @@ VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, 194, -42) et suppr
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>u/GridBull I don't want you to take it the wrong way, but data analysis is not just throwing out a hypothesis and assuming you're right—you have to be skeptical about your assumptions and test them rigorously.</p>
+<p>u/GridBull I don't want you to take it the wrong way, but data analysis is not just throwing out a hypothesis and assuming you're right, you have to be skeptical about your assumptions and test them rigorously.</p>
 <p>And let's not forget: the utility placebo test from earlier gave us a <b>44.5 %</b> false-positive rate. So even if a number <i>did</i> look positive on utilities, you couldn't really trust the test anyway.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
@@ -493,12 +493,15 @@ VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, 194, -42) et suppr
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>[Draft — u/OldDeskTrader (pragmatic ex-trader): explains why regulated utilities don't get a rebuilding windfall. Rates are fixed by state regulators, and grid repair costs are only gradually recouped through rate cases over years—no immediate earnings boost to trade.]</p></div>
+<div class="c-body"><p>
+First off, the rates are fixed by state regulators, so the prices won't spike and there is no real immediate benefit for utilities: regulated utilities eventually pass rebuilding costs on to customers through rate cases. It's the same for grid repair costs : the rebuilding isn't going to happen over a few days, it takes years, there is not immediate earnings, so no incentive for trading. 
+So there is an impact, but it's more long-term and diluted, which is the opposite of what we are talking about. 
+</p></div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 <div class="comment downvoted">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>[Draft — optional downvoted reply — u/GridBull (overconfident bagholder): brushes off the flat stats and insists on staying long utilities anyway.]</p></div>
+<div class="c-body"><p>Cool spreadsheets nerds, I'm still staying long utilities—dividends don't care about your p-values.</p></div>
 <div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
