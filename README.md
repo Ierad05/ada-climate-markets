@@ -447,37 +447,46 @@
 <!-- ===================== BRANCHE E ===================== -->
 <!--
 À FAIRE (branche E) : "et les autres catastrophes / les utilities profitent de la reconstruction ?"
-IDÉE : GridBull pense que les utilities montent après une catastrophe (reconstruction, demande). Les données disent : rien.
-CHIFFRES (tableau récap 6.3.5, CAR [0, +10], nouveau run) :
-  - Utilities, toutes catastrophes : +0.11 %, p = 0.64
-  - Utilities, ouragans : -0.30 %, p = 0.63 (et -0.63 % à +20 jours) -> même légèrement négatif, l'inverse de son pari
-  - Utilities, inondations : +0.38 %, p = 0.32 ; orages violents : +0.21 %, p = 0.47
-  - Assureurs, inondations : -0.05 %, p = 0.92 ; orages violents : -0.17 %, p = 0.64
-  - Pondéré par le coût de la catastrophe : l'effet DIMINUE (-0.33 %) au lieu d'augmenter -> "plus c'est cher, plus ça baisse" est faux.
-    (vérifier dans results_P3 à quel secteur / type correspond ce -0.33 %)
-À RAPPELER : le placebo des utilities est biaisé (branche D : 44.5 % de faux positifs), donc même ces "rien" sont à prendre avec prudence.
-GRAPHE : sector_caar_explorer.html n'existe pas encore. À coder dans src/viz/story_figures.py :
-  CAAR par jour (-5 à +20) avec IC 95 %, un menu déroulant secteur x type de catastrophe. Puis remplacer le bloc "todo" par l'iframe.
-STRUCTURE PROPOSÉE : GridBull (niveau 1) "utilities = gagnantes de la reconstruction" -> pandas_and_chill montre l'explorer, rien nulle part
-  -> OldDeskTrader explique pourquoi (régulées : les tarifs sont fixés par l'État, la reconstruction ne leur rapporte rien tout de suite).
-  Option : un commentaire "downvoted" de GridBull qui insiste (voir l'exemple en bas).
-VOTES : remplacer [votes] par des nombres (ex. 274, 198). Aucun texte français visible : supprimer le div "todo" à la fin.
+CHIFFRES (tableau récap 6.3.5, CAR [0, +10]) :
+- Utilities, toutes catastrophes : +0.11 %, p = 0.64
+- Utilities, ouragans : -0.30 %, p = 0.63 (et -0.63 % à +20 jours)
+- Utilities, inondations : +0.38 %, p = 0.32 ; orages violents : +0.21 %, p = 0.47
+- Assureurs, inondations : -0.05 %, p = 0.92 ; orages violents : -0.17 %, p = 0.64
+- Pondéré par le coût de la catastrophe : -0.33 % (vérifier dans results_P3 à quel secteur / type correspond ce chiffre)
+- Placebo utilities biaisé : 44.5 % de faux positifs (branche D)
+VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, -42) et supprimer les commentaires/placeholders avant publication.
 -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>[Commentaire niveau 1]</p>
-<div class="todo">📊 sector_caar_explorer.html (pas encore dans assets/charts). Quand le fichier existe, remplace ce bloc par :<br>&lt;div class="chart"&gt;&lt;iframe src="assets/charts/sector_caar_explorer.html" height="550"&gt;&lt;/iframe&gt;&lt;/div&gt;</div>
+<p>[Draft — u/GridBull (stubborn bull): argues that looking only at hurricanes misses the bigger picture. After floods and severe storms, utilities should rally as rebuilding winners driven by grid repairs and surging power demand.]</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
-<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>[Réponse niveau 2]</p></div>
+<div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body">
+<p>[Draft — u/pandas_and_chill (empirical data scientist): introduces the interactive sector × disaster type explorer. Utilities show nothing across all disasters (+0.11%, p = 0.64), slightly negative after hurricanes (-0.30% at +10d, -0.63% at +20d), and flat after floods (+0.38%, p = 0.32) and severe storms (+0.21%, p = 0.47). Insurers are also flat after floods (-0.05%, p = 0.92) and severe storms (-0.17%, p = 0.64). Cost-weighting shrinks the effect (-0.33%) rather than amplifying it. Caveat: utility placebo has a 44.5% false-positive rate.]</p>
+<div class="chart">
+<iframe src="assets/charts/sector_caar_explorer.html" height="550"></iframe>
+<div class="chart-caption">[Draft caption — Daily CAAR (-5 to +20 trading days) by sector and disaster type, with 95% confidence bands across events.]</div>
+</div>
+</div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
+<div class="comment">
+<div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
+<div class="c-body"><p>[Draft — u/OldDeskTrader (pragmatic ex-trader): explains why regulated utilities don't get a rebuilding windfall. Rates are fixed by state regulators, and grid repair costs are only gradually recouped through rate cases over years—no immediate earnings boost to trade.]</p></div>
+<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+<div class="comment downvoted">
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 1 hr. ago</span></div>
+<div class="c-body"><p>[Draft — optional downvoted reply — u/GridBull (overconfident bagholder): brushes off the flat stats and insists on staying long utilities anyway.]</p></div>
+<div class="c-actions"><span>▲ <span class="score">-42</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 </div>
 </div>
+</div>
+  
 <!-- ===================== BRANCHE F ===================== -->
 <!--
 À FAIRE (branche F) : "les entreprises situées dans les États touchés réagissent plus ?" (suite de la question de GridBull en fin de branche D)
