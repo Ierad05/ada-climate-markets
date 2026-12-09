@@ -451,28 +451,45 @@ CHIFFRES (tableau récap 6.3.5, CAR [0, +10]) :
 - Utilities, toutes catastrophes : +0.11 %, p = 0.64
 - Utilities, ouragans : -0.30 %, p = 0.63 (et -0.63 % à +20 jours)
 - Utilities, inondations : +0.38 %, p = 0.32 ; orages violents : +0.21 %, p = 0.47
-- Assureurs, inondations : -0.05 %, p = 0.92 ; orages violents : -0.17 %, p = 0.64
+- Assureurs, inondations : -0.09 %, p = 0.86 ; orages violents : -0.20 %, p = 0.60
 - Pondéré par le coût de la catastrophe : -0.33 % (vérifier dans results_P3 à quel secteur / type correspond ce chiffre)
 - Placebo utilities biaisé : 44.5 % de faux positifs (branche D)
-VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, -42) et supprimer les commentaires/placeholders avant publication.
+VOTES : remplacer [votes] par des nombres (ex. 142, 318, 265, 194, -42) et supprimer les commentaires/placeholders avant publication.
 -->
 <div class="comment branch">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="flair">⚡ Long utilities</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>[Draft — u/GridBull (stubborn bull): argues that looking only at hurricanes misses the bigger picture. After floods and severe storms, utilities should rally as rebuilding winners driven by grid repairs and surging power demand.]</p>
+<p>Fellas, i feel like we're only looking at utilities when there's hurricanes, but thats not the full picture. Shouldn't we also talk about floods and storms? Like, utilities should clearly be winners in this case since they have to repair the grid, and the power demand would obviously spike...</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>[Draft — u/pandas_and_chill (empirical data scientist): introduces the interactive sector × disaster type explorer. Utilities show nothing across all disasters (+0.11%, p = 0.64), slightly negative after hurricanes (-0.30% at +10d, -0.63% at +20d), and flat after floods (+0.38%, p = 0.32) and severe storms (+0.21%, p = 0.47). Insurers are also flat after floods (-0.05%, p = 0.92) and severe storms (-0.17%, p = 0.64). Cost-weighting shrinks the effect (-0.33%) rather than amplifying it. Caveat: utility placebo has a 44.5% false-positive rate.]</p>
+<p>I checked it all since I think it's indeed important to look at every type of disaster. The impact of severe climate disasters is statistically not significant, at least with the data I could find.</p>
+<p>Overall, utilities show nothing (+0.11 %):</p>
+<ul>
+<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.63 % at day +20), which is the opposite of what you suggested.</li>
+<li>For floods (+0.38 %) and severe storms (+0.21 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
+</ul>
+<p>Same goes for insurers, for floods (−0.09 %) as well as severe storms (−0.20 %).</p>
+<p>Here's the interactive chart, so you can visualize and precisely see the numbers behind what I'm summarizing. You have a drop-down menu so you can choose any type of disaster and pick between insurers and utilities.</p>
 <div class="chart">
 <iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
-<div class="chart-caption">[Draft caption — Daily CAAR (-5 to +20 trading days) by sector and disaster type, with 95% confidence bands across events.]</div>
+<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type. Use the dropdown menu to switch between insurers and utilities across all disasters, hurricanes, floods, and severe storms. Shaded bands show 95 % confidence intervals across events.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="flair">∑ Stats</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body">
+<p>u/GridBull I don't want you to take it the wrong way, but data analysis is not just throwing out a hypothesis and assuming you're right—you have to be skeptical about your assumptions and test them rigorously.</p>
+<p>And let's not forget: the utility placebo test from earlier gave us a <b>44.5 %</b> false-positive rate. So even if a number <i>did</i> look positive on utilities, you couldn't really trust the test anyway.</p>
+</div>
+<div class="c-actions"><span>▲ <span class="score">[votes]</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
+</div>
+</div>
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="flair">🏛 Ex-trader</span><span class="time">· 1 hr. ago</span></div>
