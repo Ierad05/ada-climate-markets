@@ -267,8 +267,8 @@
 <p> <b>3.</b> When two storms hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the storms go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
-<iframe src="assets/charts/events_funnel.html" height="380"></iframe>
-<div class="chart-caption">From all US billion-dollar disasters (1980–2024) to the 116 events of the study. Source: NOAA NCEI.</div>
+<iframe src="assets/charts/events_funnel.html" height="700"></iframe>
+<div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: NOAA NCEI.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
