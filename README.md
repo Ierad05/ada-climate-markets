@@ -65,7 +65,7 @@
   .a-short { background: #ff4500; } .a-grid { background: #e0a800; } .a-pandas { background: #2e9e5b; }
   .a-sigma { background: #6a4bc4; } .a-old { background: #7a6250; } .a-nola { background: #2a78d6; }
   /* ---------- Graphiques et blocs à produire ---------- */
-  .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; overflow-x: auto; }
+  .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; }
   .chart iframe { display: block; width: 100%; border: none; }
   .chart-caption { font-size: 12px !important; color: #7c7c7c !important; padding: 4px 6px 2px; }
   .forum .post-body > p, .forum .c-body > p, .forum .c-body > ul { max-width: 78ch; }
@@ -267,7 +267,7 @@
 <p> <b>3.</b> When two storms hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the storms go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
-<iframe src="assets/charts/events_funnel.html" height="700"></iframe>
+<iframe src="assets/charts/events_funnel.html" height="720"></iframe>
 <div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: NOAA NCEI.</div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
@@ -278,7 +278,7 @@
 <p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
 <p>For insurers and utilities, that leaves <b>11,571</b> (stock, storm) pairs out of 17,479, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
 <div class="chart">
-<iframe src="assets/charts/pairs_funnel.html" height="780"></iframe>
+<iframe src="assets/charts/pairs_funnel.html" height="840"></iframe>
 <div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: Kaggle stock prices, SEC EDGAR.</div>
 </div>
 </div>
