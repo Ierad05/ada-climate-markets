@@ -149,8 +149,8 @@
 <span class="sub-join">Joined</span>
 </div></div>
 <div class="ticker"><div class="ticker-track">
-<span><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,722</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
-<span aria-hidden="true"><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,722</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
+<span><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,571</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
+<span aria-hidden="true"><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,571</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
 </div></div>
 <div class="forum-layout">
 <!-- ===================== COLONNE PRINCIPALE ===================== -->
@@ -276,10 +276,10 @@
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
-<p>For insurers and utilities, that leaves <b>11,722</b> (stock, storm) pairs out of 17,700, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
+<p>For insurers and utilities, that leaves <b>11,571</b> (stock, storm) pairs out of 17,479, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
 <div class="chart">
-<iframe src="assets/charts/pairs_funnel.html" height="420"></iframe>
-<div class="chart-caption">(Firm, disaster) pairs of insurers and utilities kept after each filter: 17,700 at the start, 11,722 at the end (222 firms). Hover over a step to see the number of firms. Sources: Kaggle stock prices, SEC EDGAR.</div>
+<iframe src="assets/charts/pairs_funnel.html" height="780"></iframe>
+<div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: Kaggle stock prices, SEC EDGAR.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
