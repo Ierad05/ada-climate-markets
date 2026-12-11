@@ -244,7 +244,7 @@
 <p>And where do they hit? I matched each of the 116 disasters we study to the states where FEMA declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
 <p>Move the slider, and click any state to see which disasters hit it. From 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
-<iframe src="assets/charts/disasters_by_state_panel.html" height="600"></iframe>
+<iframe src="assets/charts/disasters_by_state_panel.html" height="630"></iframe>
 <div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades. Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
 </div>
 </div>
@@ -278,7 +278,7 @@
 <p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
 <p>For insurers and utilities, that leaves <b>11,571</b> (stock, storm) pairs out of 17,479, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
 <div class="chart">
-<iframe src="assets/charts/pairs_funnel.html" height="840"></iframe>
+<iframe src="assets/charts/pairs_funnel.html" height="870"></iframe>
 <div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: Kaggle stock prices, SEC EDGAR.</div>
 </div>
 </div>
