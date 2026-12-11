@@ -565,6 +565,7 @@
 </div>
 </div>
 </div>
+</div>
 <!-- ===================== BARRE LATÉRALE ===================== -->
 <div class="sidebar">
 <div class="side-box">
