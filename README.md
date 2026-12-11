@@ -261,9 +261,9 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="flair">📊 Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Storms first. I started from NOAA's 403 billion-dollar disasters and cut in three steps. <p>
-<p> <b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.  <p>
-<p> <b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test: 215 left.<p>
+<p>Storms first. I started from NOAA's 403 billion-dollar disasters and cut in three steps.</p>
+<p><b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
+<p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test: 215 left.</p>
 <p> <b>3.</b> When two storms hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the storms go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
