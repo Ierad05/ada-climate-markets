@@ -270,7 +270,6 @@
 <iframe src="assets/charts/events_funnel.html" height="700"></iframe>
 <div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: NOAA NCEI.</div>
 </div>
-</div>
 <div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>💬 Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
