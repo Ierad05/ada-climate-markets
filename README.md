@@ -184,7 +184,7 @@
 <div class="edit-content">
 <p><b>EDIT 1 — TL;DR</b> (OP here: this is what I took away from all the comments below)</p>
 <ul>
-<li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.1 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing.</li>
+<li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.2 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing.</li>
 <li>Utilities: no reaction on average. The ones based in the states that actually get hit do about 0.6 points worse than the others, but that's borderline.</li>
 <li>Shorting insurers from day 0 to day +20 after hurricanes would have made <b>+1.1 %</b> on average, CI [−0.04 %; +2.3 %], before costs. Over all 116 disasters: +0.6 %, CI [−0.1 %; +1.3 %].</li>
 <li><b>Verdict:</b> Wall Street barely flinches. Hurricanes leave a small, slow mark on insurers, but not big enough to prove, and not big enough to trade. Not shorting.</li>
@@ -335,8 +335,8 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>Exactly, and that's the trap most backtests fall into. A typical stock does move about ±1.3 % a day against the market, so one storm proves nothing. And the insurers of the same storm move together, so I don't count them separately: I average them into <b>one number per storm</b>, and test across storms. That leaves 29 hurricanes, not 1,285 "observations". Fewer, but honest.</p>
-<p>Then I ask: is the average across storms far enough from zero, given how much it varies from storm to storm? That's the t-test and the 95 % interval below. If the interval contains zero, I can't rule out that nothing happened.</p>
+<p>Exactly, and that's the trap most backtests fall into. A typical stock does move about ±1.3 % a day against the market, so one storm proves nothing. And the insurers of the same storm move together, so I don't count them separately: I average them into <b>one number per storm</b>, and test across storms. That leaves 29 hurricanes, not 1,270 "observations". Fewer, but honest.</p>
+<p>Then I ask: is the average across storms far enough from zero, given how much it varies from storm to storm? That's the t-test and the 95 % interval below. If the interval contains zero, I can't rule out that nothing happened. The main result: for insurers in the 10 days after hurricanes, the average is −0.72 %, t = −1.75, p = 0.09, and the 95 % interval (−1.57 % to +0.12 %) contains zero. Suggestive, not proof.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
@@ -363,11 +363,11 @@
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>OK, enough anecdotes. I ran the whole thing: 116 disasters since 1980, about a hundred insurers and a hundred utilities. For every storm and every stock, I measured how much it beat or missed what the market predicted, then averaged everything by sector and disaster type.</p>
-<p>Three things jump out. <b>One:</b> nothing happens on landfall day. No crash, no panic. <b>Two:</b> after hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and −1.1 % after 20. <b>Three:</b> after floods and severe storms, basically nothing, for both sectors.</p>
+<p>Three things jump out. <b>One:</b> nothing happens on landfall day. No crash, no panic. <b>Two:</b> after hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and −1.2 % after 20. <b>Three:</b> after floods and severe storms, basically nothing, for both sectors.</p>
 <p>But before you get excited: with only 29 hurricanes, a statistician would say p = 0.09. Not enough to be sure. And once you account for the fact that I tested three disaster types, it's even weaker.</p>
 <div class="chart">
 <iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
-<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type: use the menu to switch between insurers and utilities, and between all disasters, hurricanes, floods and severe storms. After hurricanes: −1.14 % for insurers and −0.63 % for utilities at day +20; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Shaded bands: 95 % confidence intervals across events.</div>
+<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type: use the menu to switch between insurers and utilities, and between all disasters, hurricanes, floods and severe storms. After hurricanes:−1.19 % for insurers and −0.65 % for utilities at day +20; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Shaded bands: 95 % confidence intervals across events.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">1.8k</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -383,12 +383,12 @@
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
 <p>I checked it all since I think it's indeed important to look at every type of disaster. None of these reactions is statistically significant, at least with the data I could find.</p>
-<p>Overall, utilities show nothing (+0.11 %):</p>
+<p>Overall, utilities show nothing (+0.10 %):</p>
 <ul>
-<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.63 % at day +20), which is the opposite of what you suggested.</li>
-<li>For floods (+0.38 %) and severe storms (+0.21 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
+<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.65 % at day +20), which is the opposite of what you suggested.</li>
+<li>For floods (+0.37 %) and severe storms (+0.20 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
 </ul>
-<p>Same goes for insurers, for floods (−0.05 %) as well as severe storms (−0.17 %). Pick any of them in the menu of sigma_hat's chart above to see the curves.</p>
+<p>Same goes for insurers, for floods (−0.09 %) as well as severe storms (−0.20 %). Pick any of them in the menu of sigma_hat's chart above to see the curves.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
@@ -396,7 +396,7 @@
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>−1.1 % every hurricane, that's a free lunch. Short insurers on landfall, cover a month later, repeat every season. Or go long utilities and short insurers at the same time. How much would I have made?</p></div>
+<div class="c-body"><p>−1.2 % every hurricane, that's a free lunch. Short insurers on landfall, cover a month later, repeat every season. Or go long utilities and short insurers at the same time. How much would I have made?</p></div>
 <div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
