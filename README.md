@@ -683,3 +683,209 @@
 </div>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+
+<style>
+  /* votes */
+  .vbtn { cursor: pointer; user-select: none; padding: 0 3px; border-radius: 3px; transition: color .12s, background .12s; }
+  .vbtn:hover { background: #e8e8e8; }
+  .vbtn:focus-visible, .ctoggle:focus-visible, .c-actions .act:focus-visible { outline: 2px solid #0079d3; outline-offset: 1px; }
+  .vbtn.up.on, .vote .up.on { color: #ff4500 !important; }
+  .vbtn.down.on, .vote .down.on { color: #7193ff !important; }
+  .score.s-up { color: #ff4500 !important; }
+  .score.s-down { color: #7193ff !important; }
+  .score.bump { animation: vbump .25s ease-out; display: inline-block; }
+  @keyframes vbump { 50% { transform: scale(1.25); } }
+  .vote .up, .vote .down { cursor: pointer; }
+  /* collapse */
+  .ctoggle { cursor: pointer; user-select: none; font-size: 11px; color: #878a8c; border: 1px solid #d5d7d9; border-radius: 3px;
+             padding: 0 4px; line-height: 15px; margin-right: -2px; }
+  .ctoggle:hover { color: #0079d3; border-color: #0079d3; }
+  .comment.collapsed > :not(.c-head) { display: none !important; }
+  .comment.collapsed > .c-head { opacity: .65; }
+  .chidden { color: #878a8c; font-size: 12px; font-style: italic; }
+  .replies { cursor: default; }
+  .replies.line-hover { border-left-color: #0079d3 !important; }
+  /* actions */
+  .c-actions .act { cursor: pointer; border-radius: 3px; padding: 0 4px; }
+  .c-actions .act:hover { background: #e8e8e8; }
+  .comment.flash > .c-body { animation: cflash 1.6s ease-out; }
+  @keyframes cflash { 0%, 30% { background: #fff3c4; } 100% { background: transparent; } }
+  /* toast */
+  #rct-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); opacity: 0;
+               background: #1c1c1c; color: #fff; font-size: 13px; padding: 9px 16px; border-radius: 20px;
+               transition: opacity .2s, transform .2s; z-index: 9999; pointer-events: none; max-width: 90vw; text-align: center; }
+  #rct-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* reading bar */
+  #rct-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #ff4500; z-index: 9998; }
+  /* online counter */
+  .rct-online { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #555; margin-top: 8px; }
+  .rct-online i { width: 8px; height: 8px; border-radius: 50%; background: #46d160; display: inline-block; animation: rpulse 2s infinite; }
+  @keyframes rpulse { 50% { opacity: .35; } }
+  /* easter egg */
+  .rct-storm { position: fixed; top: -40px; font-size: 28px; z-index: 9997; pointer-events: none; animation: rfall linear forwards; }
+  @keyframes rfall { to { transform: translateY(110vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) { .score.bump, .comment.flash > .c-body, .rct-online i, .rct-storm { animation: none !important; } }
+</style>
+<div id="rct-progress"></div><div id="rct-toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById("rct-toast"); if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function button(el, label, fn) {
+    el.setAttribute("role", "button"); el.setAttribute("tabindex", "0");
+    if (label) el.setAttribute("aria-label", label);
+    el.addEventListener("click", fn);
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } });
+  }
+  /* ---------- 1. votes ---------- */
+  function parse(t) {
+    t = t.trim().replace("−", "-"); var k = /k$/i.test(t);
+    var n = parseFloat(t.replace(/k$/i, "").replace(/,/g, ""));
+    return isNaN(n) ? null : Math.round(k ? n * 1000 : n);
+  }
+  function show(n, exact) {
+    var s = Math.abs(n) >= 1000 && !exact ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : n.toLocaleString("en-US");
+    return s.replace("-", "−");
+  }
+  function setupVote(up, score, down, key) {
+    var base = parse(score.textContent); if (base === null) return;
+    var state = up.classList.contains("on") ? 1 : 0; base -= state;
+    var saved = load(key); if (saved !== null) state = parseInt(saved, 10) || 0;
+    function render(anim) {
+      score.textContent = show(base + state, state !== 0);
+      up.classList.toggle("on", state === 1); down.classList.toggle("on", state === -1);
+      score.classList.toggle("s-up", state === 1); score.classList.toggle("s-down", state === -1);
+      up.setAttribute("aria-pressed", state === 1); down.setAttribute("aria-pressed", state === -1);
+      if (anim) { score.classList.remove("bump"); void score.offsetWidth; score.classList.add("bump"); }
+    }
+    function vote(v) { state = state === v ? 0 : v; store(key, state); render(true); }
+    button(up, "Upvote", function () { vote(1); }); button(down, "Downvote", function () { vote(-1); });
+    render(false);
+  }
+  /* ---------- 2. collapse ---------- */
+  function countReplies(c) { return c.querySelectorAll(".comment").length; }
+  function setupCollapse(c) {
+    var head = c.querySelector(":scope > .c-head"); if (!head) return;
+    var t = document.createElement("span"); t.className = "ctoggle"; t.textContent = "−";
+    var hidden = document.createElement("span"); hidden.className = "chidden"; hidden.style.display = "none";
+    head.insertBefore(t, head.firstChild); head.appendChild(hidden);
+    function set(on) {
+      c.classList.toggle("collapsed", on); t.textContent = on ? "+" : "−";
+      t.setAttribute("aria-expanded", !on);
+      var n = countReplies(c);
+      hidden.textContent = n ? "· " + n + (n > 1 ? " replies" : " reply") + " hidden" : "· hidden";
+      hidden.style.display = on ? "" : "none";
+    }
+    button(t, "Collapse or expand this comment", function () { set(!c.classList.contains("collapsed")); });
+    c._rctCollapse = set;
+  }
+  // click on the vertical thread line collapses the parent comment, like on Reddit
+  function setupLines() {
+    document.querySelectorAll(".replies").forEach(function (r) {
+      var parent = r.closest(".comment");
+      if (!parent || !parent._rctCollapse) return;
+      function onLine(e) { return e.target === r && e.offsetX < 14; }
+      r.addEventListener("mousemove", function (e) { r.classList.toggle("line-hover", onLine(e)); r.style.cursor = onLine(e) ? "pointer" : ""; });
+      r.addEventListener("mouseleave", function () { r.classList.remove("line-hover"); r.style.cursor = ""; });
+      r.addEventListener("click", function (e) { if (onLine(e)) { parent._rctCollapse(true); parent.scrollIntoView({ block: "nearest", behavior: "smooth" }); } });
+    });
+  }
+  /* ---------- 3. Share copies a link to the comment, Reply is a joke ---------- */
+  var replies = [
+    "Thread archived: this data story is final. Go read the notebook instead.",
+    "u/sigma_hat wants a p-value before you reply.",
+    "Reply denied: your comment did not pass the placebo test.",
+    "Comment removed by AutoModerator: not enough confidence intervals.",
+    "u/OldDeskTrader: been there in '92, still unimpressed."
+  ];
+  function setupActions(c, id) {
+    var a = c.querySelector(":scope > .c-actions"); if (!a) return;
+    a.querySelectorAll(":scope > span").forEach(function (s) {
+      var txt = s.textContent.trim();
+      if (txt === "Share") {
+        s.classList.add("act");
+        button(s, "Copy a link to this comment", function () {
+          var url = location.href.split("#")[0] + "#" + id;
+          var done = function () { toast("Link copied. Send it to your favourite insurer."); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { location.hash = id; toast("Link in the address bar, copy it from there."); });
+          else { location.hash = id; toast("Link in the address bar, copy it from there."); }
+        });
+      } else if (txt === "Reply") {
+        s.classList.add("act");
+        button(s, "Reply", function () { toast(replies[Math.floor(Math.random() * replies.length)]); });
+      }
+    });
+  }
+  function openHash() {
+    var id = location.hash.slice(1); if (!id) return;
+    var c = document.getElementById(id); if (!c || !c.classList.contains("comment")) return;
+    var p = c; while (p) { if (p.tagName === "DETAILS") p.open = true; if (p._rctCollapse && p.classList.contains("collapsed")) p._rctCollapse(false); p = p.parentElement; }
+    c.scrollIntoView({ block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+  }
+  /* ---------- 4. reading bar, online counter, easter egg ---------- */
+  function setupProgress() {
+    var bar = document.getElementById("rct-progress"); if (!bar) return;
+    function upd() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, 100 * window.scrollY / h) : 0) + "%";
+    }
+    window.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+  function setupOnline() {
+    var box = document.querySelector(".side-stats"); if (!box) return;
+    var d = document.createElement("div"); d.className = "rct-online";
+    var n = 1180 + Math.floor(Math.random() * 120);
+    d.innerHTML = '<i></i><span></span>';
+    box.parentNode.insertBefore(d, box.nextSibling);
+    function upd() { n = Math.max(900, n + Math.floor(Math.random() * 21) - 10); d.querySelector("span").textContent = n.toLocaleString("en-US") + " nerds online"; }
+    upd(); setInterval(upd, 4000);
+  }
+  function setupEgg() {
+    var seq = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"], i = 0;
+    document.addEventListener("keydown", function (e) {
+      i = (e.key === seq[i]) ? i + 1 : (e.key === seq[0] ? 1 : 0);
+      if (i === seq.length) {
+        i = 0; toast("Hurricane season unlocked. Insurers: −0.72 %. Stay safe.");
+        for (var k = 0; k < 24; k++) {
+          var s = document.createElement("span"); s.className = "rct-storm"; s.textContent = "🌀";
+          s.style.left = Math.random() * 100 + "vw"; s.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+          s.style.animationDelay = Math.random() * 1.5 + "s"; document.body.appendChild(s);
+          setTimeout(function (el) { el.remove(); }, 7000, s);
+        }
+      }
+    });
+  }
+  function init() {
+    var i = 0;
+    document.querySelectorAll(".vote").forEach(function (v) {
+      var up = v.querySelector(".up"), sc = v.querySelector(".score"), dn = v.querySelector(".down");
+      if (up && sc && dn) setupVote(up, sc, dn, "rct-vote-" + (i++));
+    });
+    var comments = document.querySelectorAll(".comment");
+    comments.forEach(function (c, k) {
+      if (!c.id) c.id = "c" + (k + 1);
+      var a = c.querySelector(":scope > .c-actions"), sc = a && a.querySelector(".score");
+      if (sc) {
+        var box = sc.parentNode;
+        if (/▲/.test(box.textContent) && /▼/.test(box.textContent)) {
+          var up = document.createElement("span"), dn = document.createElement("span");
+          up.className = "vbtn up"; up.textContent = "▲"; dn.className = "vbtn down"; dn.textContent = "▼";
+          box.textContent = ""; box.appendChild(up); box.appendChild(document.createTextNode(" "));
+          box.appendChild(sc); box.appendChild(document.createTextNode(" ")); box.appendChild(dn);
+          setupVote(up, sc, dn, "rct-vote-" + (i++));
+        }
+      }
+      setupCollapse(c); setupActions(c, c.id);
+    });
+    setupLines(); setupProgress(); setupOnline(); setupEgg();
+    openHash(); window.addEventListener("hashchange", openHash);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
