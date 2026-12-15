@@ -274,11 +274,11 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Storms first. I started from NOAA's 403 billion-dollar disasters and cut in three steps.</p>
+<p>Disasters first. I started from NOAA's 403 billion-dollar disasters and cut in three steps.</p>
 <p><b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
 <p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test: 215 left.</p>
-<p> <b>3.</b> When two storms hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
-<p>That last step hurts (almost half the storms go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
+<p> <b>3.</b> When two disasters hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
+<p>That last step hurts (almost half the disasters go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
 <iframe src="assets/charts/events_funnel.html" height="720"></iframe>
 <div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: NOAA NCEI.</div>
@@ -288,8 +288,13 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, storm) pair, I threw out the ones I couldn't trust: too little history to learn how the stock normally behaves, missing days around the storm, freshly listed companies, penny stocks under $5, and stocks that barely trade.</p>
-<p>For insurers and utilities, that leaves <b>11,571</b> (stock, storm) pairs out of 17,479, from 222 different companies. The $5 rule cuts the most, and it hits the '80s hardest, so the early years have only a handful of firms per storm. Keep that in mind when we look at trends.</p>
+<p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
+<p><b>1.</b> Too little history: fewer than 120 normal trading days in the year before, so we can't learn how the stock usually behaves.</p>
+<p><b>2.</b> Missing days in the 26 days around the disaster.</p>
+<p><b>3.</b> Freshly listed: on the market for less than 6 months.</p>
+<p><b>4.</b> Penny stocks: price under $5 a month before.</p>
+<p><b>5.</b> Barely traded: no trades on more than 10 % of days.</p>
+<p>For insurers and utilities, that leaves <b>11,571</b> (stock, disaster) pairs out of 17,479, from 222 different companies. The early years suffer most: in the '80s there are only a handful of firms per disaster. Keep that in mind when we look at trends.</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="870"></iframe>
 <div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: Kaggle stock prices, SEC EDGAR.</div>
