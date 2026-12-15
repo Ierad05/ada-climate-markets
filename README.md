@@ -480,17 +480,17 @@
 </div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="tag tag-trader">Ex-trader</span><span class="time">· 2 hr. ago</span></div>
-<div class="c-body"><p>−1 % is tiny because you're averaging the wrong crowd. "Insurers" in your data is a mix: property insurers, life insurers, brokers… A hurricane doesn't kill anyone's life policy. The guys who pay for roofs and flooded cars are the property &amp; casualty insurers. Split them out and I bet the drop is much bigger.</p></div>
+<div class="c-body"><p>−1.2 % (insurers, 20 days after hurricanes) is tiny because you're averaging the wrong crowd. "Insurers" in your data is a mix: property insurers, life insurers, brokers… A hurricane doesn't kill anyone's life policy. The guys who pay for roofs and flooded cars are the property &amp; casualty insurers. Split them out and I bet the drop is much bigger.</p></div>
 <div class="c-actions"><span>▲ <span class="score">389</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 55 firms) vs everyone else in the sector (51 firms). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the rest of the sector drops to −1.7 %.</p>
-<p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −3.5 % to 0 % for the rest) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
+<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 55 firms) vs the other insurers (51 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the rest of the sector drops to −1.7 %.</p>
+<p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. The formal test over the 10 days after says the same: P&amp;C −0.54 %, the others −1.05 %, and the difference is far from significant (p = 0.39). But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −3.5 % to 0 % for the rest) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
 <div class="chart">
 <iframe src="assets/charts/pc_vs_other_insurers.html" height="440"></iframe>
-<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 55 firms) and for the other firms of the sector (51 firms). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
+<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 55 firms) and for the other insurers (51 firms: life, health, surety and title). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">210</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -633,7 +633,20 @@
 <!-- ===================== FIN DU FIL : OP ===================== -->
 <div class="comment branch" id="verdict" data-kicker="OP'S VERDICT">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 30 min. ago</span></div>
-<div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p></div>
+<div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p>
+<p>For the people who scrolled to the end, everything in one table:</p>
+<table style="border-collapse:collapse; font-size:13px; width:100%; margin:8px 0;">
+<tr style="background:#f6f7f8; text-align:left;"><th style="padding:6px; border-bottom:1px solid #ddd;">Question</th><th style="padding:6px; border-bottom:1px solid #ddd;">What we measured</th><th style="padding:6px; border-bottom:1px solid #ddd;">Result</th><th style="padding:6px; border-bottom:1px solid #ddd;">Verdict</th></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Do insurers drop after hurricanes?</td><td style="padding:6px; border-bottom:1px solid #eee;">Insurers vs market, 10 days after, 29 hurricanes</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.72 %, p = 0.09 (0.27 after Holm)</td><td style="padding:6px; border-bottom:1px solid #eee;">Suggestive</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">After floods and severe storms?</td><td style="padding:6px; border-bottom:1px solid #eee;">Insurers vs market, 10 days after</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.09 % and −0.20 %</td><td style="padding:6px; border-bottom:1px solid #eee;">Nothing</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Do utilities win?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities vs market, 10 days after, all disasters</td><td style="padding:6px; border-bottom:1px solid #eee;">+0.10 %, and the method is biased for utilities</td><td style="padding:6px; border-bottom:1px solid #eee;">Nothing we trust</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Can I make money?</td><td style="padding:6px; border-bottom:1px solid #eee;">Short insurers from day 0 to day +20, hurricanes</td><td style="padding:6px; border-bottom:1px solid #eee;">about +1.2 %, range from slightly negative to +2.3 %, before costs</td><td style="padding:6px; border-bottom:1px solid #eee;">Not reliable</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Do the monsters matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Drop per doubling of a hurricane's cost, insurers, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.37 points, p = 0.01</td><td style="padding:6px; border-bottom:1px solid #eee;">Lead (exploratory)</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">P&amp;C vs other insurers?</td><td style="padding:6px; border-bottom:1px solid #eee;">10 days after hurricanes</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.54 % vs −1.05 %, difference p = 0.39</td><td style="padding:6px; border-bottom:1px solid #eee;">Can't tell apart</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Does location matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities in a hit state vs elsewhere, same disaster, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.64 points, p = 0.056 (insurers: +0.04, p = 0.93)</td><td style="padding:6px; border-bottom:1px solid #eee;">Borderline</td></tr>
+<tr><td style="padding:6px;">Is it getting worse?</td><td style="padding:6px;">Change of the insurer reaction per decade, 1980–2019</td><td style="padding:6px;">+0.04 points per decade, p = 0.89</td><td style="padding:6px;">No trend seen</td></tr>
+</table>
+<p>Not shorting. 🫡</p></div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
 </div>
