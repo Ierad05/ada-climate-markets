@@ -180,9 +180,9 @@
 <div class="chart-caption">Insurers and utilities around Katrina, compared with the market: each line is how much the stocks did better or worse than the market alone would predict (how we compute that is explained in "How we test it" below). Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at day +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
 </div>
 <details class="edit">
-<summary>EDIT: read the whole thread. Verdict here (spoiler)</summary>
+<summary>EDIT by OP, after reading the whole thread: my verdict (spoiler)</summary>
 <div class="edit-content">
-<p><b>EDIT 1 — TL;DR</b></p>
+<p><b>EDIT 1 — TL;DR</b> (OP here: this is what I took away from all the comments below)</p>
 <ul>
 <li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.1 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing.</li>
 <li>Utilities: no reaction on average. The ones based in the states that actually get hit do about 0.6 points worse than the others, but that's borderline.</li>
@@ -192,7 +192,7 @@
 <p><b>EDIT 2 — Things the nerds told me to mention</b></p>
 <ul>
 <li>Only 29 hurricanes: an effect of this size is detected less than half the time. "Not significant" doesn't mean "nothing happens".</li>
-<li>Only stocks still listed in 2020 are in the data. Firms that went under (maybe because of a storm) are missing, so the real effect is probably a bit bigger.</li>
+<li>Survivorship bias: the price data only has companies still listed in 2020. An insurer that went bankrupt after a big hurricane (Andrew put several out of business in 1992) is simply not in it, so the biggest losers are missing from our averages. The real drop is probably a bit bigger than what we measure.</li>
 <li>The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the storms that hit during market crashes (Ike + Lehman, 2008).</li>
 <li>A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</li>
 </ul>
