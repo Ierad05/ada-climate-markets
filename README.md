@@ -684,18 +684,37 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
 
+<!-- ===================== INTERACTIVE THREAD ===================== -->
+<!-- Paste at the very end of README.md, after the KaTeX scripts.
+     Votes, collapsible comments, working Share links, Reply joke, reading bar,
+     "online" counter, an easter egg. Nothing to change in the comments themselves. -->
 <style>
-  /* votes */
-  .vbtn { cursor: pointer; user-select: none; padding: 0 3px; border-radius: 3px; transition: color .12s, background .12s; }
-  .vbtn:hover { background: #e8e8e8; }
+  /* votes: Reddit-style pill with outline arrows */
+  .vpill { display: inline-flex; align-items: center; gap: 0; background: #eaedef; border-radius: 999px; padding: 0 2px;
+           color: #1c1c1c !important; transition: background .12s; }
+  .vpill .vbtn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+                 cursor: pointer; user-select: none; color: inherit; transition: color .12s, background .12s; }
+  .vpill .vbtn svg { width: 16px; height: 16px; display: block; }
+  .vpill .vbtn:hover { background: #d9dcde; }
+  .vpill .vbtn.up:hover { color: #d93a00; }
+  .vpill .vbtn.down:hover { color: #6a5cff; }
+  .c-actions .vpill .score { color: #1c1c1c !important; font-weight: 700; font-size: 12px; min-width: 18px; text-align: center; }
+  .vpill.v-up { background: #d93a00; color: #fff !important; }
+  .vpill.v-down { background: #6a5cff; color: #fff !important; }
+  .c-actions .vpill.v-up .score, .c-actions .vpill.v-down .score { color: #fff !important; }
+  .vpill.v-up .vbtn:hover, .vpill.v-down .vbtn:hover { background: rgba(0,0,0,.15); color: #fff; }
+  .vbtn.on svg path { fill: currentColor; }
   .vbtn:focus-visible, .ctoggle:focus-visible, .c-actions .act:focus-visible { outline: 2px solid #0079d3; outline-offset: 1px; }
-  .vbtn.up.on, .vote .up.on { color: #ff4500 !important; }
-  .vbtn.down.on, .vote .down.on { color: #7193ff !important; }
-  .score.s-up { color: #ff4500 !important; }
-  .score.s-down { color: #7193ff !important; }
+  /* the post's vertical vote column */
+  .vote .vbtn { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border-radius: 4px; cursor: pointer; }
+  .vote .vbtn svg { width: 18px; height: 18px; display: block; }
+  .vote .vbtn:hover { background: #e8e8e8; }
+  .vote .up.on { color: #d93a00 !important; }
+  .vote .down.on { color: #6a5cff !important; }
+  .vote .score.s-up { color: #d93a00 !important; }
+  .vote .score.s-down { color: #6a5cff !important; }
   .score.bump { animation: vbump .25s ease-out; display: inline-block; }
   @keyframes vbump { 50% { transform: scale(1.25); } }
-  .vote .up, .vote .down { cursor: pointer; }
   /* collapse */
   .ctoggle { cursor: pointer; user-select: none; font-size: 11px; color: #878a8c; border: 1px solid #d5d7d9; border-radius: 3px;
              padding: 0 4px; line-height: 15px; margin-right: -2px; }
@@ -744,6 +763,12 @@
     el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } });
   }
   /* ---------- 1. votes ---------- */
+  var ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6 2.4 10.4h4.7v6.9h5.8v-6.9h4.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function arrow(dir) {
+    var el = document.createElement("span"); el.className = "vbtn " + dir; el.innerHTML = ARROW;
+    if (dir === "down") el.firstChild.style.transform = "rotate(180deg)";
+    return el;
+  }
   function parse(t) {
     t = t.trim().replace("−", "-"); var k = /k$/i.test(t);
     var n = parseFloat(t.replace(/k$/i, "").replace(/,/g, ""));
@@ -755,12 +780,14 @@
   }
   function setupVote(up, score, down, key) {
     var base = parse(score.textContent); if (base === null) return;
-    var state = up.classList.contains("on") ? 1 : 0; base -= state;
+    var state = up.classList.contains("on") ? 1 : 0, initial = state; base -= state;
     var saved = load(key); if (saved !== null) state = parseInt(saved, 10) || 0;
     function render(anim) {
-      score.textContent = show(base + state, state !== 0);
+      score.textContent = show(base + state, state !== initial);
       up.classList.toggle("on", state === 1); down.classList.toggle("on", state === -1);
       score.classList.toggle("s-up", state === 1); score.classList.toggle("s-down", state === -1);
+      var pill = score.parentNode;
+      if (pill.classList.contains("vpill")) { pill.classList.toggle("v-up", state === 1); pill.classList.toggle("v-down", state === -1); }
       up.setAttribute("aria-pressed", state === 1); down.setAttribute("aria-pressed", state === -1);
       if (anim) { score.classList.remove("bump"); void score.offsetWidth; score.classList.add("bump"); }
     }
@@ -865,7 +892,11 @@
     var i = 0;
     document.querySelectorAll(".vote").forEach(function (v) {
       var up = v.querySelector(".up"), sc = v.querySelector(".score"), dn = v.querySelector(".down");
-      if (up && sc && dn) setupVote(up, sc, dn, "rct-vote-" + (i++));
+      if (up && sc && dn) {
+        up.classList.add("vbtn"); up.innerHTML = ARROW; dn.classList.add("vbtn"); dn.innerHTML = ARROW;
+        dn.firstChild.style.transform = "rotate(180deg)";
+        setupVote(up, sc, dn, "rct-vote-" + (i++));
+      }
     });
     var comments = document.querySelectorAll(".comment");
     comments.forEach(function (c, k) {
@@ -874,10 +905,9 @@
       if (sc) {
         var box = sc.parentNode;
         if (/▲/.test(box.textContent) && /▼/.test(box.textContent)) {
-          var up = document.createElement("span"), dn = document.createElement("span");
-          up.className = "vbtn up"; up.textContent = "▲"; dn.className = "vbtn down"; dn.textContent = "▼";
-          box.textContent = ""; box.appendChild(up); box.appendChild(document.createTextNode(" "));
-          box.appendChild(sc); box.appendChild(document.createTextNode(" ")); box.appendChild(dn);
+          var up = arrow("up"), dn = arrow("down");
+          box.textContent = ""; box.classList.add("vpill");
+          box.appendChild(up); box.appendChild(sc); box.appendChild(dn);
           setupVote(up, sc, dn, "rct-vote-" + (i++));
         }
       }
