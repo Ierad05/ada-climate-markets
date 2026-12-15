@@ -919,3 +919,327 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script>
+
+<!-- ===================== EXTRAS: FUN & EASTER EGGS ===================== -->
+<!-- Paste at the very end of README.md, AFTER the INTERACTIVE THREAD block.
+     Glossary tooltips, poll + reveal, [deleted] comment, talking avatars, hover cards,
+     dark mode, clickable ticker, 'storm' easter egg, downvote burst. -->
+<style>
+  /* shared floating tooltip (glossary + hover cards) */
+  #rx-tip { position: absolute; z-index: 9996; max-width: 280px; background: #1c1c1c; color: #fff; font-size: 12.5px; line-height: 1.45;
+            padding: 8px 11px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.25); pointer-events: none; opacity: 0; transition: opacity .12s; }
+  #rx-tip.show { opacity: 1; }
+  #rx-tip b { color: #ffd166; }
+  .gloss { border-bottom: 1.5px dotted #0079d3; cursor: help; }
+  .gloss.pv { border-bottom-color: #d93a00; }
+  /* hover card */
+  #rx-tip.card { background: #fff; color: #1c1c1c; border: 1px solid #e2e4e6; width: 250px; padding: 12px; }
+  .rx-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .rx-card-top .avatar { width: 38px !important; height: 38px !important; font-size: 16px !important; }
+  .rx-card-name { font-weight: 700; font-size: 14px; }
+  .rx-card-role { color: #555; font-size: 12px; }
+  .rx-card-stats { display: flex; gap: 16px; margin: 8px 0 6px; font-size: 12px; }
+  .rx-card-stats b { display: block; font-size: 13px; color: #1c1c1c; }
+  .rx-card-bio { font-size: 12px; color: #333; font-style: italic; }
+  .c-head .user, .meta .user, .cast .user { cursor: pointer; }
+  .c-head .avatar, .cast .avatar { cursor: pointer; transition: transform .15s; }
+  .c-head .avatar:active, .cast .avatar:active { transform: scale(.85); }
+  /* poll */
+  .rx-poll { border: 1px solid #e2e4e6; border-radius: 8px; padding: 12px 14px; margin: 14px 0 10px; background: #fbfcfd; }
+  .rx-poll-q { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .rx-poll-sub { font-size: 12px; color: #7c7c7c; margin-bottom: 10px; }
+  .rx-opt { position: relative; display: block; width: 100%; text-align: left; border: 1px solid #d5d7d9; background: #fff; border-radius: 6px;
+            padding: 7px 10px; margin: 6px 0; font: inherit; font-size: 13px; cursor: pointer; overflow: hidden; }
+  .rx-opt:hover { border-color: #0079d3; }
+  .rx-opt .bar { position: absolute; left: 0; top: 0; bottom: 0; background: #e8f2ff; width: 0; transition: width .6s ease-out; z-index: 0; }
+  .rx-opt.mine .bar { background: #ffe2d6; }
+  .rx-opt span { position: relative; z-index: 1; }
+  .rx-opt .pct { float: right; font-weight: 700; }
+  .rx-poll.done .rx-opt { cursor: default; }
+  .rx-reveal { margin-top: 10px; padding: 10px 12px; border-left: 4px solid #d93a00; background: #fff5f0; border-radius: 4px; font-size: 13px; }
+  /* deleted comment */
+  .rx-deleted .avatar { background: #c4c7ca !important; }
+  .rx-deleted .user { color: #7c7c7c !important; }
+  .rx-show { color: #0079d3; cursor: pointer; font-size: 12px; font-weight: 700; margin-left: 6px; }
+  .rx-suspended { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #b00020; background: #fdecee; padding: 2px 8px; border-radius: 4px; }
+  /* dark mode: invert the page, re-invert media so charts and colours look normal */
+  .rx-dark-btn { border: 1px solid #d5d7d9; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer; margin-left: 8px; }
+  /* only the cards are switched: the stormy page background and the banner stay as they are */
+  html.rx-dark .main, html.rx-dark .sidebar { filter: invert(.92) hue-rotate(180deg); }
+  html.rx-dark .main iframe, html.rx-dark .main img, html.rx-dark .main .avatar, html.rx-dark .sidebar .avatar,
+  html.rx-dark .main .award, html.rx-dark .main .flair, html.rx-dark .main .vpill.v-up, html.rx-dark .main .vpill.v-down { filter: invert(1) hue-rotate(180deg); }
+  /* ticker links */
+  .ticker b.rx-link { cursor: pointer; text-decoration: underline dotted; }
+  /* downvote burst */
+  .rx-burst { position: fixed; z-index: 9999; pointer-events: none; font-size: 18px; animation: rxburst .9s ease-out forwards; }
+  @keyframes rxburst { to { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(.4); opacity: 0; } }
+  .rx-hint { font-size: 11px; color: #9a9a9a; margin-top: 6px; }
+  @media (prefers-reduced-motion: reduce) { .rx-burst, .rx-opt .bar { animation: none !important; transition: none !important; } }
+</style>
+<script>
+(function () {
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tTimer;
+  function toast(msg) {
+    var t = document.getElementById("rct-toast");
+    if (!t) { t = document.createElement("div"); t.id = "rct-toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+  }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function userOf(c) { var u = c.querySelector(":scope > .c-head .user"); return u ? u.textContent.trim() : ""; }
+  function bodyText(c) { var b = c.querySelector(":scope > .c-body"); return b ? b.textContent : ""; }
+  function findComment(user, text) {
+    var all = document.querySelectorAll(".comment");
+    for (var i = 0; i < all.length; i++) if (userOf(all[i]) === user && bodyText(all[i]).indexOf(text) >= 0) return all[i];
+    return null;
+  }
+  /* ---------- shared tooltip ---------- */
+  var tip = el("div"); tip.id = "rx-tip"; document.body.appendChild(tip);
+  function showTip(target, html, isCard) {
+    tip.className = isCard ? "card" : ""; tip.innerHTML = html;
+    var r = target.getBoundingClientRect();
+    tip.style.left = "0px"; tip.style.top = "0px"; tip.classList.add("show");
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
+    var y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = (x + window.scrollX) + "px"; tip.style.top = (y + window.scrollY) + "px";
+  }
+  function hideTip() { tip.classList.remove("show"); }
+  function hover(target, htmlFn, isCard) {
+    target.addEventListener("mouseenter", function () { showTip(target, htmlFn(), isCard); });
+    target.addEventListener("mouseleave", hideTip);
+    target.addEventListener("focus", function () { showTip(target, htmlFn(), isCard); });
+    target.addEventListener("blur", hideTip);
+  }
+  /* ---------- 1. glossary ---------- */
+  var GLOSS = [
+    ["abnormal returns?", "<b>Abnormal return</b>: what a stock did minus what the market alone predicted for it that day."],
+    ["CAAR", "<b>CAAR</b>: the CAR averaged over many firms and disasters. The typical reaction of a sector."],
+    ["CAR", "<b>CAR</b>: abnormal returns added up over a window of days. Negative = the stock did worse than the market predicted."],
+    ["placebo", "<b>Placebo</b>: run the same analysis on fake dates with no disaster. If fake dates look as bad, the method is fooling us."],
+    ["Holm(?: correction)?", "<b>Holm correction</b>: we ran several tests, so each p-value is made stricter. Fewer chances to win by luck."],
+    ["BMP", "<b>BMP test</b>: a test on individual firms that allows volatility to jump during the disaster."],
+    ["Kolari–Pynnönen", "<b>Kolari–Pynnönen</b>: a fix for firms of the same disaster moving together, so they don't count as independent bets."],
+    ["survivorship bias", "<b>Survivorship bias</b>: only firms still alive in 2020 are in the data. The ones a disaster killed are missing."],
+    ["Fama-French", "<b>Fama-French</b>: a fancier model of normal returns, using the market plus company size and value factors."],
+    ["P&C|P&amp;C", "<b>P&amp;C insurers</b>: property &amp; casualty, the ones paying for roofs, cars and businesses after a disaster."],
+    ["market model", "<b>Market model</b>: each stock's habits, learned over the year before: how much it usually follows the market."],
+    ["t-test", "<b>t-test</b>: is the average far enough from zero, given how much it varies? |t| above about 2 means probably not noise."],
+    ["95 % interval|confidence interval", "<b>95 % interval</b>: the range of plausible values for the true effect. If it contains 0, no effect is possible too."]
+  ];
+  function pTip(v) {
+    if (v < 0.05) return "<b>p = " + v + "</b>: below 0.05, unlikely to be pure chance. (Still check the placebo.)";
+    if (v < 0.10) return "<b>p = " + v + "</b>: so close… but no. Could still be chance.";
+    return "<b>p = " + v + "</b>: could easily be noise.";
+  }
+  function setupGlossary() {
+    var re = new RegExp("\\b(" + GLOSS.map(function (g) { return g[0]; }).join("|") + ")\\b|p = (0\\.\\d+)", "g");
+    var scopes = document.querySelectorAll(".c-body, .post-body > p, .rx-none");
+    scopes.forEach(function (scope) {
+      if (scope.closest(".math-content, .chart, .rx-poll")) return;
+      var used = {};
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue.trim() || /\\[\(\[]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+          if (n.parentNode.closest(".math-content, .chart, .katex, a, .gloss, summary, table")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var s = n.nodeValue, last = 0, m, frag = document.createDocumentFragment(), changed = false;
+        re.lastIndex = 0;
+        while ((m = re.exec(s))) {
+          var html = null, key;
+          if (m[2]) { html = pTip(m[2]); key = "p" + m.index; }
+          else {
+            for (var g = 0; g < GLOSS.length; g++) if (new RegExp("^(" + GLOSS[g][0] + ")$").test(m[1])) { html = GLOSS[g][1]; key = g; break; }
+            if (used[key]) html = null;
+          }
+          if (!html) continue;
+          used[key] = true; changed = true;
+          frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+          var sp = el("span", "gloss" + (m[2] ? " pv" : "")); sp.textContent = m[0]; sp.tabIndex = 0;
+          (function (h) { hover(sp, function () { return h; }); })(html);
+          frag.appendChild(sp); last = m.index + m[0].length;
+        }
+        if (changed) { frag.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(frag, n); }
+      });
+    });
+  }
+  /* ---------- 2. poll + reveal ---------- */
+  var POLL = ["A crash (more than −5 %)", "A small dip (about −1 %)", "Nothing at all", "They go up"];
+  var BASE = [412, 268, 191, 137];
+  function renderPoll(box, pick) {
+    var counts = BASE.slice(); if (pick != null) counts[pick] += 1;
+    var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    box.querySelectorAll(".rx-opt").forEach(function (b, i) {
+      var pct = Math.round(100 * counts[i] / total);
+      b.querySelector(".pct").textContent = pick == null ? "" : pct + " %";
+      b.classList.toggle("mine", pick === i);
+      var bar = b.querySelector(".bar"); setTimeout(function () { bar.style.width = (pick == null ? 0 : pct) + "%"; }, 30);
+    });
+    box.classList.toggle("done", pick != null);
+    box.querySelector(".rx-poll-sub").textContent = pick == null ? "Vote before reading the thread. The answer is at the very end."
+      : (total.toLocaleString("en-US") + " votes · you picked “" + POLL[pick] + "”. Scroll to OP's verdict to see who was right.");
+  }
+  function setupPoll() {
+    var post = document.querySelector(".post-body"); if (!post) return;
+    var box = el("div", "rx-poll");
+    box.appendChild(el("div", "rx-poll-q", "Poll: what happens to insurers in the 10 days after a hurricane?"));
+    box.appendChild(el("div", "rx-poll-sub"));
+    POLL.forEach(function (label, i) {
+      var b = el("button", "rx-opt"); b.type = "button";
+      b.innerHTML = '<div class="bar"></div><span>' + label + '</span><span class="pct"></span>';
+      b.addEventListener("click", function () { if (box.classList.contains("done")) return; store("rx-poll", i); renderPoll(box, i); updateReveal(); });
+      box.appendChild(b);
+    });
+    var edit = post.querySelector("details.edit");
+    post.insertBefore(box, edit || null);
+    var saved = load("rx-poll"); renderPoll(box, saved == null ? null : parseInt(saved, 10));
+  }
+  var revealBox;
+  function updateReveal() {
+    if (!revealBox) return;
+    var saved = load("rx-poll");
+    var you = saved == null ? "You didn't vote in the poll at the top. Too scared?" :
+      "You guessed: “" + POLL[parseInt(saved, 10)] + "”. " + (parseInt(saved, 10) === 1 ? "Correct, you could join the nerds." : "Not quite.");
+    revealBox.innerHTML = "<b>Poll result.</b> " + you + " Reality: a small dip, −0.72 % against the market in 10 days, and even that could be chance (p = 0.09).";
+  }
+  function setupReveal() {
+    var v = findComment("u/ShortTheStorm", "everything in one table"); if (!v) return;
+    revealBox = el("div", "rx-reveal"); v.querySelector(":scope > .c-body").appendChild(revealBox); updateReveal();
+    return v;
+  }
+  /* ---------- 4. [deleted] comment ---------- */
+  function setupDeleted() {
+    var c = findComment("u/ShortTheStorm", "every hurricane, that's a free lunch"); if (!c) return;
+    var rep = c.querySelector(":scope > .replies");
+    if (!rep) { rep = el("div", "replies"); var acts = c.querySelector(":scope > .c-actions"); c.insertBefore(rep, acts ? acts.nextSibling : null); }
+    var d = el("div", "comment rx-deleted");
+    d.innerHTML = '<div class="c-head"><span class="avatar">?</span><span class="user">[deleted]</span><span class="time">· 3 hr. ago</span></div>' +
+      '<div class="c-body"><p><i>[removed]</i><span class="rx-show" tabindex="0" role="button">show</span></p></div>';
+    rep.insertBefore(d, rep.firstChild);
+    var s = d.querySelector(".rx-show");
+    function reveal() {
+      s.parentNode.innerHTML = "u/AllInOnInsurers: I shorted every insurer after Katrina with my entire savings. Free lunch, see you on the moon 🚀";
+      setTimeout(function () {
+        d.querySelector(".c-body").appendChild(el("span", "rx-suspended", "[account suspended: margin call]"));
+        d.querySelector(".c-body").appendChild(el("p", null, "<i style='color:#7c7c7c;font-size:12px'>Fun fact: firms that went bust are missing from our data too. That's survivorship bias.</i>"));
+      }, 1400);
+    }
+    s.addEventListener("click", reveal); s.addEventListener("keydown", function (e) { if (e.key === "Enter") reveal(); });
+  }
+  /* ---------- 5. talking avatars + 10. hover cards ---------- */
+  var PEOPLE = {
+    "a-short":  { name: "u/ShortTheStorm", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
+                  lines: ["sir, this is a casino", "short everything 🚀", "wait, what's a confidence interval?", "OK nerds, you got me."] },
+    "a-grid":   { name: "u/GridBull", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
+                  lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins.", "⚡⚡⚡"] },
+    "a-pandas": { name: "u/pandas_and_chill", karma: "31.0k", cake: "Mar 14, 2015", bio: "Finds the data, cleans the data, plots the data. Mostly cleans.",
+                  lines: ["brb, merging dataframes", "df.dropna() and chill", "I made a chart for that.", "KeyError: 'feelings'"] },
+    "a-sigma":  { name: "u/sigma_hat", karma: "27.3k", cake: "Jun 24, 1908", bio: "Asks for the p-value before saying hello.",
+                  lines: ["p = 0.091. Not today.", "Correlation is not causation.", "Did you correct for multiple tests?", "Show me the interval."] },
+    "a-old":    { name: "u/OldDeskTrader", karma: "88.8k", cake: "Oct 19, 1987", bio: "Traded through Andrew, Katrina and Lehman. Still unimpressed.",
+                  lines: ["Been there in '92.", "Kids these days and their backtests.", "Premiums go up. Always.", "Still unimpressed."] },
+    "a-nola":   { name: "u/NOLA_since_89", karma: "3.4k", cake: "Aug 29, 2005", bio: "Lived through Katrina. Reminds everyone these are homes, not data points.",
+                  lines: ["Remember the people behind the numbers.", "Stay safe out there.", "❤️ New Orleans"] },
+    "a-mod":    { name: "u/AutoModerator", karma: "∞", cake: "the beginning of time", bio: "I am a bot. Beep boop.",
+                  lines: ["Beep boop. Please read the rules.", "This comment has been flagged for excessive optimism.", "I am a bot, and this action was performed automatically."] }
+  };
+  var roles = {};
+  document.querySelectorAll(".cast").forEach(function (c) {
+    var u = c.querySelector(".user"), r = c.querySelector(".cast-role"); if (u && r) roles[u.textContent.trim()] = r.textContent.trim();
+  });
+  function personOf(avatar) { for (var k in PEOPLE) if (avatar && avatar.classList.contains(k)) return k; return null; }
+  function setupAvatars() {
+    var count = {};
+    document.querySelectorAll(".c-head .avatar, .cast .avatar").forEach(function (a) {
+      var k = personOf(a); if (!k) return;
+      a.setAttribute("role", "button"); a.tabIndex = 0;
+      function say() { count[k] = (count[k] || 0) + 1; var L = PEOPLE[k].lines; toast(PEOPLE[k].name + ": " + L[(count[k] - 1) % L.length]); }
+      a.addEventListener("click", say); a.addEventListener("keydown", function (e) { if (e.key === "Enter") say(); });
+    });
+  }
+  function setupCards() {
+    document.querySelectorAll(".c-head .user, .meta .user, .cast .user").forEach(function (u) {
+      var name = u.textContent.trim(), key = null;
+      for (var k in PEOPLE) if (PEOPLE[k].name === name) key = k;
+      if (!key) return;
+      var p = PEOPLE[key];
+      u.tabIndex = 0;
+      hover(u, function () {
+        var av = document.querySelector(".avatar." + key); var letter = av ? av.textContent : "?";
+        return '<div class="rx-card-top"><span class="avatar ' + key + '">' + letter + '</span><div><div class="rx-card-name">' + p.name +
+          '</div><div class="rx-card-role">' + (roles[p.name] || "Member of r/ClimateTrades") + '</div></div></div>' +
+          '<div class="rx-card-stats"><div><b>' + p.karma + '</b>karma</div><div><b>' + p.cake + '</b>cake day</div></div>' +
+          '<div class="rx-card-bio">' + p.bio + '</div>';
+      }, true);
+    });
+  }
+  /* ---------- 12. dark mode ---------- */
+  function setupDark() {
+    var head = document.querySelector(".sub-head-inner"); if (!head) return;
+    var b = el("button", "rx-dark-btn"); b.type = "button";
+    function set(on) { document.documentElement.classList.toggle("rx-dark", on); b.textContent = on ? "☀️ Light" : "🌙 Dark"; store("rx-dark", on ? 1 : 0); }
+    b.addEventListener("click", function () { set(!document.documentElement.classList.contains("rx-dark")); });
+    head.appendChild(b); set(load("rx-dark") === "1");
+  }
+  /* ---------- ticker links ---------- */
+  function setupTicker() {
+    function go(sel) { var f = document.querySelector(sel); if (f) (f.closest(".chart") || f).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); }
+    var map = [[/KATRINA/, 'iframe[src*="katrina"]'], [/403|YEAR/, 'iframe[src*="disasters_over_time"]'],
+               [/FLORIDA|TEXAS|LOUISIANA|MOST HIT/, 'iframe[src*="disasters_by_state"]']];
+    document.querySelectorAll(".ticker b").forEach(function (b) {
+      map.forEach(function (m) { if (m[0].test(b.textContent)) { b.classList.add("rx-link"); b.title = "Jump to the chart"; b.addEventListener("click", function () { go(m[1]); }); } });
+    });
+  }
+  /* ---------- easter egg: type 'storm', downvote burst ---------- */
+  function rain(n) {
+    for (var k = 0; k < n; k++) {
+      var s = el("span", "rct-storm"); s.textContent = "🌀";
+      s.style.left = Math.random() * 100 + "vw"; s.style.animationDuration = (2.5 + Math.random() * 2.5) + "s";
+      s.style.animationDelay = Math.random() * 1.2 + "s"; document.body.appendChild(s);
+      setTimeout(function (x) { x.remove(); }, 7000, s);
+    }
+  }
+  function setupTyping() {
+    var buf = "";
+    document.addEventListener("keydown", function (e) {
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;
+      if (e.key.length !== 1) return;
+      buf = (buf + e.key.toLowerCase()).slice(-10);
+      if (/storm$/.test(buf)) { buf = ""; toast("🌀 Hurricane season unlocked. Insurers: −0.72 %. Stay safe."); if (!reduce) rain(24); }
+    });
+  }
+  function setupBurst() {
+    document.addEventListener("click", function (e) {
+      var d = e.target.closest && e.target.closest(".vbtn.down"); if (!d || reduce) return;
+      setTimeout(function () {
+        if (!d.classList.contains("on")) return;
+        var r = d.getBoundingClientRect();
+        for (var k = 0; k < 7; k++) {
+          var s = el("span", "rx-burst"); s.textContent = "🌀";
+          s.style.left = (r.left + r.width / 2 - 9) + "px"; s.style.top = (r.top + r.height / 2 - 9) + "px";
+          var a = Math.random() * 2 * Math.PI, dist = 40 + Math.random() * 40;
+          s.style.setProperty("--dx", Math.cos(a) * dist + "px"); s.style.setProperty("--dy", Math.sin(a) * dist + "px");
+          document.body.appendChild(s); setTimeout(function (x) { x.remove(); }, 1000, s);
+        }
+      }, 0);
+    });
+  }
+  function setupHint() {
+    var on = document.querySelector(".rct-online") || document.querySelector(".side-stats"); if (!on) return;
+    on.parentNode.insertBefore(el("div", "rx-hint", "psst… try typing <i>storm</i> anywhere"), on.nextSibling);
+  }
+  function init() {
+    setupGlossary(); setupPoll(); setupReveal(); setupDeleted();
+    setupAvatars(); setupCards(); setupDark(); setupTicker(); setupTyping(); setupBurst(); setupHint();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else setTimeout(init, 0);
+})();
+</script>
+
