@@ -417,17 +417,18 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>Before anyone opens a position: is −0.7 % even real, or just noise? Stocks move every day for a hundred reasons. So I ran a placebo. I took every disaster, moved it to a random date of the same year with no disaster nearby, and re-ran the <i>exact</i> same analysis. 200 times.</p>
-<p>If our method invents effects, the fake dates should look just as bad as the real ones. They don't: the red line is the real hurricanes, and only about 1 fake date in 20 gives a drop that extreme. So the dip after hurricanes is probably not pure luck. But "1 in 20" is right at the edge, and the effect gets smaller if you drop the storms that hit during a market crash (Ike + Lehman, 2008). Suggestive, not proof.</p>
+<p>Before anyone opens a position: is the −0.7 % (insurers, 10 days after hurricanes) even real, or just noise? Stocks move every day for a hundred reasons. So I ran a placebo. I took every disaster, moved it to a random date of the same year with no disaster nearby, and re-ran the <i>exact</i> same analysis. 200 times.</p>
+<p>If our method invents effects, the fake dates should look just as bad as the real ones. They don't. Read the chart like this: each bar counts fake runs, i.e. how many of the 200 fake-date analyses gave a result of that size. Most land between −1.7 and +1.7. The red line is the result with the real hurricanes (t = −1.75): only 9 fake runs out of 200, about 1 in 20, are as extreme. So the dip after hurricanes is probably not pure luck. But "1 in 20" is right at the edge, and the effect gets smaller if you drop the storms that hit during a market crash (Ike + Lehman, 2008). Suggestive, not proof.</p>
 <div class="chart">
 <iframe src="assets/charts/placebo_insurers_cyclones.html" height="440"></iframe>
-<div class="chart-caption">Test statistic of insurers after hurricanes (CAR over the 10 days after day 0): real disasters (red line) vs 200 random dates without any disaster. Bars in orange are fake dates at least as extreme as the real ones.</div>
+<div class="chart-caption">Test statistic of insurers after hurricanes (CAR over the 10 days after day 0): real disasters (red line) vs 200 random dates without any disaster. Orange bars: fake runs at least as extreme as the real one in either direction (|t| ≥ 1.75). None happened to land above +1.75, which is why they are all on the left.</div>
 </div>
-<p>Same test for utilities, and that's where it breaks. On random dates, the test should flag a "significant" move about 5 % of the time. For utilities it does it <b>44.5 %</b> of the time, and the average fake t is −1.74. So the method finds losses for utilities even when nothing happened: their numbers are biased, and I wouldn't trade anything on utilities from this data.</p>
+<p>Same test for utilities, and that's where it breaks. On random dates, the test should flag a "significant" move about 5 % of the time. For utilities it does it <b>46 %</b> of the time, and the average fake t is −1.77. So the method finds losses for utilities even when nothing happened: their numbers are biased, and I wouldn't trade anything on utilities from this data.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
 \[ p_{emp} = \frac{1 + \#\{b : |t_b| \ge |t_{obs}|\}}{B + 1} \approx 0.05, \qquad B = 200 \]
+<p>\(B\) = 200 fake runs, \(t_b\) = the test statistic of fake run \(b\), \(t_{obs}\) = the real one. \(p_{emp}\) = share of fake runs at least as extreme as reality: (9 + 1) out of 201.</p>
 </div>
 </details>
 </div>
@@ -436,7 +437,7 @@
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-old">O</span><span class="user">u/OldDeskTrader</span><span class="tag tag-trader">Ex-trader</span><span class="time">· 1 hr. ago</span></div>
-<div class="c-body"><p>Hold on. A buddy ran your data through the textbook event-study test (BMP) and got t = −5.1. That's a slam dunk. Why are you calling a "1 in 20" coin flip "suggestive"?</p></div>
+<div class="c-body"><p>Hold on. A buddy ran your data through the textbook event-study test (BMP) and got t = −5.1 for insurers after hurricanes. That's a slam dunk. Why are you calling a "1 in 20" coin flip "suggestive"?</p></div>
 <div class="c-actions"><span>▲ <span class="score">389</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
@@ -457,7 +458,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 58 min. ago</span></div>
 <div class="c-body">
-<p>Two more checks that don't care about the average at all. <b>Sign test:</b> on a normal day, about 49 % of insurers beat the market. After hurricanes, 45 % do. That's fewer, but not clearly fewer (p = 0.22). <b>Rank test:</b> p = 0.53.</p>
+<p>Two more checks that don't care about the average at all. Stock returns have extreme days, and a few big losers can drag an average down on their own, so these tests only look at signs and rankings. <b>Sign test:</b> on a normal day, about 49 % of insurers beat the market. After hurricanes, 45 % do. That's fewer, but not clearly fewer (p = 0.23). <b>Rank test:</b> p = 0.53.</p>
 <p>So the <i>typical</i> insurer doesn't clearly drop. The −0.7 % average comes from a handful of insurers that take a big hit and pull the mean down.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">341</span> ▼</span><span>Reply</span><span>Share</span></div>
