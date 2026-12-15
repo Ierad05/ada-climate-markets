@@ -316,8 +316,11 @@
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
+<p>The stock's habits, learned over the year before (the estimation window): its return \(R_{i,t}\) on day \(t\) is explained by the market's return \(R_{m,t}\). \(\beta_i\) says how strongly the stock follows the market, \(\alpha_i\) is its usual drift.</p>
 \[ R_{i,t} = \alpha_i + \beta_i R_{m,t} + \varepsilon_{i,t} \]
+<p>Abnormal return: what the stock did minus what its habits predicted. CAR: the abnormal returns added up over a window (from day \(\tau_1\) to day \(\tau_2\)).</p>
 \[ AR_{i,\tau} = R_{i,\tau} - (\hat\alpha_i + \hat\beta_i R_{m,\tau}) \qquad CAR_i(\tau_1,\tau_2) = \sum_{\tau=\tau_1}^{\tau_2} AR_{i,\tau} \]
+<p>One number per disaster: the average CAR of the \(N_{e,s}\) firms of sector \(s\) for disaster \(e\). Then the CAAR: the average over the \(E_s\) disasters (for example the 29 hurricanes).</p>
 \[ CAR_{e,s} = \frac{1}{N_{e,s}} \sum_{i \in s} CAR_{i,e} \qquad CAAR_s = \frac{1}{E_s} \sum_{e=1}^{E_s} CAR_{e,s} \]
 </div>
 </details>
