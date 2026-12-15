@@ -121,7 +121,8 @@
   .more > summary { list-style: none; cursor: pointer; display: inline-block; font-size: 12px !important; font-weight: 700; color: #0079d3; margin-left: 34px; padding: 4px 10px; border: 1px solid #cfe3fb; border-radius: 999px; background: #f6faff; }
   .more > summary::-webkit-details-marker { display: none; }
   .more > summary:hover { background: #e8f2ff; }
-  .more[open] > summary { display: none; }
+  .more[open] > summary { font-size: 0 !important; }
+  .more[open] > summary::after { content: "▾ Hide these 5 replies"; font-size: 12px; }
   /* ---------- Fond "nuit d'orage", cartes en relief, intitulés de branches, étiquettes ---------- */
   html, body { background: radial-gradient(1200px 600px at 70% -10%, #1f4f8a 0%, rgba(31,79,138,0) 60%), linear-gradient(180deg, #0f1b2d 0%, #13233a 40%, #172a44 100%) !important; background-attachment: fixed !important; }
   .post, .comments, .side-box { border: none !important; border-radius: 10px !important; box-shadow: 0 6px 24px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.2); }
@@ -173,10 +174,10 @@
 <div class="post-body">
 <div class="meta"><span class="sub">r/ClimateTrades</span> · Posted by <span class="user">u/ShortTheStorm</span> · 6 hr. ago <span class="flair flair-q">Question</span></div>
 <div class="post-title">Katrina did $200B of damage and insurers barely moved. Should I short them next hurricane season?</div>
-<p>Just found out Katrina did $200B of damage. Costliest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up the chart expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.</p>
+<p>Just found out Katrina did $200B of damage. Costliest disaster in US history. Insurers have to pay for ALL of that, right? So I pulled up insurers against the rest of the market, expecting a bloodbath... They dropped about 2% over two weeks, then bounced right back. That's it?? Still, a 2% drop is a 2% drop. Next hurricane season I'm shorting the whole sector unless someone talks me out of it.</p>
 <div class="chart">
 <iframe src="assets/charts/katrina_prologue.html" height="480"></iframe>
-<div class="chart-caption">Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at day +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
+<div class="chart-caption">Insurers and utilities around Katrina, compared with the market: each line is how much the stocks did better or worse than the market alone would predict (how we compute that is explained in "How we test it" below). Day 0 is the Florida landfall (25 Aug 2005). Insurers start falling at day +2, when Katrina hits Louisiana and the levees fail, lose about 2 % against the market by day +10, then recover. Utilities rise. One storm only: an anecdote, not a result.</div>
 </div>
 <details class="edit">
 <summary>EDIT: read the whole thread. Verdict here (spoiler)</summary>
