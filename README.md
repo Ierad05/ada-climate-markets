@@ -200,7 +200,7 @@
 <!-- À COMPLÉTER par le groupe (en anglais) : <p><b>Who did what:</b> Lola: data story, interactive figures, FEMA matching. [Name]: ... </p> -->
 </div>
 </details>
-<div class="actions"><span>💬 312 Comments</span><span>↗ Share</span><span>☆ Save</span></div>
+<div class="actions"><span>312 Comments</span><span>↗ Share</span><span>☆ Save</span></div>
 </div>
 </div>
 <!-- ===================== COMMENTAIRES ===================== -->
@@ -1184,7 +1184,7 @@
   function setupDark() {
     var head = document.querySelector(".sub-head-inner"); if (!head) return;
     var b = el("button", "rx-dark-btn"); b.type = "button";
-    function set(on) { document.documentElement.classList.toggle("rx-dark", on); b.textContent = on ? "☀️ Light" : "🌙 Dark"; store("rx-dark", on ? 1 : 0); }
+    function set(on) { document.documentElement.classList.toggle("rx-dark", on); b.textContent = on ? "Light" : "Dark"; store("rx-dark", on ? 1 : 0); }
     b.addEventListener("click", function () { set(!document.documentElement.classList.contains("rx-dark")); });
     head.appendChild(b); set(load("rx-dark") === "1");
   }
