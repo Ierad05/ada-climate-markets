@@ -1243,3 +1243,53 @@
 })();
 </script>
 
+<!-- ===================== JOIN BUTTON ===================== -->
+<!-- Paste at the very end of README.md, AFTER the EXTRAS block.
+     Makes the "Joined" button clickable: Joined ↔ Join, "Leave" on hover, remembered, with a toast. -->
+<style>
+  .sub-join { cursor: pointer; user-select: none; border: 1.5px solid #0079d3; min-width: 64px; text-align: center;
+              transition: background .15s, color .15s, border-color .15s, transform .1s; }
+  .sub-join:active { transform: scale(.96); }
+  .sub-join.joined { background: transparent; color: #0079d3 !important; }
+  .sub-join.joined:hover { border-color: #d93a00; color: #d93a00 !important; }
+  .sub-join:focus-visible { outline: 2px solid #0079d3; outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var timer;
+  function toast(msg) {
+    var t = document.getElementById("rct-toast");
+    if (!t) { t = document.createElement("div"); t.id = "rct-toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(timer); timer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  var WELCOME = [
+    "Welcome aboard, storm chaser 🌀",
+    "You're in. Batten down the hatches ⛈️",
+    "Joined. May your shorts survive landfall 📉"
+  ];
+  var BYE = "Leaving already? The next hurricane won't wait 🌪️";
+  function init() {
+    var btn = document.querySelector(".sub-join"); if (!btn) return;
+    var joined = load("rx-joined") !== "0";
+    btn.setAttribute("role", "button"); btn.tabIndex = 0;
+    function render() {
+      btn.classList.toggle("joined", joined);
+      btn.textContent = joined ? "Joined" : "Join";
+      btn.setAttribute("aria-pressed", joined);
+    }
+    function toggle() {
+      joined = !joined; store("rx-joined", joined ? 1 : 0); render();
+      toast(joined ? WELCOME[Math.floor(Math.random() * WELCOME.length)] : BYE);
+    }
+    btn.addEventListener("click", toggle);
+    btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    btn.addEventListener("mouseenter", function () { if (joined) btn.textContent = "Leave"; });
+    btn.addEventListener("mouseleave", render);
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
