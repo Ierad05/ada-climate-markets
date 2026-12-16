@@ -664,11 +664,11 @@
 <div class="side-box">
 <div class="side-title">The Regulars</div>
 <div class="side-content">
-<div class="cast"><span class="avatar a-short">S</span><div><div class="user">u/ShortTheStorm</div><div class="cast-role">Wants to short insurers. Asks the naive questions.</div></div></div>
-<div class="cast"><span class="avatar a-grid">G</span><div><div class="user">u/GridBull</div><div class="cast-role">Bets on utilities going up. Loves to disagree.</div></div></div>
-<div class="cast"><span class="avatar a-pandas">P</span><div><div class="user">u/pandas_and_chill</div><div class="cast-role">Data scientist. Finds, cleans, plots.</div></div></div>
-<div class="cast"><span class="avatar a-sigma">Σ</span><div><div class="user">u/sigma_hat</div><div class="cast-role">Stats person. Keeps everyone honest.</div></div></div>
-<div class="cast"><span class="avatar a-old">O</span><div><div class="user">u/OldDeskTrader</div><div class="cast-role">Former trader. Been there in '05.</div></div></div>
+<div class="cast"><span class="avatar a-short">S</span><div><div class="user">u/ShortTheStorm</div><div class="cast-real">Antoine</div><div class="cast-role">Wants to short insurers. Asks the naive questions.</div></div></div>
+<div class="cast"><span class="avatar a-grid">G</span><div><div class="user">u/GridBull</div><div class="cast-real">Lola</div><div class="cast-role">Bets on utilities going up. Loves to disagree.</div></div></div>
+<div class="cast"><span class="avatar a-pandas">P</span><div><div class="user">u/pandas_and_chill</div><div class="cast-real">Ines</div><div class="cast-role">Data scientist. Finds, cleans, plots.</div></div></div>
+<div class="cast"><span class="avatar a-sigma">Σ</span><div><div class="user">u/sigma_hat</div><div class="cast-real">Titouan</div><div class="cast-role">Stats person. Keeps everyone honest.</div></div></div>
+<div class="cast"><span class="avatar a-old">O</span><div><div class="user">u/OldDeskTrader</div><div class="cast-real">Vadim</div><div class="cast-role">Former trader. Been there in '05.</div></div></div>
 </div>
 </div>
 <div class="side-box">
@@ -974,6 +974,18 @@
   .rx-burst { position: fixed; z-index: 9999; pointer-events: none; font-size: 18px; animation: rxburst .9s ease-out forwards; }
   @keyframes rxburst { to { transform: translate(var(--dx), var(--dy)) rotate(360deg) scale(.4); opacity: 0; } }
   .rx-hint { font-size: 11px; color: #9a9a9a; margin-top: 6px; }
+  /* hover card: readable numbers (the glossary's yellow is only for the black tooltips) + team line */
+  #rx-tip.card b, #rx-tip.card .rx-card-stats b { color: #1c1c1c; }
+  .rx-card-real { margin-top: 8px; padding-top: 8px; border-top: 1px solid #edeff1; font-size: 12px; color: #555; }
+  #rx-tip.card .rx-card-real b { color: #0079d3; }
+  .cast-real { font-size: 12px; font-weight: 600; color: #0079d3; line-height: 1.3; }
+  /* dark mode: the card lives outside .main/.sidebar, so it gets its own dark colours */
+  html.rx-dark #rx-tip.card { background: #1f2329; color: #e4e6eb; border-color: #3a3f47; }
+  html.rx-dark #rx-tip.card b, html.rx-dark #rx-tip.card .rx-card-stats b, html.rx-dark .rx-card-name { color: #f2f3f5; }
+  html.rx-dark .rx-card-role, html.rx-dark .rx-card-real { color: #b0b3b8; }
+  html.rx-dark .rx-card-bio { color: #d0d2d6; }
+  html.rx-dark .rx-card-real { border-top-color: #3a3f47; }
+  html.rx-dark #rx-tip.card .rx-card-real b { color: #6cb4ff; }
   @media (prefers-reduced-motion: reduce) { .rx-burst, .rx-opt .bar { animation: none !important; transition: none !important; } }
 </style>
 <script>
@@ -1135,15 +1147,15 @@
   }
   /* ---------- 5. talking avatars + 10. hover cards ---------- */
   var PEOPLE = {
-    "a-short":  { name: "u/ShortTheStorm", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
+    "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "event samples, eligibility filters, Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
                   lines: ["sir, this is a casino", "short everything 🚀", "wait, what's a confidence interval?", "OK nerds, you got me."] },
-    "a-grid":   { name: "u/GridBull", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
+    "a-grid":   { name: "u/GridBull", real: "Lola", did: "SEC matching (CIK, sectors, HQ states), website design, figures", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
                   lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins.", "⚡⚡⚡"] },
-    "a-pandas": { name: "u/pandas_and_chill", karma: "31.0k", cake: "Mar 14, 2015", bio: "Finds the data, cleans the data, plots the data. Mostly cleans.",
+    "a-pandas": { name: "u/pandas_and_chill", real: "Ines", did: "NOAA and FEMA events pipeline, website design, easter eggs", karma: "31.0k", cake: "Mar 14, 2015", bio: "Finds the data, cleans the data, plots the data. Mostly cleans.",
                   lines: ["brb, merging dataframes", "df.dropna() and chill", "I made a chart for that.", "KeyError: 'feelings'"] },
-    "a-sigma":  { name: "u/sigma_hat", karma: "27.3k", cake: "Jun 24, 1908", bio: "Asks for the p-value before saying hello.",
+    "a-sigma":  { name: "u/sigma_hat", real: "Titouan", did: "event-study tests, robustness checks, regressions, notebook", karma: "27.3k", cake: "Jun 24, 1908", bio: "Asks for the p-value before saying hello.",
                   lines: ["p = 0.091. Not today.", "Correlation is not causation.", "Did you correct for multiple tests?", "Show me the interval."] },
-    "a-old":    { name: "u/OldDeskTrader", karma: "88.8k", cake: "Oct 19, 1987", bio: "Traded through Andrew, Katrina and Lehman. Still unimpressed.",
+    "a-old":    { name: "u/OldDeskTrader", real: "Vadim", did: "prices and market data, market and Fama-French models, placebo tests", karma: "88.8k", cake: "Oct 19, 1987", bio: "Traded through Andrew, Katrina and Lehman. Still unimpressed.",
                   lines: ["Been there in '92.", "Kids these days and their backtests.", "Premiums go up. Always.", "Still unimpressed."] },
     "a-nola":   { name: "u/NOLA_since_89", karma: "3.4k", cake: "Aug 29, 2005", bio: "Lived through Katrina. Reminds everyone these are homes, not data points.",
                   lines: ["Remember the people behind the numbers.", "Stay safe out there.", "❤️ New Orleans"] },
@@ -1176,7 +1188,8 @@
         return '<div class="rx-card-top"><span class="avatar ' + key + '">' + letter + '</span><div><div class="rx-card-name">' + p.name +
           '</div><div class="rx-card-role">' + (roles[p.name] || "Member of r/ClimateTrades") + '</div></div></div>' +
           '<div class="rx-card-stats"><div><b>' + p.karma + '</b>karma</div><div><b>' + p.cake + '</b>cake day</div></div>' +
-          '<div class="rx-card-bio">' + p.bio + '</div>';
+          '<div class="rx-card-bio">' + p.bio + '</div>' +
+          (p.real ? '<div class="rx-card-real">Played by <b>' + p.real + '</b> · ' + p.did + '</div>' : '');
       }, true);
     });
   }
