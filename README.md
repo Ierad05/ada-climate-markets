@@ -220,7 +220,7 @@
 <!-- ===================== BRANCH A ===================== -->
 <div class="comment branch" data-kicker="ONE STORM">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 5 hr. ago</span></div>
-<div class="c-body"><p>Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE the storm even hit, and almost +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later.</p></div>
+<div class="c-body"><p>Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE it even hit Louisiana, and around +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later.</p></div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
