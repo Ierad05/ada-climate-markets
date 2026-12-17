@@ -182,7 +182,7 @@
 <details class="edit">
 <summary>EDIT by OP, after reading the whole thread: my verdict (spoiler)</summary>
 <div class="edit-content">
-<p><b>EDIT 1 — TL;DR</b> (OP here: this is what I took away from all the comments below)</p>
+<p><b>EDIT 1 - TL;DR</b> (OP here: this is what I took away from all the comments below)</p>
 <ul>
 <li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.2 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing significant.</li>
 <li>Bigger hurricanes hit harder: each time a hurricane's cost doubles, insurers lose about 0.4 points more (p = 0.048). A lead, not proof.</li>
@@ -190,14 +190,14 @@
 <li>Shorting insurers from day 0 to day +20 after hurricanes would have made <b>+1.2 %</b> on average, CI [−0.06 %; +2.4 %], before costs. Over all disasters: +0.7 %, CI [−0.07 %; +1.4 %].</li>
 <li><b>Verdict:</b> Wall Street barely flinches. Hurricanes leave a small, slow mark on insurers, but not big enough to prove, and not big enough to trade. Not shorting.</li>
 </ul>
-<p><b>EDIT 2 — Things the nerds told me to mention</b></p>
+<p><b>EDIT 2 - Things the nerds told me to mention</b></p>
 <ul>
 <li>Only 29 hurricanes: an effect of this size is detected less than half the time. "Not significant" doesn't mean "nothing happens".</li>
 <li>Survivorship bias: the price data only has companies still listed in 2020. An insurer that went bankrupt after a big hurricane (Andrew put several out of business in 1992) is simply not in it, so the biggest losers are missing from our averages. The real drop is probably a bit bigger than what we measure.</li>
 <li>The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the hurricanes that hit during market crashes (Ike + Lehman in 2008, Michael + the October 2018 sell-off).</li>
 <li>A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</li>
 </ul>
-<p><b>EDIT 3</b> — Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">GitHub repo &amp; notebook</a>.</p>
+<p><b>EDIT 3</b> - Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">GitHub repo &amp; notebook</a>.</p>
 </div>
 </details>
 <div class="actions"><span>312 Comments</span><span>↗ Share</span><span>☆ Save</span></div>
@@ -458,7 +458,7 @@
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="time">· 50 min. ago</span></div>
-<div class="c-body"><p>Wait, I'm lost—what's a p-value? Is 0.07 a 7 % chance our result is wrong?</p></div>
+<div class="c-body"><p>Wait, I'm lost... What's a p-value? Is 0.07 a 7 % chance our result is wrong?</p></div>
 <div class="c-actions"><span>▲ <span class="score">18</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
