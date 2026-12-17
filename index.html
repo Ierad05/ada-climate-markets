@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>adasearch: Do stock markets react to extreme climate disasters?</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c1c1c; --dim: #5f6b7a; --link: #1a55b8; --amber: #f2a900; --text: #3c4652; --card: #f7f8fa; --line: #e3e6ea; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { margin: 0; min-height: 100%; }
+  body { color: var(--ink); background: #fff; font: 16px/1.55 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; overflow-x: clip; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+</style>
+
+<style>
+  .top { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         min-height: 100vh; padding: 24px 16px; transition: min-height .5s ease, padding .5s ease; }
+  .logo { font-weight: 700; font-size: clamp(44px, 9vw, 72px); letter-spacing: -.03em; line-height: 1; margin: 0 0 28px;
+          display: flex; align-items: center; gap: 6px; transition: font-size .5s ease, margin .5s ease; }
+  .logo svg { width: .62em; height: .62em; }
+  .logo { color: #13263f; }
+  .logo .s { color: #d98e00; }
+  .bar { width: min(640px, 100%); display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px;
+         padding: 6px 6px 6px 20px; border: 1px solid #dfe1e5; box-shadow: 0 2px 8px rgba(32,33,36,.08); }
+  .bar svg { flex: none; width: 18px; height: 18px; color: #6b7785; }
+  .bar input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 17px; color: #1c1c1c; padding: 8px 0; }
+  .bar .btn { flex: none; border-radius: 999px; background: #13263f; color: #fff; font: 600 15px 'IBM Plex Sans', sans-serif; padding: 10px 20px; }
+  .bar, .bar input { cursor: default; pointer-events: none; user-select: none; }
+  .tagline { margin-top: 18px; color: var(--dim); font-size: 14px; text-align: center; }
+  body.done .top { min-height: 0; flex-direction: row; justify-content: flex-start; gap: 22px; padding: 22px max(16px, calc(50% - 560px)) 18px;
+                   border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  body.done .logo { font-size: 30px; margin: 0; }
+  body.done .tagline { display: none; }
+</style>
+<header class="top">
+  <h1 class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2a900" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span>ada</span><span class="s">search</span></h1>
+  <div class="bar" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="q" type="text" readonly tabindex="-1">
+    <span class="btn">Search</span>
+  </div>
+  <p class="tagline">Search 40 years of storms and stock prices</p>
+</header>
+
+<style>
+  .results { position: relative; z-index: 2; width: min(1120px, 100%); margin: 0 auto; padding: 8px 16px 64px;
+             display: none; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  body.done .results { display: block; }
+  body.shown .results { opacity: 1; transform: none; }
+  .count { color: var(--dim); font-size: 13px; margin: 6px 0 22px; }
+  .col { max-width: 680px; }
+  .hit { margin: 0 0 30px; }
+  .src { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
+  .ico { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; }
+  .src b { color: var(--ink); font-weight: 500; display: block; font-size: 14px; line-height: 1.2; }
+  .hit h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; font-weight: 500; }
+  .hit p { margin: 0; color: var(--text); font-size: 14.5px; }
+  .hit .meta { color: var(--dim); font-size: 13px; }
+  .top-hit { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 14px; }
+  .top-hit h2 { font-size: 22px; }
+  .top-hit h2 a { color: var(--link); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #13263f; background: var(--amber);
+           border-radius: 4px; padding: 1px 7px; margin-left: 6px; }
+  .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 18px; margin-top: 14px;
+           padding-top: 12px; border-top: 1px solid var(--line); }
+  .links a { display: block; padding: 6px 0; font-size: 15px; }
+  .links span { display: block; color: var(--dim); font-size: 12.5px; line-height: 1.35; }
+  .go { display: inline-block; margin-top: 14px; background: var(--amber); color: #13263f; font-weight: 700; font-size: 15px;
+        padding: 9px 20px; border-radius: 999px; }
+  .go:hover { text-decoration: none; background: #ffbe1a; }
+</style>
+<main class="results" id="results" aria-live="polite">
+  <div class="count">About 11,571 results (0.72 seconds)</div>
+  <div class="col">
+
+    <article class="hit top-hit">
+      <div class="src"><span class="ico" style="background:#ff4500">r/</span><div><b>r/ClimateTrades</b>Forum thread · 312 comments</div><span class="badge">TOP RESULT</span></div>
+      <h2><a href="thread.html">Katrina did $200B of damage and insurers barely moved. Should I short them next hurricane season?</a></h2>
+      <p>An individual asks whether to short insurers after the next hurricane. A data scientist, a statistician and an ex-trader answer with 116 disasters, 40 years of stock prices and a lot of confidence intervals.</p>
+      <nav class="links" aria-label="Sections of the thread">
+        <a href="thread.html#where">Where storms hit<span>403 disasters since 1980, and where they land</span></a>
+        <a href="thread.html#method">How we test it<span>Which disasters, which stocks, and what "abnormal" means</span></a>
+        <a href="thread.html#results">The results<span>What insurers and utilities do after a disaster</span></a>
+        <a href="thread.html#size">Do the monsters matter?<span>Do the costliest hurricanes hit harder?</span></a>
+        <a href="thread.html#location">Does location matter?<span>Firms in the storm's path vs the rest</span></a>
+        <a href="thread.html#time">Is it getting worse?<span>Forty years of reactions, decade by decade</span></a>
+        <a href="thread.html#verdict">OP's verdict<span>Everything in one table</span></a>
+      </nav>
+      <a class="go" href="thread.html">Read the thread</a>
+    </article>
+
+<style>
+  .paa { margin: 0 0 30px; }
+  .paa h3 { font-size: 19px; font-weight: 500; margin: 0 0 8px; }
+  .paa details { border-bottom: 1px solid var(--line); }
+  .paa details:first-of-type { border-top: 1px solid var(--line); }
+  .paa summary { list-style: none; cursor: pointer; padding: 13px 30px 13px 0; position: relative; font-size: 15.5px; }
+  .paa summary::-webkit-details-marker { display: none; }
+  .paa summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--dim);
+                        border-bottom: 2px solid var(--dim); transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+  .paa details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+  .paa .ans { padding: 0 0 14px; color: var(--text); font-size: 14.5px; }
+  .paa .ans b { color: var(--ink); }
+  .paa .ans a { display: inline-block; margin-top: 6px; font-size: 14px; }
+</style>
+    <section class="paa" aria-label="People also ask">
+      <h3>People also ask</h3>
+      <details><summary>Do insurers' stocks drop after a hurricane?</summary>
+        <div class="ans">A little, and slowly. Over the 10 trading days after a hurricane, insurers fall about <b>0.7 %</b> against the market. Nothing happens on landfall day, and the result is suggestive rather than proven (p = 0.09).<br><a href="thread.html#results">See the results →</a></div></details>
+      <details><summary>Do bigger hurricanes hit insurers harder?</summary>
+        <div class="ans">Probably. Each time a hurricane's cost doubles, insurers lose about <b>0.4 points</b> more against the market. The four costliest hurricanes are all followed by a drop. It was not planned in advance, so it is a lead, not a proof.<br><a href="thread.html#size">Do the monsters matter? →</a></div></details>
+      <details><summary>Do utilities in the storm's path do worse?</summary>
+        <div class="ans">Borderline. Utilities headquartered in a hit state do about <b>0.6 points</b> worse than the others over 10 days (p = 0.056). For insurers, the headquarters says nothing.<br><a href="thread.html#location">Does location matter? →</a></div></details>
+      <details><summary>Can you make money shorting insurers after hurricanes?</summary>
+        <div class="ans">Not reliably. The trade would have earned about <b>+1.2 %</b> per hurricane before costs, but the 95 % range includes zero, and there are only 29 hurricanes in 40 years.<br><a href="thread.html#verdict">OP's verdict →</a></div></details>
+    </section>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#24292f">GH</span><div><b>GitHub</b>github.com › epfl-ada › project-group-19</div></div>
+      <h2><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">results.ipynb · Do stock markets react to extreme climate disasters?</a></h2>
+      <p>The full analysis behind the thread: event study, placebo dates, robustness checks and every number, with the code. EPFL CS-401 Applied Data Analysis, Group 19.</p>
+    </article>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#1f4f8a">N</span><div><b>NOAA NCEI</b>ncei.noaa.gov › access › billions</div></div>
+      <h2><a href="https://www.ncei.noaa.gov/access/billions/">Billion-Dollar Weather and Climate Disasters</a></h2>
+      <p>The list every disaster in the thread comes from: 403 US weather and climate disasters since 1980 that cost at least a billion dollars each.</p>
+    </article>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#20beff">K</span><div><b>Kaggle</b>kaggle.com › datasets › stock-market-dataset</div></div>
+      <h2><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset: daily prices of Nasdaq-listed stocks</a></h2>
+      <p>Daily prices of about 5,900 US stocks, used to measure how insurers and utilities moved around each disaster.</p>
+    </article>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#2a6f4e">F</span><div><b>FEMA</b>fema.gov › openfema-data-page</div></div>
+      <h2><a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">OpenFEMA Disaster Declarations Summaries</a></h2>
+      <p>Which states got a major disaster declaration for each event: how the thread knows where a disaster hit.</p>
+    </article>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#5b6770">S</span><div><b>SEC</b>sec.gov › search-filings › edgar</div></div>
+      <h2><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">EDGAR Application Programming Interfaces</a></h2>
+      <p>Company filings giving each firm's industry code and headquarters state: who is an insurer, who is a utility, and where they are based.</p>
+    </article>
+
+    <article class="hit">
+      <div class="src"><span class="ico" style="background:#00693e">D</span><div><b>Tuck School of Business</b>mba.tuck.dartmouth.edu › ken.french</div></div>
+      <h2><a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French Data Library</a></h2>
+      <p>Daily market returns and Fama-French factors: the "what the market did" each stock is compared with.</p>
+    </article>
+
+  </div>
+</main>
+
+<style>
+  .foot { position: relative; z-index: 2; text-align: center; color: var(--dim); font-size: 12.5px; padding: 0 16px 24px; }
+  body:not(.done) .foot { position: fixed; left: 0; right: 0; bottom: 0; }
+</style>
+<footer class="foot">EPFL CS-401 Applied Data Analysis · Group 19 · adasearch is a made-up search engine</footer>
+
+<script>
+{
+  const QUERY = "Do the stock markets react to extreme climate disasters?";
+  const input = document.getElementById("q");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null, done = false;
+
+  function seen() { try { return sessionStorage.getItem("ada-seen") === "1"; } catch (e) { return false; } }
+  function mark() { try { sessionStorage.setItem("ada-seen", "1"); } catch (e) {} }
+
+  function showResults() {
+    if (done) return;
+    done = true; clearTimeout(timer);
+    input.value = QUERY; mark();
+    document.body.classList.add("done");
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("shown")));
+  }
+
+  function type(i) {
+    input.value = QUERY.slice(0, i);
+    if (i < QUERY.length) timer = setTimeout(() => type(i + 1), 45 + Math.random() * 45);
+    else timer = setTimeout(showResults, 450);
+  }
+
+
+  if (reduce || seen()) showResults();
+  else timer = setTimeout(() => type(1), 500);
+}
+</script>
+</body>
