@@ -238,7 +238,7 @@
 <p>So it's not one disaster, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_over_time.html" height="600"></iframe>
-<div class="chart-caption">Hover over a bar to see the costliest disasters of that year, or switch to "By decade". The two cost peaks: 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: NOAA NCEI.</div>
+<div class="chart-caption">Hover over a bar to see the costliest disasters of that year, or switch to "By decade". The two cost peaks: 2005 (Katrina, Rita, Wilma) and 2017 (Harvey, Irma, Maria). Source: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA NCEI</a>.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">1.3k</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -254,11 +254,11 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>And where do they hit? I matched each of the 116 disasters we study to the states where FEMA declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
+<p>And where do they hit? I matched each of the 116 disasters we study to the states where <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
 <p>Move the slider, and click any state to see which disasters hit it. From 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_by_state_panel.html" height="630"></iframe>
-<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades (the "All 1980–2019" view has its own scale). Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
+<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades (the "All 1980–2019" view has its own scale). Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA NCEI</a>, <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a>.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">615</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -274,21 +274,21 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Disasters first. I started from NOAA's 403 billion-dollar disasters and cut in three steps.</p>
+<p>Disasters first. I started from <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a>'s 403 billion-dollar disasters and cut in three steps.</p>
 <p><b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
 <p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test, and winter storms and freezes are rare and off-topic: 215 left.</p>
 <p> <b>3.</b> When two disasters hit less than about five weeks apart, their reaction windows overlap and you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the disasters go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
 <iframe src="assets/charts/events_funnel.html" height="720"></iframe>
-<div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: NOAA NCEI.</div>
+<div class="chart-caption">Click through the filters to see why disasters are excluded. Hover over a square for its name, type, and date. Source: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA NCEI</a>.</div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">534</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Then the stocks. I had daily prices for about 5,900 US stocks. I matched each one to its industry and headquarters with SEC filings, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
+<p>Then the stocks. I had <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">daily prices</a> for about 5,900 US stocks. I matched each one to its industry and headquarters with <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a>, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
 <p><b>1.</b> Too little history: fewer than 120 normal trading days in the year before, so we can't learn how the stock usually behaves.</p>
 <p><b>2.</b> Missing days in the 26 days around the disaster.</p>
 <p><b>3.</b> Freshly listed: on the market for less than 6 months.</p>
@@ -297,7 +297,7 @@
 <p>For insurers and utilities, that leaves <b>11,571</b> (stock, disaster) pairs out of 17,479, from 222 different companies. The early years suffer most: in the '80s there are only a handful of firms per disaster. Keep that in mind when we look at trends.</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="870"></iframe>
-<div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: Kaggle stock prices, SEC EDGAR.</div>
+<div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Kaggle stock prices</a>, <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR</a>.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">301</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -575,7 +575,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Ok I checked. FEMA tells me which states got a major disaster declaration for each disaster, and SEC filings tell me where each company has its headquarters. So for the <i>same</i> disaster and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
+<p>Ok I checked. <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> tells me which states got a major disaster declaration for each disaster, and <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a> tell me where each company has its headquarters. So for the <i>same</i> disaster and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
 <p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 disasters, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. sigma_hat's chart below has all eight comparisons.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">488</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -584,7 +584,7 @@
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
 <p>Two things before anyone celebrates. <b>One:</b> a headquarters is not where the assets are. An insurer in Hartford can write half its home policies in Florida, so "HQ in the hit state" says almost nothing about its losses. That's why insurers show no gap. Utilities are different: their wires and plants are mostly in their home state, so for them the test actually means something.</p>
-<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 disasters (mostly hail storms) have no FEMA-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same disaster, the bias we found for utilities in the placebo should mostly cancel out (that is our guess, we did not test it). So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
+<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 disasters (mostly hail storms) have no <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a>-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same disaster, the bias we found for utilities in the placebo should mostly cancel out (that is our guess, we did not test it). So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
 <div class="chart">
 <iframe src="assets/charts/state_exposure_delta.html" height="440"></iframe>
 <div class="chart-caption">Extra return over the 10 days after the disaster of firms headquartered in a hit state, compared with the same sector elsewhere in the same disaster. Diamond: estimate; bar: 95 % interval.</div>
@@ -688,7 +688,7 @@
 <div class="side-box">
 <div class="side-title">Sources</div>
 <div class="side-content">
-<p>NOAA Billion-Dollar Disasters · Nasdaq daily prices (Kaggle) · SEC EDGAR · Fama-French · FEMA</p>
+<p><a href="https://www.ncei.noaa.gov/archive/accession/oas/209268">NOAA Billion-Dollar Disasters</a> · <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Nasdaq daily prices (Kaggle)</a> · <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR</a> · <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Fama-French</a> · <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a></p>
 <p style="font-size:12px; color:#7c7c7c;">EPFL CS-401 Applied Data Analysis · Group 19</p>
 </div>
 </div>
