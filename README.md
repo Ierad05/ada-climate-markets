@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
 <style>
-  /* ---------- Page : on remplace le thème par un fond de forum ---------- */
+  /* ---------- Page: replace the theme with a forum background ---------- */
   html, body { background: #dae0e6 !important; }
   body { margin: 0 !important; padding: 0 !important; overflow-x: hidden; }
   header, footer { display: none !important; }
@@ -14,7 +14,7 @@
   .forum p { margin: 0 0 0.7em; }
   .forum a { color: #0079d3; text-decoration: none; }
   .forum a:hover { text-decoration: underline; }
-  /* ---------- Bandeau du subreddit ---------- */
+  /* ---------- Subreddit banner ---------- */
   .sub-banner { width: 100vw; margin-left: calc(50% - 50vw); height: 170px; position: relative; overflow: hidden; background: linear-gradient(180deg, #0b1626 0%, #16304f 55%, #1f4f8a 100%); }
   .sub-banner svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
   .sub-banner svg * { vector-effect: non-scaling-stroke; }
@@ -41,10 +41,10 @@
   .sub-title { font-size: 26px !important; font-weight: 700; line-height: 1.1 !important; color: #1c1c1c; }
   .sub-name { font-size: 14px !important; color: #7c7c7c !important; }
   .sub-join { margin-left: auto; background: #0079d3; color: #fff !important; font-weight: 700; font-size: 14px !important; border-radius: 999px; padding: 6px 22px; }
-  /* ---------- Mise en page : fil + barre latérale ---------- */
+  /* ---------- Layout: thread + sidebar ---------- */
   .forum-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
   @media (max-width: 900px) { .forum-layout { grid-template-columns: 1fr; } .sidebar { order: -1; } }
-  /* ---------- Post principal ---------- */
+  /* ---------- Main post ---------- */
   .post { display: flex; background: #fff; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
   .vote { width: 44px; flex-shrink: 0; background: #f8f9fa; display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 2px; }
   .vote .up, .vote .down { font-size: 16px !important; color: #878a8c !important; line-height: 1 !important; }
@@ -55,7 +55,7 @@
   .meta .sub { font-weight: 700; color: #1c1c1c; }
   .post-title { font-size: 22px !important; font-weight: 600; line-height: 1.3 !important; margin: 4px 0 10px; color: #1c1c1c; }
   .actions, .c-actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px !important; font-weight: 700; color: #878a8c !important; padding: 6px 0; }
-  /* ---------- Flairs et utilisateurs ---------- */
+  /* ---------- Flairs and users ---------- */
   .flair { display: inline-block; font-size: 11px !important; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #edeff1; color: #1c1c1c; margin-left: 6px; vertical-align: 1px; }
   .flair-q { background: #ff4500; color: #fff !important; }
   .flair-dd { background: #0079d3; color: #fff !important; }
@@ -64,21 +64,21 @@
   .avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff !important; font-size: 12px !important; font-weight: 700; flex-shrink: 0; }
   .a-short { background: #ff4500; } .a-grid { background: #e0a800; } .a-pandas { background: #2e9e5b; }
   .a-sigma { background: #6a4bc4; } .a-old { background: #7a6250; } .a-nola { background: #2a78d6; }
-  /* ---------- Graphiques et blocs à produire ---------- */
+  /* ---------- Charts and placeholder blocks ---------- */
   .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; }
   .chart iframe { display: block; width: 100%; border: none; }
   .chart-caption { font-size: 12px !important; color: #7c7c7c !important; padding: 4px 6px 2px; }
   .forum .post-body > p, .forum .c-body > p, .forum .c-body > ul { max-width: 78ch; }
   .todo { border: 2px dashed #f2a900; background: #fffbea; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px !important; color: #7a5b00 !important; }
   .fill { background: #fff3a8; padding: 0 4px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 0.92em !important; }
-  /* ---------- EDIT du post (verdict) ---------- */
+  /* ---------- Post EDIT (verdict) ---------- */
   .edit { border-left: 4px solid #ff4500; background: #fff6f2; border-radius: 0 6px 6px 0; margin: 12px 0; }
   .edit > summary { list-style: none; cursor: pointer; padding: 10px 14px; font-weight: 700; color: #ff4500; }
   .edit > summary::-webkit-details-marker { display: none; }
   .edit > summary::before { content: "▸ "; } .edit[open] > summary::before { content: "▾ "; }
   .edit-content { padding: 0 14px 10px; }
   .edit-content ul { margin: 0 0 0.8em; padding-left: 1.3em; }
-  /* ---------- Commentaires ---------- */
+  /* ---------- Comments ---------- */
   .comments { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px 16px 16px; }
   .sort { font-size: 12px !important; color: #7c7c7c !important; border-bottom: 1px solid #edeff1; padding-bottom: 8px; margin-bottom: 14px; }
   .comment { margin-top: 14px; }
@@ -91,13 +91,13 @@
   .downvoted .c-body { opacity: 0.5; }
   .downvoted .c-actions .score { color: #7193ff !important; }
   .branch { border-top: 1px solid #edeff1; margin-top: 18px; padding-top: 4px; }
-  /* ---------- Blocs "show the math" ---------- */
+  /* ---------- "show the math" blocks ---------- */
   .math { background: #f6f7f8; border: 1px solid #edeff1; border-radius: 6px; margin: 8px 0; }
   .math > summary { list-style: none; cursor: pointer; padding: 6px 12px; font-size: 13px !important; font-weight: 700; color: #0079d3; }
   .math > summary::-webkit-details-marker { display: none; }
   .math > summary::before { content: "＋ "; } .math[open] > summary::before { content: "－ "; }
   .math-content { padding: 0 12px 8px; overflow-x: auto; }
-  /* ---------- Barre latérale ---------- */
+  /* ---------- Sidebar ---------- */
   .sidebar { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
   .side-box { background: #fff; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; }
   .side-title { background: #0079d3; color: #fff !important; font-weight: 700; font-size: 13px !important; padding: 10px 12px; }
@@ -109,7 +109,7 @@
   .cast:last-child { border-bottom: none; }
   .cast-role { font-size: 12px !important; color: #555 !important; line-height: 1.35 !important; }
   .quote { border-left: 4px solid #c5c1ad; padding: 2px 10px !important; margin: 4px 0 8px 0 !important; color: #555 !important; font-size: 14px !important; }
-  /* ---------- AutoModerator (sommaire), awards, sous-fils repliés ---------- */
+  /* ---------- AutoModerator (table of contents), awards, collapsed sub-threads ---------- */
   html { scroll-behavior: smooth; }
   .branch { scroll-margin-top: 16px; }
   .automod { background: #f0f7ff; border: 1px solid #cfe3fb; border-radius: 6px; padding: 8px 10px 4px; margin-bottom: 4px; }
@@ -123,7 +123,7 @@
   .more > summary:hover { background: #e8f2ff; }
   .more[open] > summary { font-size: 0 !important; }
   .more[open] > summary::after { content: "▾ Hide these 5 replies"; font-size: 12px; }
-  /* ---------- Fond "nuit d'orage", cartes en relief, intitulés de branches, étiquettes ---------- */
+  /* ---------- "Stormy night" background, raised cards, branch headings, tags ---------- */
   html, body { background: radial-gradient(1200px 600px at 70% -10%, #1f4f8a 0%, rgba(31,79,138,0) 60%), linear-gradient(180deg, #0f1b2d 0%, #13233a 40%, #172a44 100%) !important; background-attachment: fixed !important; }
   .post, .comments, .side-box { border: none !important; border-radius: 10px !important; box-shadow: 0 6px 24px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.2); }
   .side-title { background: #13263f !important; border-bottom: 2px solid #f2a900; letter-spacing: .02em; }
@@ -166,9 +166,9 @@
 <span aria-hidden="true"><b>403</b> BILLION-DOLLAR DISASTERS SINCE 1980 &nbsp;|&nbsp; <b>~3/YEAR</b> IN THE '80s <span class="dn">▲</span> <b>20+/YEAR</b> IN THE 2020s &nbsp;|&nbsp; <b>KATRINA</b> $200B · COSTLIEST EVER &nbsp;|&nbsp; MOST HIT: <b>FLORIDA</b> 20 · <b>TEXAS</b> 18 &nbsp;|&nbsp; <b>116</b> DISASTERS STUDIED · 1980–2019 &nbsp;|&nbsp; <b>29</b> HURRICANES · <b>22</b> FLOODS · <b>62</b> SEVERE STORMS &nbsp;|&nbsp; <b>222</b> INSURERS &amp; UTILITIES · <b>11,571</b> STOCK–STORM PAIRS &nbsp;|&nbsp; <b>THE QUESTION</b> · SHORT INSURERS AFTER THE NEXT HURRICANE? <span class="up">→ READ THE THREAD</span></span>
 </div></div>
 <div class="forum-layout">
-<!-- ===================== COLONNE PRINCIPALE ===================== -->
+<!-- ===================== MAIN COLUMN ===================== -->
 <div class="main">
-<!-- ===================== POST ORIGINAL ===================== -->
+<!-- ===================== ORIGINAL POST ===================== -->
 <div class="post">
 <div class="vote"><span class="up on">▲</span><span class="score">4.2k</span><span class="down">▼</span></div>
 <div class="post-body">
@@ -196,14 +196,13 @@
 <li>The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the disasters that hit during market crashes (Ike + Lehman, 2008).</li>
 <li>A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</li>
 </ul>
-<p><b>EDIT 3</b> — Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19">GitHub repo &amp; notebook</a>.</p>
-<!-- À COMPLÉTER par le groupe (en anglais) : <p><b>Who did what:</b> Lola: data story, interactive figures, FEMA matching. [Name]: ... </p> -->
+<p><b>EDIT 3</b> — Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/main/results.ipynb">GitHub repo &amp; notebook</a>.</p>
 </div>
 </details>
 <div class="actions"><span>312 Comments</span><span>↗ Share</span><span>☆ Save</span></div>
 </div>
 </div>
-<!-- ===================== COMMENTAIRES ===================== -->
+<!-- ===================== COMMENTS ===================== -->
 <div class="comments">
 <div class="sort">Sort by: <b>Best</b> ▾</div>
 <div class="comment automod">
@@ -217,7 +216,7 @@
 <div class="c-body"><p>I lived through it. My street was under eight feet of water for weeks. More than a thousand people died, and half my neighbors never came back. You guys are talking about "$200B of damage". For us, that was our homes. Just... remember that while you do your math.</p></div>
 <div class="c-actions"><span>▲ <span class="score">3.4k</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
-<!-- ===================== BRANCHE A ===================== -->
+<!-- ===================== BRANCH A ===================== -->
 <div class="comment branch" data-kicker="ONE STORM">
 <div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 5 hr. ago</span></div>
 <div class="c-body"><p>Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE the storm even hit, and almost +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later.</p></div>
@@ -230,7 +229,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE B ===================== -->
+<!-- ===================== BRANCH B ===================== -->
 <div class="comment branch" id="where" data-kicker="WHERE STORMS HIT">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
@@ -265,7 +264,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE C ===================== -->
+<!-- ===================== BRANCH C ===================== -->
 <div class="comment branch" id="method" data-kicker="HOW WE TEST IT">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body"><p>OK nerds, you got me. Katrina is one storm. But how do you even test this properly? Which disasters do you take, which stocks, and how do you know a drop is because of the storm and not just a bad day on Wall Street?</p></div>
@@ -358,7 +357,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE D (le cœur) ===================== -->
+<!-- ===================== BRANCH D (the core) ===================== -->
 <div class="comment branch" id="results" data-kicker="THE RESULTS">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
@@ -499,7 +498,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE E2 : TAILLE ===================== -->
+<!-- ===================== BRANCH E2: SIZE ===================== -->
 <!-- Numbers: notebook 7.2 (largest disasters = top 10 % by cost, threshold $15B, CAR(0,+10), Welch test)
      + cost regression within hurricanes (dose-response). Fill the .fill placeholders before publishing. -->
 <div class="comment branch" id="size" data-kicker="DO THE MONSTERS MATTER?">
@@ -550,7 +549,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE F ===================== -->
+<!-- ===================== BRANCH F ===================== -->
 <!-- Numbers: geographic test of results_P3 (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
      CHECK them against the table printed by make_story_figures --all before publishing. -->
 <div class="comment branch" id="location" data-kicker="DOES LOCATION MATTER?">
@@ -590,7 +589,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCHE G ===================== -->
+<!-- ===================== BRANCH G ===================== -->
 <!-- Numbers: results_P3 6.5 outputs (CAR(0,+10), CAR ~ C(sector) + C(sector):decade + log_cost, SE clustered by event).
      Constant panel: CHECK the exact slope in 6.6 before adding a number. -->
 <div class="comment branch" id="time" data-kicker="IS IT GETTING WORSE?">
@@ -630,7 +629,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== FIN DU FIL : OP ===================== -->
+<!-- ===================== END OF THREAD: OP ===================== -->
 <div class="comment branch" id="verdict" data-kicker="OP'S VERDICT">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 30 min. ago</span></div>
 <div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p>
@@ -652,7 +651,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BARRE LATÉRALE ===================== -->
+<!-- ===================== SIDEBAR ===================== -->
 <div class="sidebar">
 <div class="side-box">
 <div class="side-title">About Community</div>
