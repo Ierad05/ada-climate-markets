@@ -1141,7 +1141,7 @@
     });
     var edit = post.querySelector("details.edit");
     post.insertBefore(box, edit || null);
-    var saved = load("rx-poll"); renderPoll(box, saved == null ? null : parseInt(saved, 10));
+    try { localStorage.removeItem("rx-poll"); } catch (e) {} renderPoll(box, null);
   }
   var revealBox;
   function updateReveal() {
@@ -1159,9 +1159,9 @@
   /* ---------- 5. talking avatars + 10. hover cards ---------- */
   var PEOPLE = {
     "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "event samples, eligibility filters, Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
-                  lines: ["sir, this is a casino", "short everything 🚀", "wait, what's a confidence interval?", "OK nerds, you got me."] },
+                  lines: ["sir, this is a casino", "short everything ", "wait, what's a confidence interval?", "OK nerds, you got me."] },
     "a-grid":   { name: "u/GridBull", real: "Lola", did: "SEC matching (CIK, sectors, HQ states), website design, figures", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
-                  lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins.", "⚡⚡⚡"] },
+                  lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins."] },
     "a-pandas": { name: "u/pandas_and_chill", real: "Ines", did: "NOAA and FEMA events pipeline, website design, easter eggs", karma: "31.0k", cake: "Mar 14, 2015", bio: "Finds the data, cleans the data, plots the data. Mostly cleans.",
                   lines: ["brb, merging dataframes", "df.dropna() and chill", "I made a chart for that.", "KeyError: 'feelings'"] },
     "a-sigma":  { name: "u/sigma_hat", real: "Titouan", did: "event-study tests, robustness checks, regressions, notebook", karma: "27.3k", cake: "Jun 24, 1908", bio: "Asks for the p-value before saying hello.",
