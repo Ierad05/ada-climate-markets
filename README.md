@@ -234,7 +234,7 @@
 <div class="comment branch" id="where" data-kicker="WHERE STORMS HIT">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>Fair point.So how many disasters are we actually talking about? I checked: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts, wildfires, winter storms and freezes, which creep up over weeks or months, so there's no clean start date.</p>
+<p>Fair point. So how many disasters are we actually talking about? I checked: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts and wildfires, which creep up over weeks or months, so there's no clean start date, plus winter storms and freezes, which are rare and don't really hit the homes and power grids we care about.</p>
 <p>So it's not one disaster, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_over_time.html" height="600"></iframe>
@@ -258,7 +258,7 @@
 <p>Move the slider, and click any state to see which disasters hit it. From 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_by_state_panel.html" height="630"></iframe>
-<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades. Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
+<div class="chart-caption">Number of the 116 studied disasters (hurricanes, floods, severe storms, 1980–2019) that hit each state, by decade. Click a state to list its disasters, costliest first. A state counts as hit when FEMA issued a major disaster declaration for it; a disaster that affects several states counts once in each. Same colour scale for all decades (the "All 1980–2019" view has its own scale). Disasters with no FEMA declaration (mostly hail storms) are not shown. Sources: NOAA NCEI, FEMA.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">615</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -276,8 +276,8 @@
 <div class="c-body">
 <p>Disasters first. I started from NOAA's 403 billion-dollar disasters and cut in three steps.</p>
 <p><b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
-<p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test: 215 left.</p>
-<p> <b>3.</b> When two disasters hit less than a month apart, you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
+<p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test, and winter storms and freezes are rare and off-topic: 215 left.</p>
+<p> <b>3.</b> When two disasters hit less than about five weeks apart, their reaction windows overlap and you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the disasters go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
 <iframe src="assets/charts/events_funnel.html" height="720"></iframe>
