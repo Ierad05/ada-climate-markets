@@ -455,6 +455,20 @@
 </div>
 <div class="c-actions"><span>▲ <span class="score">702</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="time">· 50 min. ago</span></div>
+<div class="c-body"><p>Wait, I'm lost—what's a p-value? Is 0.07 a 7 % chance our result is wrong?</p></div>
+<div class="c-actions"><span>▲ <span class="score">18</span> ▼</span><span>Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-trader">Long utilities</span><span class="time">· 48 min. ago</span></div>
+<div class="c-body"><p>You're trying to short the market without knowing what a p-value is? It measures how surprising your data would be if there were no real effect; it isn't the probability your theory is true. <a href="https://en.wikipedia.org/wiki/P-value">Read this</a>. Educate yourself before you trade.</p></div>
+<div class="c-actions"><span>▲ <span class="score">42</span> ▼</span><span>Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 58 min. ago</span></div>
 <div class="c-body">
@@ -633,7 +647,7 @@
 <!-- ===================== END OF THREAD: OP ===================== -->
 <div class="comment branch" id="verdict" data-kicker="OP'S VERDICT">
 <div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 30 min. ago</span></div>
-<div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds. 🫡</p>
+<div class="c-body"><p>Ok. I came here to short the whole sector after the next hurricane. What I got: no crash on landfall day, a slow −1 % that may or may not be real, a trade that makes maybe +1 % before costs 29 times in 40 years, and a market that hasn't changed its mind since the '80s. Not shorting. Edited my post with the TL;DR. Thanks nerds.</p>
 <p>For the people who scrolled to the end, everything in one table:</p>
 <table style="border-collapse:collapse; font-size:13px; width:100%; margin:8px 0;">
 <tr style="background:#f6f7f8; text-align:left;"><th style="padding:6px; border-bottom:1px solid #ddd;">Question</th><th style="padding:6px; border-bottom:1px solid #ddd;">What we measured</th><th style="padding:6px; border-bottom:1px solid #ddd;">Result</th><th style="padding:6px; border-bottom:1px solid #ddd;">Verdict</th></tr>
@@ -646,7 +660,7 @@
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">Does location matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities in a hit state vs elsewhere, same disaster, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.64 points, p = 0.056 (insurers: +0.04, p = 0.93)</td><td style="padding:6px; border-bottom:1px solid #eee;">Borderline</td></tr>
 <tr><td style="padding:6px;">Is it getting worse?</td><td style="padding:6px;">Change of the insurer reaction per decade, 1980–2019</td><td style="padding:6px;">+0.04 points per decade, p = 0.89</td><td style="padding:6px;">No trend seen</td></tr>
 </table>
-<p>Not shorting. 🫡</p></div>
+<p>Not shorting.</p></div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
 </div>
