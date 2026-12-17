@@ -500,11 +500,11 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 55 firms) vs the other insurers (51 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the rest of the sector drops to −1.7 %.</p>
-<p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. The formal test over the 10 days after says the same: P&amp;C −0.54 %, the others −1.05 %, and the difference is far from significant (p = 0.39). But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −3.5 % to 0 % for the rest) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
+<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 56 firms) vs the other insurers (50 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the other insurers drop to −2.1 %.</p>
+<p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. The formal test over the 10 days after says the same: P&amp;C −0.54 %, the others −1.05 %, and the difference is far from significant (p = 0.39). But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −4.1 % to 0 % for the other insurers) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
 <div class="chart">
 <iframe src="assets/charts/pc_vs_other_insurers.html" height="440"></iframe>
-<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 55 firms) and for the other insurers (51 firms: life, health, surety and title). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
+<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 56 firms) and for the other insurers (50 firms: life, health, surety and title). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">210</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -537,18 +537,18 @@
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 55 min. ago</span></div>
 <div class="c-body">
 <p>Don't throw OP's idea away yet. With 12 events, that test can only spot a <i>huge</i> gap, it can't rule out a moderate one. And the "monster" group mixes 11 hurricanes with a flood, which is apples and oranges.</p>
-<p>So instead of a cutoff, I used the cost of every hurricane, as a sliding scale. And there something shows up: <b>each time a hurricane's cost doubles, insurers lose about 0.4 points more</b> against the market (−0.37, 95 % CI [−0.65; −0.08], p = 0.01, 29 hurricanes). The four costliest hurricanes in our data (Katrina, Harvey, Sandy, Andrew) are all followed by a drop.</p>
-<p>Two checks. If I drop the 2 hurricanes whose window was hit by a market shock (an extreme market move, or a crisis like Lehman during Ike), the slope barely moves: −0.32 (p = 0.03). If I give more weight to the storms where we observe many insurers, it gets steeper: −0.47 (p = 0.006). And nothing like it for floods, severe storms or utilities.</p>
+<p>So instead of a cutoff, I used the cost of every hurricane, as a sliding scale. And there something shows up: <b>each time a hurricane's cost doubles, insurers lose about 0.4 points more</b> against the market (−0.39, 95 % CI [−0.78; −0.004], p = 0.048, 29 hurricanes). The four costliest hurricanes in our data (Katrina, Harvey, Sandy, Andrew) are all followed by a drop.</p>
+<p>Two checks. If I drop the 2 hurricanes whose window was hit by a market shock (an extreme market move, or a crisis like Lehman during Ike), the slope barely moves: −0.38 (p = 0.06). If I give more weight to the storms where we observe many insurers, it gets steeper: −0.45 (p = 0.008). And it's not just costs growing over time: without controlling for the decade, −0.37 (p = 0.01). One honest caveat: nobody planned this test, and once I correct for the 8 regressions I tried, p becomes about 0.38. And nothing like it for floods, severe storms or utilities.</p>
 <p>It makes sense: the market prices real losses, and most "billion-dollar" disasters are just too small to dent a listed insurer. That would also explain why the average in the results branch is so small.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
 \[ t = \frac{\overline{CAR}_{large} - \overline{CAR}_{other}}{\sqrt{s^2_{large}/n_{large} + s^2_{other}/n_{other}}} \qquad \text{(Welch, unequal variances)} \]
 \[ \text{Insurers: } -0.57\ (n=12) \text{ vs } -0.28\ (n=101),\ p = 0.70 \qquad \text{Utilities: } -0.54 \text{ vs } +0.18,\ p = 0.22 \]
-\[ \text{Hurricanes only (insurers): } CAR_e = a + c\,\log_2(\text{cost}_e) + \varepsilon_e \]
-\[ \text{Main: } \hat c = -0.37 \ [-0.65, -0.08],\ p = 0.011\ (n = 29) \]
-\[ \text{Without confounded: } \hat c = -0.32 \ [-0.61, -0.03],\ p = 0.028\ (n = 27) \]
-\[ \text{Weighted by number of insurers: } \hat c = -0.47 \ [-0.80, -0.13],\ p = 0.006\ (n = 29) \]
+\[ \text{Hurricanes only (insurers): } CAR_e = a + c\,\log_2(\text{cost}_e) + d\,\text{decade}_e + \varepsilon_e \]
+\[ \text{Main: } \hat c = -0.39 \ [-0.78, -0.004],\ p = 0.048\ (n = 29,\ p_{Holm} \approx 0.38) \]
+\[ \text{Without confounded: } \hat c = -0.38 \ [-0.78, +0.02],\ p = 0.062\ (n = 27) \]
+\[ \text{Weighted by number of insurers: } \hat c = -0.45 \ [-0.79, -0.12],\ p = 0.008\ (n = 29) \] \[ \text{Without the decade control: } \hat c = -0.37 \ [-0.65, -0.08],\ p = 0.011\ (n = 29) \]
 \[ \text{95 \% CI in brackets, robust (HC1) standard errors} \]
 </div>
 </details>
@@ -616,7 +616,7 @@
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 50 min. ago</span></div>
 <div class="c-body">
 <p>Ok I checked. One dot per disaster since 1980: how much insurers beat or missed the market in the 10 days after. Hover a dot for the disaster's name and cost, click the legend to hide a disaster type.</p>
-<p>Honestly? It's a cloud. Single disasters swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.89), already controlling for the fact that disasters got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. <b>The bill grew. The reaction to each disaster didn't.</b></p>
+<p>Honestly? It's a cloud. Single disasters swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.90), already controlling for the fact that disasters got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. <b>The bill grew. The reaction to each disaster didn't.</b></p>
 <div class="chart">
 <iframe src="assets/charts/time_trend_chart.html" height="460"></iframe>
 <div class="chart-caption">Return of the insurer portfolio against the market over the 10 days after each disaster, 1980–2019. Colour: disaster type. Solid line: trend over all insurers (at the median disaster cost). Dashed: only the insurers listed over the whole period (exploratory).</div>
@@ -627,13 +627,13 @@
 <div class="comment">
 <div class="c-head"><span class="avatar a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 45 min. ago</span></div>
 <div class="c-body">
-<p>"Flat" means "we can't see a change", not "nothing changed". 116 disasters over 40 years, with only a handful of insurers per storm in the '80s (the $5 rule from earlier), is not much to see a trend. What the data does say: a change of more than about 2 points over the four decades is unlikely. Utilities: flat too (−0.10 points per decade, p = 0.62). And across all disaster types together, bigger ones don't clearly hit harder (p = 0.25). Within hurricanes it's a different story, see <a href="#size">the monsters branch</a>.</p>
+<p>"Flat" means "we can't see a change", not "nothing changed". 116 disasters over 40 years, with only a handful of insurers per storm in the '80s (the $5 rule from earlier), is not much to see a trend. What the data does say: a change of more than about 2.5 points over the four decades is unlikely. Utilities: flat too (−0.17 points per decade, p = 0.45). And across all disaster types together, bigger ones don't clearly hit harder (p = 0.40 for insurers). Within hurricanes it's a different story, see <a href="#size">the monsters branch</a>.</p>
 <p>One hint in OldDeskTrader's direction: if I keep only the insurers listed over the whole period (the dashed line), the drop does get stronger over time. But that's a small group of survivors, and remember that firms which went under aren't in our data at all. Exploratory, not a result.</p>
 <details class="math">
 <summary>show the math</summary>
 <div class="math-content">
-\[ CAR_{e,s} = \gamma_s + b_s\,\text{decade}_e + c\,\log(\text{cost}_e) + \varepsilon_{e,s}, \qquad \text{decade}_e = \frac{\text{year}_e - 2000}{10} \]
-\[ \hat b_{ins} = +0.04 \ [-0.49, +0.57],\ p = 0.89 \qquad \hat b_{util} = -0.10 \ [-0.51, +0.30],\ p = 0.62 \qquad \hat c = -0.16,\ p = 0.25 \]
+\[ CAR_{e,s} = \gamma_{k(e),s} + b_s\,\text{decade}_e + c_s\,\log(\text{cost}_e) + \varepsilon_{e,s}, \qquad \gamma_{k(e),s} = \text{one intercept per disaster type and sector}, \qquad \text{decade}_e = \frac{\text{year}_e - 2000}{10} \]
+\[ \hat b_{ins} = +0.04 \ [-0.54, +0.62],\ p = 0.90 \qquad \hat b_{util} = -0.17 \ [-0.62, +0.27],\ p = 0.45 \] \[ \hat c_{ins} = -0.21,\ p = 0.40 \qquad \hat c_{util} = +0.11,\ p = 0.72 \]
 \[ \text{SE clustered by event; costs in 2024 USD (NOAA, CPI-adjusted)} \]
 </div>
 </details>
@@ -655,10 +655,10 @@
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">After floods and severe storms?</td><td style="padding:6px; border-bottom:1px solid #eee;">Insurers vs market, 10 days after</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.09 % and −0.20 %</td><td style="padding:6px; border-bottom:1px solid #eee;">Nothing</td></tr>
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">Do utilities win?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities vs market, 10 days after, all disasters</td><td style="padding:6px; border-bottom:1px solid #eee;">+0.10 %, and the method is biased for utilities</td><td style="padding:6px; border-bottom:1px solid #eee;">Nothing we trust</td></tr>
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">Can I make money?</td><td style="padding:6px; border-bottom:1px solid #eee;">Short insurers from day 0 to day +20, hurricanes</td><td style="padding:6px; border-bottom:1px solid #eee;">+1.2 %, 95 % range −0.06 % to +2.4 %, before costs</td><td style="padding:6px; border-bottom:1px solid #eee;">Not reliable</td></tr>
-<tr><td style="padding:6px; border-bottom:1px solid #eee;">Do the monsters matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Drop per doubling of a hurricane's cost, insurers, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.37 points, p = 0.01</td><td style="padding:6px; border-bottom:1px solid #eee;">Lead (exploratory)</td></tr>
+<tr><td style="padding:6px; border-bottom:1px solid #eee;">Do the monsters matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Drop per doubling of a hurricane's cost, insurers, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.39 points, p = 0.048 (0.38 after Holm)</td><td style="padding:6px; border-bottom:1px solid #eee;">Lead (exploratory)</td></tr>
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">P&amp;C vs other insurers?</td><td style="padding:6px; border-bottom:1px solid #eee;">10 days after hurricanes</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.54 % vs −1.05 %, difference p = 0.39</td><td style="padding:6px; border-bottom:1px solid #eee;">Can't tell apart</td></tr>
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">Does location matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities in a hit state vs elsewhere, same disaster, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.64 points, p = 0.056 (insurers: +0.04, p = 0.93)</td><td style="padding:6px; border-bottom:1px solid #eee;">Borderline</td></tr>
-<tr><td style="padding:6px;">Is it getting worse?</td><td style="padding:6px;">Change of the insurer reaction per decade, 1980–2019</td><td style="padding:6px;">+0.04 points per decade, p = 0.89</td><td style="padding:6px;">No trend seen</td></tr>
+<tr><td style="padding:6px;">Is it getting worse?</td><td style="padding:6px;">Change of the insurer reaction per decade, 1980–2019</td><td style="padding:6px;">+0.04 points per decade, p = 0.90</td><td style="padding:6px;">No trend seen</td></tr>
 </table>
 <p>Not shorting.</p></div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>Reply</span><span>Share</span></div>
