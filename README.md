@@ -346,6 +346,20 @@
 </details>
 </div>
 <div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body"><p>Wait, I'm lost... What's a p-value? Is 0.09 a 9 % chance our result is wrong?</p></div>
+<div class="c-actions"><span>▲ <span class="score">18</span> ▼</span><span>Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 2 hr. ago</span></div>
+<div class="c-body"><p>You're trying to short the market without knowing what a p-value is? It measures how surprising your data would be if there were no real effect; it isn't the probability your theory is true. <a href="https://en.wikipedia.org/wiki/P-value">Read this</a>. Educate yourself before you trade.</p></div>
+<div class="c-actions"><span>▲ <span class="score">42</span> ▼</span><span>Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -455,25 +469,11 @@
 </div>
 <div class="c-actions"><span>▲ <span class="score">702</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-short">S</span><span class="user">u/ShortTheStorm</span><span class="time">· 50 min. ago</span></div>
-<div class="c-body"><p>Wait, I'm lost... What's a p-value? Is 0.07 a 7 % chance our result is wrong?</p></div>
-<div class="c-actions"><span>▲ <span class="score">18</span> ▼</span><span>Reply</span><span>Share</span></div>
-<div class="replies">
-<div class="comment">
-<div class="c-head"><span class="avatar a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-trader">Long utilities</span><span class="time">· 48 min. ago</span></div>
-<div class="c-body"><p>You're trying to short the market without knowing what a p-value is? It measures how surprising your data would be if there were no real effect; it isn't the probability your theory is true. <a href="https://en.wikipedia.org/wiki/P-value">Read this</a>. Educate yourself before you trade.</p></div>
-<div class="c-actions"><span>▲ <span class="score">42</span> ▼</span><span>Reply</span><span>Share</span></div>
-</div>
-</div>
-</div>
-</div>
 <div class="comment">
 <div class="c-head"><span class="avatar a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 58 min. ago</span></div>
 <div class="c-body">
 <p>Two more checks that don't care about the average at all. Stock returns have extreme days, and a few big losers can drag an average down on their own, so these tests only look at signs and rankings. <b>Sign test:</b> on a normal day, about 49 % of insurers beat the market. After hurricanes, 45 % do. That's fewer, but not clearly fewer (p = 0.23). <b>Rank test:</b> p = 0.53.</p>
-<p>So the <i>typical</i> insurer doesn't clearly drop. The −0.7 % average comes from a handful of insurers that take a big hit and pull the mean down.</p>
+<p>So more insurers than usual end up below the market: the drop is shared, it's not just a few big losers. But the gap is small, and once you account for insurers moving together, these tests can't confirm it either. (After floods it's the opposite: most insurers actually go up, and the slightly negative average comes from a few big losers.)</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">341</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
@@ -936,7 +936,7 @@
 
 <!-- ===================== EXTRAS: FUN & EASTER EGGS ===================== -->
 <!-- Paste at the very end of README.md, AFTER the INTERACTIVE THREAD block.
-     Glossary tooltips, poll + reveal, [deleted] comment, talking avatars, hover cards,
+     Glossary tooltips, poll + reveal, talking avatars, hover cards,
      dark mode, clickable ticker, 'storm' easter egg, downvote burst. -->
 <style>
   /* shared floating tooltip (glossary + hover cards) */
@@ -971,11 +971,6 @@
   .rx-opt .pct { float: right; font-weight: 700; }
   .rx-poll.done .rx-opt { cursor: default; }
   .rx-reveal { margin-top: 10px; padding: 10px 12px; border-left: 4px solid #d93a00; background: #fff5f0; border-radius: 4px; font-size: 13px; }
-  /* deleted comment */
-  .rx-deleted .avatar { background: #c4c7ca !important; }
-  .rx-deleted .user { color: #7c7c7c !important; }
-  .rx-show { color: #0079d3; cursor: pointer; font-size: 12px; font-weight: 700; margin-left: 6px; }
-  .rx-suspended { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #b00020; background: #fdecee; padding: 2px 8px; border-radius: 4px; }
   /* dark mode: invert the page, re-invert media so charts and colours look normal */
   .rx-dark-btn { border: 1px solid #d5d7d9; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer; margin-left: 8px; }
   /* only the cards are switched: the stormy page background and the banner stay as they are */
@@ -1140,25 +1135,6 @@
     revealBox = el("div", "rx-reveal"); v.querySelector(":scope > .c-body").appendChild(revealBox); updateReveal();
     return v;
   }
-  /* ---------- 4. [deleted] comment ---------- */
-  function setupDeleted() {
-    var c = findComment("u/ShortTheStorm", "every hurricane, that's a free lunch"); if (!c) return;
-    var rep = c.querySelector(":scope > .replies");
-    if (!rep) { rep = el("div", "replies"); var acts = c.querySelector(":scope > .c-actions"); c.insertBefore(rep, acts ? acts.nextSibling : null); }
-    var d = el("div", "comment rx-deleted");
-    d.innerHTML = '<div class="c-head"><span class="avatar">?</span><span class="user">[deleted]</span><span class="time">· 3 hr. ago</span></div>' +
-      '<div class="c-body"><p><i>[removed]</i><span class="rx-show" tabindex="0" role="button">show</span></p></div>';
-    rep.insertBefore(d, rep.firstChild);
-    var s = d.querySelector(".rx-show");
-    function reveal() {
-      s.parentNode.innerHTML = "u/AllInOnInsurers: I shorted every insurer after Katrina with my entire savings. Free lunch, see you on the moon 🚀";
-      setTimeout(function () {
-        d.querySelector(".c-body").appendChild(el("span", "rx-suspended", "[account suspended: margin call]"));
-        d.querySelector(".c-body").appendChild(el("p", null, "<i style='color:#7c7c7c;font-size:12px'>Fun fact: firms that went bust are missing from our data too. That's survivorship bias.</i>"));
-      }, 1400);
-    }
-    s.addEventListener("click", reveal); s.addEventListener("keydown", function (e) { if (e.key === "Enter") reveal(); });
-  }
   /* ---------- 5. talking avatars + 10. hover cards ---------- */
   var PEOPLE = {
     "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "event samples, eligibility filters, Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
@@ -1263,7 +1239,7 @@
     on.parentNode.insertBefore(el("div", "rx-hint", "psst… try typing <i>storm</i> anywhere"), on.nextSibling);
   }
   function init() {
-    setupGlossary(); setupPoll(); setupReveal(); setupDeleted();
+    setupGlossary(); setupPoll(); setupReveal();
     setupAvatars(); setupCards(); setupDark(); setupTicker(); setupTyping(); setupBurst(); setupHint();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else setTimeout(init, 0);
