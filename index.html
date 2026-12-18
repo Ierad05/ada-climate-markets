@@ -141,7 +141,7 @@
     <article class="hit">
       <div class="src"><span class="ico" style="background:#20beff">K</span><div><b>Kaggle</b>kaggle.com › datasets › stock-market-dataset</div></div>
       <h2><a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Stock Market Dataset: daily prices of Nasdaq-listed stocks</a></h2>
-      <p>Daily prices of about 5,900 US stocks, used to measure how insurers and utilities moved around each disaster.</p>
+      <p>Daily prices of 5,830 US stocks, used to measure how insurers and utilities moved around each disaster.</p>
     </article>
 
     <article class="hit">
@@ -178,13 +178,18 @@
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timer = null, done = false;
 
-  function seen() { try { return sessionStorage.getItem("ada-seen") === "1"; } catch (e) { return false; } }
-  function mark() { try { sessionStorage.setItem("ada-seen", "1"); } catch (e) {} }
+  // "back_forward" when the visitor comes back with the browser's back arrow; "reload" or "navigate" otherwise
+  function cameBack() {
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      return nav ? nav.type === "back_forward" : false;
+    } catch (e) { return false; }
+  }
 
   function showResults() {
     if (done) return;
     done = true; clearTimeout(timer);
-    input.value = QUERY; mark();
+    input.value = QUERY;
     document.body.classList.add("done");
     requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("shown")));
   }
@@ -195,8 +200,8 @@
     else timer = setTimeout(showResults, 450);
   }
 
-
-  if (reduce || seen()) showResults();
+  // the animation plays on every visit and every reload; coming back from the thread shows the results directly
+  if (reduce || cameBack()) showResults();
   else timer = setTimeout(() => type(1), 500);
 }
 </script>
