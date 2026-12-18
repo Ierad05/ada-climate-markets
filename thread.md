@@ -667,8 +667,37 @@
 <tr><td style="padding:6px; border-bottom:1px solid #eee;">Does location matter?</td><td style="padding:6px; border-bottom:1px solid #eee;">Utilities in a hit state vs elsewhere, same disaster, 10 days</td><td style="padding:6px; border-bottom:1px solid #eee;">−0.64 points, p = 0.056 (insurers: +0.04, p = 0.93)</td><td style="padding:6px; border-bottom:1px solid #eee;">Borderline</td></tr>
 <tr><td style="padding:6px;">Is it getting worse?</td><td style="padding:6px;">Change of the insurer reaction per decade, 1980–2019</td><td style="padding:6px;">+0.04 points per decade, p = 0.90</td><td style="padding:6px;">No trend seen</td></tr>
 </table>
-<p>Not shorting.</p></div>
+</div>
 <div class="c-actions"><span>▲ <span class="score">1.1k</span> ▼</span><span>Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 25 min. ago</span></div>
+<div class="c-body">
+<p>Before anyone screenshots this table, a few caveats on top of the ones in OP's EDIT 2:</p>
+<p>1. Day 0 is NOAA's start date, not always the main hit. For Katrina, day 0 is the Florida landfall; Louisiana and the levees come two days later, exactly when insurers start to fall. So part of the reaction is spread over the window, which is one reason there's no jump on landfall day.</p>
+<p>2. We only know where a company has its headquarters and what it does <i>today</i> (its current industry code). A firm that changed business since the '80s, or writes its policies far from home, can end up in the wrong box.</p>
+<p>3. Our sample is not the whole market. Only 83 % of the stocks could be matched to an industry, and the overlap rule threw out almost half of the disasters, mostly spring storms. Merging overlapping storms instead of dropping them gives the same conclusions.</p>
+<p>4. Some choices we never varied: the length of the "normal behaviour" year, the $5 and trading filters, and windows longer than 20 days. Each variant means re-running the whole pipeline.</p>
+<p>5. Comparing with the market removes anything that moves the whole market. If a monster storm drags the entire market down, that part of the effect is gone from our numbers.</p>
+<p>That's why every result above says "suggestive" or "lead", never "proof". Full list in section 9 of the <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">notebook</a>.</p>
+</div>
+<div class="c-actions"><span>▲ <span class="score">517</span> ▼</span><span>Reply</span><span>Share</span></div>
+<div class="replies">
+<div class="comment">
+<div class="c-head"><span class="avatar photo a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 20 min. ago</span></div>
+<div class="c-body"><p>Fair. Still not shorting.</p></div>
+<div class="c-actions"><span>▲ <span class="score">846</span> ▼</span><span>Reply</span><span>Share</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ===================== END OF THREAD: AUTOMODERATOR ===================== -->
+<div class="comment automod">
+<div class="c-head"><span class="avatar a-mod">🤖</span><span class="user">u/AutoModerator</span><span class="flair flair-mod">MOD</span><span class="time">· 10 min. ago</span></div>
+<div class="c-body"><p><b>This thread is now archived.</b> Thanks everyone for keeping it civil, and for all the confidence intervals.</p>
+<p>Want to check the work? Code: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19">GitHub repo</a> · Full analysis: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">results.ipynb</a> · Data sources are listed in the sidebar.</p>
+<p style="font-size:13px; color:#555;">I am a bot, and this action was performed automatically. EPFL CS-401 Applied Data Analysis · Group 19.</p></div>
 </div>
 </div>
 </div>
