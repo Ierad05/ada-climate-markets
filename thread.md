@@ -1150,7 +1150,7 @@
   }
   /* ---------- 5. talking avatars + 10. hover cards ---------- */
   var PEOPLE = {
-    "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "event samples, eligibility filters, Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
+    "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "interactive figures of the disaster, stock-disaster filters, data story and Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
                   lines: ["sir, this is a casino", "short everything ", "wait, what's a confidence interval?", "OK nerds, you got me."] },
     "a-grid":   { name: "u/GridBull", real: "Lola", did: "SEC matching (CIK, sectors, HQ states), website design, figures", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
                   lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins."] },
