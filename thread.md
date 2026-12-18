@@ -57,7 +57,6 @@
   /* ---------- Flairs and users ---------- */
   .flair { display: inline-block; font-size: 11px !important; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #edeff1; color: #1c1c1c; margin-left: 6px; vertical-align: 1px; }
   .flair-q { background: #ff4500; color: #fff !important; }
-  .flair-dd { background: #0079d3; color: #fff !important; }
   .user { font-weight: 700; }
   .op { font-size: 11px !important; font-weight: 700; color: #0079d3 !important; margin-left: 4px; }
   .avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff !important; font-size: 12px !important; font-weight: 700; flex-shrink: 0; }
@@ -73,13 +72,11 @@
   #avatar-zoom { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.75); cursor: zoom-out; }
   #avatar-zoom.open { display: flex; }
   #avatar-zoom img { width: min(360px, 80vw); height: min(360px, 80vw); object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-  /* ---------- Charts and placeholder blocks ---------- */
+  /* ---------- Charts ---------- */
   .chart { border: 1px solid #edeff1; border-radius: 6px; padding: 6px; margin: 10px 0; background: #fff; }
   .chart iframe { display: block; width: 100%; border: none; }
   .chart-caption { font-size: 12px !important; color: #7c7c7c !important; padding: 4px 6px 2px; }
   .forum .post-body > p, .forum .c-body > p, .forum .c-body > ul { max-width: 78ch; }
-  .todo { border: 2px dashed #f2a900; background: #fffbea; border-radius: 6px; padding: 10px 12px; margin: 10px 0; font-size: 13px !important; color: #7a5b00 !important; }
-  .fill { background: #fff3a8; padding: 0 4px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 0.92em !important; }
   /* ---------- Post EDIT (verdict) ---------- */
   .edit { border-left: 4px solid #ff4500; background: #fff6f2; border-radius: 0 6px 6px 0; margin: 12px 0; }
   .edit > summary { list-style: none; cursor: pointer; padding: 10px 14px; font-weight: 700; color: #ff4500; }
@@ -97,8 +94,6 @@
   .c-actions { margin-left: 34px; padding: 2px 0; }
   .replies { margin-left: 12px; padding-left: 20px; border-left: 2px solid #edeff1; }
   .replies:hover { border-left-color: #0079d3; }
-  .downvoted .c-body { opacity: 0.5; }
-  .downvoted .c-actions .score { color: #7193ff !important; }
   .branch { border-top: 1px solid #edeff1; margin-top: 18px; padding-top: 4px; }
   /* ---------- "show the math" blocks ---------- */
   .math { background: #f6f7f8; border: 1px solid #edeff1; border-radius: 6px; margin: 8px 0; }
@@ -118,14 +113,13 @@
   .cast:last-child { border-bottom: none; }
   .cast-role { font-size: 12px !important; color: #555 !important; line-height: 1.35 !important; }
   .quote { border-left: 4px solid #c5c1ad; padding: 2px 10px !important; margin: 4px 0 8px 0 !important; color: #555 !important; font-size: 14px !important; }
-  /* ---------- AutoModerator (table of contents), awards, collapsed sub-threads ---------- */
+  /* ---------- AutoModerator (table of contents), collapsed sub-threads ---------- */
   html { scroll-behavior: smooth; }
   .branch { scroll-margin-top: 16px; }
   .automod { background: #f0f7ff; border: 1px solid #cfe3fb; border-radius: 6px; padding: 8px 10px 4px; margin-bottom: 4px; }
   .automod .toc a { white-space: nowrap; }
   .a-mod { background: #6b7c8f; }
   .flair-mod { background: #2e9e5b; color: #fff !important; }
-  .award { display: inline-block; font-size: 11px !important; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: #fff4d6; color: #8a6100 !important; border: 1px solid #f5dc9a; }
   .more { margin-top: 6px; }
   .more > summary { list-style: none; cursor: pointer; display: inline-block; font-size: 12px !important; font-weight: 700; color: #0079d3; margin-left: 34px; padding: 4px 10px; border: 1px solid #cfe3fb; border-radius: 999px; background: #f6faff; }
   .more > summary::-webkit-details-marker { display: none; }
@@ -293,13 +287,13 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
-<p>Then the stocks. I had <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">daily prices</a> for about 5,900 US stocks. I matched each one to its industry and headquarters with <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a>, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
+<p>Then the stocks. I had <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">daily prices</a> for 5,830 US stocks. I matched each one to its industry and headquarters with <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a>, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
 <p>1. Too little history: fewer than 120 normal trading days in the year before, so we can't learn how the stock usually behaves.</p>
 <p>2. Missing days in the 26 days around the disaster.</p>
 <p>3. Freshly listed: on the market for less than 6 months.</p>
 <p>4. Penny stocks: price under $5 a month before.</p>
 <p>5. Barely traded: no trades on more than 10 % of days.</p>
-<p>For insurers and utilities, that leaves <b>11,571</b> (stock, disaster) pairs out of 17,479, from 222 different companies. The early years suffer most: in the '80s there are only a handful of firms per disaster. Keep that in mind when we look at trends.</p>
+<p>For insurers and utilities, that leaves <b>11,571</b> (stock, disaster) pairs out of 17,479, from 222 different companies. The early years suffer most: in the '80s there are only a handful of firms per disaster. Keep that in mind when we look at trends. And three of the 116 disasters end up with no usable insurer at all, so the insurer tests run on 113 (29 hurricanes, 22 floods, 62 severe storms).</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="870"></iframe>
 <div class="chart-caption">Click through the eligibility filters; each tile represents up to 50 firm-disaster pairs. Hover over a tile to see the count, filter reason, and example stocks/events. Current sample: 17,479 pairs reduce to 11,571 (222 firms). Sources: <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">Kaggle stock prices</a>, <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC EDGAR</a>.</div>
@@ -389,7 +383,7 @@
 <p>But before you get excited: with only 29 hurricanes, a statistician would say p = 0.09. Not enough to be sure. And once you account for the fact that I tested three disaster types, it's even weaker.</p>
 <div class="chart">
 <iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
-<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type: use the menu to switch between insurers and utilities, and between all disasters, hurricanes, floods and severe storms. After hurricanes:−1.19 % for insurers and −0.65 % for utilities at day +20; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Shaded bands: 95 % confidence intervals across events.</div>
+<div class="chart-caption">Daily cumulative abnormal return (day −5 to +20) by sector and disaster type: use the menu to switch between insurers and utilities, and between all disasters, hurricanes, floods and severe storms. After hurricanes: −1.19 % for insurers and −0.65 % for utilities at day +20; main test (insurers, 10 days after hurricanes): −0.72 %, p = 0.09. Shaded bands: 95 % confidence intervals across events.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">1.8k</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -463,7 +457,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Because BMP counts every insurer as an independent bet. After a hurricane, all the insurers move together, so it sees nearly 1,300 (insurer, hurricane) pairs where there are really 29 storms. That's how you get −5.1.</p>
+<p>Because BMP counts every insurer as an independent bet. After a hurricane, all the insurers move together, so it sees about 1,270 (insurer, hurricane) pairs where there are really 29 storms. That's how you get −5.1.</p>
 <p>The Kolari–Pynnönen fix accounts for how much insurers move together. With it, the p-value goes from "basically zero" to <b>0.07</b>, almost exactly what the one-number-per-storm test gives (p = 0.09). Same data, honest count.</p>
 <details class="math">
 <summary>show the math</summary>
@@ -1018,7 +1012,7 @@
   /* only the cards are switched: the stormy page background and the banner stay as they are */
   html.rx-dark .main, html.rx-dark .sidebar { filter: invert(.92) hue-rotate(180deg); }
   html.rx-dark .main iframe, html.rx-dark .main img, html.rx-dark .main .avatar, html.rx-dark .sidebar .avatar,
-  html.rx-dark .main .award, html.rx-dark .main .flair, html.rx-dark .main .vpill.v-up, html.rx-dark .main .vpill.v-down { filter: invert(1) hue-rotate(180deg); }
+  html.rx-dark .main .flair, html.rx-dark .main .vpill.v-up, html.rx-dark .main .vpill.v-down { filter: invert(1) hue-rotate(180deg); }
   /* ticker links */
   .ticker b.rx-link { cursor: pointer; text-decoration: underline dotted; }
   /* downvote burst */
@@ -1186,8 +1180,8 @@
   }
   /* ---------- 5. talking avatars + 10. hover cards ---------- */
   var PEOPLE = {
-    "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "interactive figures of the disaster, stock-disaster filters, data story and Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
-                  lines: ["sir, this is a casino", "short everything ", "wait, what's a confidence interval?", "OK nerds, you got me."] },
+    "a-short":  { name: "u/ShortTheStorm", real: "Antoine", did: "interactive filter figures (disasters and stock–disaster pairs), data story and Katrina prologue", karma: "4.4k", cake: "Aug 29, 2005", bio: "Thinks every disaster is a trade. Learning, slowly.",
+                  lines: ["sir, this is a casino", "short everything", "wait, what's a confidence interval?", "OK nerds, you got me."] },
     "a-grid":   { name: "u/GridBull", real: "Lola", did: "SEC matching (CIK, sectors, HQ states), website design, figures", karma: "12.9k", cake: "Jan 1, 2001", bio: "Long utilities since birth. Never wrong, sometimes early.",
                   lines: ["Long utilities. Thank me later.", "Wrong side, bro.", "Downvote me, the grid always wins."] },
     "a-pandas": { name: "u/pandas_and_chill", real: "Ines", did: "NOAA and FEMA events pipeline, website design, easter eggs", karma: "31.0k", cake: "Mar 14, 2015", bio: "Finds the data, cleans the data, plots the data. Mostly cleans.",
