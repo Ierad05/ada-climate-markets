@@ -1139,8 +1139,15 @@
   function renderPoll(box, pick) {
     var counts = BASE.slice(); if (pick != null) counts[pick] += 1;
     var total = counts.reduce(function (a, b) { return a + b; }, 0);
+    // round down, then give the missing points to the largest remainders, so the shares add up to exactly 100 %
+    var raw = counts.map(function (c) { return 100 * c / total; });
+    var pcts = raw.map(Math.floor);
+    var left = 100 - pcts.reduce(function (a, b) { return a + b; }, 0);
+    raw.map(function (r, i) { return i; })
+       .sort(function (a, b) { return (raw[b] - pcts[b]) - (raw[a] - pcts[a]); })
+       .slice(0, left).forEach(function (i) { pcts[i] += 1; });
     box.querySelectorAll(".rx-opt").forEach(function (b, i) {
-      var pct = Math.round(100 * counts[i] / total);
+      var pct = pcts[i];
       b.querySelector(".pct").textContent = pick == null ? "" : pct + " %";
       b.classList.toggle("mine", pick === i);
       var bar = b.querySelector(".bar"); setTimeout(function () { bar.style.width = (pick == null ? 0 : pct) + "%"; }, 30);
