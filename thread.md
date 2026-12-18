@@ -508,11 +508,11 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 56 firms) vs the other insurers (50 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, <b>−0.5 %</b> after 20 days, while the other insurers drop to <b>−2.1 %</b>.</p>
+<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 58 firms) vs the other insurers (50 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, <b>−0.5 %</b> after 20 days, while the other insurers drop to <b>−2.1 %</b>.</p>
 <p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. The formal test over the 10 days after says the same: P&amp;C −0.54 %, the others −1.05 %, and the difference is far from significant (p = 0.39). But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −4.1 % to 0 % for the other insurers) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
 <div class="chart">
 <iframe src="assets/charts/pc_vs_other_insurers.html" height="440"></iframe>
-<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 56 firms) and for the other insurers (50 firms: life, health, surety and title). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
+<div class="chart-caption">Average cumulative abnormal return since day 0 after hurricanes, for property &amp; casualty insurers (SIC 6331, 58 firms) and for the other insurers (50 firms: life, health, surety and title). Shaded: 95 % interval across hurricanes. The bands overlap: the difference is not significant.</div>
 </div>
 </div>
 <div class="c-actions"><span>▲ <span class="score">210</span> ▼</span><span>Reply</span><span>Share</span></div>
