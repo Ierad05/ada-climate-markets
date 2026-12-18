@@ -243,7 +243,7 @@
 <div class="comment branch" id="where" data-kicker="WHERE STORMS HIT">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>Fair point. So how many disasters are we actually talking about? I checked: <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts and wildfires, which creep up over weeks or months, so there's no clean start date, plus winter storms and freezes, which are rare and don't really hit the homes and power grids we care about.</p>
+<p>Fair point. So how many disasters are we actually talking about? <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts and wildfires, which creep up over weeks or months, so there's no clean start date, plus winter storms and freezes, which are rare and don't really hit the homes and power grids we care about.</p>
 <p>So it's not one disaster, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_over_time.html" height="600"></iframe>
@@ -405,7 +405,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>I checked it all since I think it's indeed important to look at every type of disaster. None of these reactions is statistically significant, at least with the data I could find.</p>
+<p>Good point, so I ran every disaster type for both sectors. None of these reactions is statistically significant, at least with the data I could find.</p>
 <p>Overall, utilities show nothing (+0.10 %):</p>
 <ul>
 <li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.65 % at day +20), which is the opposite of what you suggested.</li>
@@ -584,7 +584,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Ok I checked. <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> tells me which states got a major disaster declaration for each disaster, and <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a> tell me where each company has its headquarters. So for the <i>same</i> disaster and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
+<p>Fine, let's split them. <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> tells me which states got a major disaster declaration for each disaster, and <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a> tell me where each company has its headquarters. So for the <i>same</i> disaster and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
 <p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 disasters, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. sigma_hat's chart below has all eight comparisons.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">488</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -624,7 +624,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 50 min. ago</span></div>
 <div class="c-body">
-<p>Ok I checked. One dot per disaster since 1980: how much insurers beat or missed the market in the 10 days after. Hover a dot for the disaster's name and cost, click the legend to hide a disaster type.</p>
+<p>Here's the whole history: one dot per disaster since 1980, how much insurers beat or missed the market in the 10 days after. Hover a dot for the disaster's name and cost, click the legend to hide a disaster type.</p>
 <p>Honestly? It's a cloud. Single disasters swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.90), already controlling for the fact that disasters got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. <b>The bill grew. The reaction to each disaster didn't.</b></p>
 <div class="chart">
 <iframe src="assets/charts/time_trend_chart.html" height="460"></iframe>
