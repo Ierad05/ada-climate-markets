@@ -222,7 +222,7 @@
 <div class="c-body"><p>I lived through it. My street was under eight feet of water for weeks. More than a thousand people died, and half my neighbors never came back. You guys are talking about "$200B of damage". For us, that was our homes. Just... remember that while you do your math.</p></div>
 <div class="c-actions"><span>▲ <span class="score">3.4k</span> ▼</span><span>Reply</span><span>Share</span></div>
 </div>
-<!-- ===================== BRANCH A ===================== -->
+<!-- ===================== BRANCH: ONE STORM ===================== -->
 <div class="comment branch" data-kicker="ONE STORM">
 <div class="c-head"><span class="avatar photo a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 5 hr. ago</span></div>
 <div class="c-body"><p>Wrong side, bro. Look at your own chart: utilities were already up 2% BEFORE it even hit Louisiana, and around +4% three weeks later. Your insurers? A little dip and they bounce back. They just raise premiums next year anyway. Long utilities. Thank me later.</p></div>
@@ -235,7 +235,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH B ===================== -->
+<!-- ===================== BRANCH: WHERE STORMS HIT ===================== -->
 <div class="comment branch" id="where" data-kicker="WHERE STORMS HIT">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
@@ -270,7 +270,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH C ===================== -->
+<!-- ===================== BRANCH: HOW WE TEST IT ===================== -->
 <div class="comment branch" id="method" data-kicker="HOW WE TEST IT">
 <div class="c-head"><span class="avatar photo a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body"><p>OK nerds, you got me. Katrina is one storm. But how do you even test this properly? Which disasters do you take, which stocks, and how do you know a drop is because of the storm and not just a bad day on Wall Street?</p></div>
@@ -377,7 +377,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH D (the core) ===================== -->
+<!-- ===================== BRANCH: THE RESULTS ===================== -->
 <div class="comment branch" id="results" data-kicker="THE RESULTS">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
@@ -521,9 +521,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH E2: SIZE ===================== -->
-<!-- Numbers: notebook 7.2 (largest disasters = top 10 % by cost, threshold $15B, CAR(0,+10), Welch test)
-     + cost regression within hurricanes (dose-response). Fill the .fill placeholders before publishing. -->
+<!-- ===================== BRANCH: DO THE MONSTERS MATTER? ===================== -->
 <div class="comment branch" id="size" data-kicker="DO THE MONSTERS MATTER?">
 <div class="c-head"><span class="avatar photo a-short">S</span><span class="user">u/ShortTheStorm</span><span class="op">OP</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body"><p>Wait, you're averaging Katrina with some $1B hailstorm in Kansas. Of course nothing shows up. The market doesn't care about small disasters, it cares about the monsters. Just look at the big ones.</p></div>
@@ -576,9 +574,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH F ===================== -->
-<!-- Numbers: geographic test of results (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
-     CHECK them against the table printed by make_story_figures --all before publishing. -->
+<!-- ===================== BRANCH: DOES LOCATION MATTER? ===================== -->
 <div class="comment branch" id="location" data-kicker="DOES LOCATION MATTER?">
 <div class="c-head"><span class="avatar photo a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body"><p>So my utilities did... nothing? After hurricanes they're even slightly down. Fine. But averages hide stuff: your averages mix a utility in Ohio with one whose power lines are literally underwater. Split them. The ones sitting in the storm's path HAVE to do worse.</p></div>
@@ -617,9 +613,7 @@
 </div>
 </div>
 </div>
-<!-- ===================== BRANCH G ===================== -->
-<!-- Numbers: results 6.5 outputs (CAR(0,+10), CAR ~ C(sector) + C(sector):decade + log_cost, SE clustered by event).
-     Constant panel: CHECK the exact slope in 6.6 before adding a number. -->
+<!-- ===================== BRANCH: IS IT GETTING WORSE? ===================== -->
 <div class="comment branch" id="time" data-kicker="IS IT GETTING WORSE?">
 <div class="c-head"><span class="avatar photo a-old">O</span><span class="user">u/OldDeskTrader</span><span class="tag tag-trader">Ex-trader</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body"><p>Last thing. In '92, Andrew put several insurers out of business and nobody saw it coming. Since then we got catastrophe models, cat bonds, way more reinsurance. So which is it: did the market learn to shrug storms off, or is it more nervous now that every season costs more?</p></div>
@@ -712,9 +706,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
 
 <!-- ===================== INTERACTIVE THREAD ===================== -->
-<!-- Paste at the very end of README.md, after the KaTeX scripts.
-     Votes, collapsible comments, working Share links, Reply joke, reading bar,
-     "online" counter, an easter egg. Nothing to change in the comments themselves. -->
 <style>
   /* votes: Reddit-style pill with outline arrows */
   .vpill { display: inline-flex; align-items: center; gap: 0; background: #eaedef; border-radius: 999px; padding: 0 2px;
@@ -948,9 +939,6 @@
 </script>
 
 <!-- ===================== EXTRAS: FUN & EASTER EGGS ===================== -->
-<!-- Paste at the very end of README.md, AFTER the INTERACTIVE THREAD block.
-     Glossary tooltips, poll + reveal, talking avatars, hover cards,
-     dark mode, clickable ticker, 'storm' easter egg, downvote burst. -->
 <style>
   /* shared floating tooltip (glossary + hover cards) */
   #rx-tip { position: absolute; z-index: 9996; max-width: 280px; background: #1c1c1c; color: #fff; font-size: 12.5px; line-height: 1.45;
@@ -1278,8 +1266,6 @@
 </script>
 
 <!-- ===================== JOIN BUTTON ===================== -->
-<!-- Paste at the very end of README.md, AFTER the EXTRAS block.
-     Makes the "Joined" button clickable: Joined ↔ Join, "Leave" on hover, remembered, with a toast. -->
 <style>
   .sub-join { cursor: pointer; user-select: none; border: 1.5px solid #0079d3; min-width: 64px; text-align: center;
               transition: background .15s, color .15s, border-color .15s, transform .1s; }
