@@ -192,20 +192,16 @@
 <summary>EDIT by OP, after reading the whole thread: my verdict (spoiler)</summary>
 <div class="edit-content">
 <p><b>EDIT 1 - TL;DR</b> (OP here: this is what I took away from all the comments below)</p>
-<ul>
-<li>Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.2 % after 20), and on average they <b>don't</b> bounce back. After floods and severe storms: nothing significant.</li>
-<li>Bigger hurricanes hit harder: each time a hurricane's cost doubles, insurers lose about 0.4 points more (p = 0.048). A lead, not proof.</li>
-<li>Utilities: no reaction on average. The ones based in the states that actually get hit do about 0.6 points worse than the others, but that's borderline.</li>
-<li>Shorting insurers from day 0 to day +20 after hurricanes would have made <b>+1.2 %</b> on average, CI [−0.06 %; +2.4 %], before costs. Over all disasters: +0.7 %, CI [−0.07 %; +1.4 %].</li>
-<li><b>Verdict:</b> Wall Street barely flinches. Hurricanes leave a small, slow mark on insurers, but not big enough to prove, and not big enough to trade. Not shorting.</li>
-</ul>
+<p>1. Insurers fall by about <b>0.7 %</b> against the market in the 10 trading days after a hurricane (−1.2 % after 20), and on average they don't bounce back. After floods and severe storms: nothing significant.</p>
+<p>2. Bigger hurricanes hit harder: each time a hurricane's cost doubles, insurers lose about <b>0.4 points</b> more (p = 0.048). A lead, not proof.</p>
+<p>3. Utilities: no reaction on average. The ones based in the states that actually get hit do about <b>0.6 points</b> worse than the others, but that's borderline.</p>
+<p>4. Shorting insurers from day 0 to day +20 after hurricanes would have made <b>+1.2 %</b> on average, CI [−0.06 %; +2.4 %], before costs. Over all disasters: +0.7 %, CI [−0.07 %; +1.4 %].</p>
+<p>5. Verdict: Wall Street barely flinches. Hurricanes leave a small, slow mark on insurers, but not big enough to prove, and not big enough to trade. Not shorting.</p>
 <p><b>EDIT 2 - Things the nerds told me to mention</b></p>
-<ul>
-<li>Only 29 hurricanes: an effect of this size is detected less than half the time. "Not significant" doesn't mean "nothing happens".</li>
-<li>Survivorship bias: the price data only has companies still listed in 2020. An insurer that went bankrupt after a big hurricane (Andrew put several out of business in 1992) is simply not in it, so the biggest losers are missing from our averages. The real drop is probably a bit bigger than what we measure.</li>
-<li>The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the hurricanes that hit during market crashes (Ike + Lehman in 2008, Michael + the October 2018 sell-off).</li>
-<li>A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</li>
-</ul>
+<p>1. Only 29 hurricanes: an effect of this size is detected less than half the time. "Not significant" doesn't mean "nothing happens".</p>
+<p>2. Survivorship bias: the price data only has companies still listed in 2020. An insurer that went bankrupt after a big hurricane (Andrew put several out of business in 1992) is simply not in it, so the biggest losers are missing from our averages. The real drop is probably a bit bigger than what we measure.</p>
+<p>3. The size of the drop depends on the model (−0.4 % with a fancier one) and shrinks without the hurricanes that hit during market crashes (Ike + Lehman in 2008, Michael + the October 2018 sell-off).</p>
+<p>4. A company's headquarters isn't where its business is: an insurer in Illinois can cover houses in Florida.</p>
 <p><b>EDIT 3</b> - Full DD here: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-19/blob/HEAD/results.ipynb">GitHub repo &amp; notebook</a>.</p>
 </div>
 </details>
@@ -217,7 +213,7 @@
 <div class="sort">Sort by: <b>Best</b> ▾</div>
 <div class="comment automod">
 <div class="c-head"><span class="avatar a-mod">🤖</span><span class="user">u/AutoModerator</span><span class="flair flair-mod">MOD</span><span class="time">· pinned</span></div>
-<div class="c-body"><p><b>Long thread, here's the map:</b></p>
+<div class="c-body"><p>Long thread, here's the map:</p>
 <p class="toc"><a href="#where">Where storms hit</a> <a href="#method">How we test it</a> <a href="#results">The results</a> <a href="#size">Do the monsters matter?</a> <a href="#location">Does location matter?</a> <a href="#time">Is it getting worse?</a> <a href="#verdict">OP's verdict</a></p>
 <p style="font-size:13px; color:#555;">Charts are interactive: hover, click, use the menus. "show the math" opens the formulas.</p></div>
 </div>
@@ -243,7 +239,7 @@
 <div class="comment branch" id="where" data-kicker="WHERE STORMS HIT">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>Fair point. So how many disasters are we actually talking about? <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are 403 of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts and wildfires, which creep up over weeks or months, so there's no clean start date, plus winter storms and freezes, which are rare and don't really hit the homes and power grids we care about.</p>
+<p>Fair point. So how many disasters are we actually talking about? <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a> tracks every billion-dollar disaster in the US since 1980, with its cost, and there are <b>403</b> of them. Look at the trend: about 3 a year in the '80s, more than 20 a year in the 2020s. In colour: the three types we can actually test (hurricanes, floods, severe storms), because they hit on a clear "day 0". In grey: droughts and wildfires, which creep up over weeks or months, so there's no clean start date, plus winter storms and freezes, which are rare and don't really hit the homes and power grids we care about.</p>
 <p>So it's not one disaster, it's hundreds, and they're getting more frequent. Enough to test properly.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_over_time.html" height="600"></iframe>
@@ -263,7 +259,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 4 hr. ago</span></div>
 <div class="c-body">
-<p>And where do they hit? I matched each of the 116 disasters we study to the states where <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (20 disasters) and Texas (18) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
+<p>And where do they hit? I matched each of the 116 disasters we study to the states where <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> declared a major disaster. No surprise: the Gulf coast is ground zero. Florida (<b>20</b> disasters) and Texas (<b>18</b>) get hit the most, then Alabama, Mississippi and Louisiana, mostly by hurricanes. The Plains and the Midwest come next (Missouri, Kentucky, the Dakotas), with tornadoes and floods. The West barely shows up, because its big disasters are wildfires and droughts, which we left out.</p>
 <p>Move the slider, and click any state to see which disasters hit it. From 18 disasters in the '80s to 42 in the 2010s, the map fills up. The 2000s are the hurricane decade on the Gulf coast (Katrina, Ivan, Wilma). In the 2010s the damage is spread wider: tornadoes and floods in the Plains, Sandy in the Northeast. And that matters for us, because a utility's power lines are where the storms are. An insurer can sell policies anywhere.</p>
 <div class="chart">
 <iframe src="assets/charts/disasters_by_state_panel.html" height="630"></iframe>
@@ -284,9 +280,9 @@
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>Disasters first. I started from <a href="https://www.ncei.noaa.gov/access/billions/">NOAA</a>'s 403 billion-dollar disasters and cut in three steps.</p>
-<p><b>1.</b> I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
-<p><b>2.</b> I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test, and winter storms and freezes are rare and off-topic: 215 left.</p>
-<p> <b>3.</b> When two disasters hit less than about five weeks apart, their reaction windows overlap and you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
+<p>1. I stopped at the end of 2019, so COVID doesn't mess everything up: 288 left.</p>
+<p>2. I kept only disasters that hit on a clear day (hurricanes, floods, severe storms). Droughts and wildfires creep up for months, so there's no "day 0" to test, and winter storms and freezes are rare and off-topic: 215 left.</p>
+<p>3. When two disasters hit less than about five weeks apart, their reaction windows overlap and you can't tell which one moved the stocks, so I kept only the costliest: <b>116 disasters</b>.</p>
 <p>That last step hurts (almost half the disasters go), mostly spring severe storms that come in waves. But mixing two shocks in one window would be worse.</p>
 <div class="chart">
 <iframe src="assets/charts/events_funnel.html" height="720"></iframe>
@@ -298,11 +294,11 @@
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>Then the stocks. I had <a href="https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset">daily prices</a> for about 5,900 US stocks. I matched each one to its industry and headquarters with <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a>, which worked for 4,850 of them. Then, for every (stock, disaster) pair, I threw out the ones I couldn't trust:</p>
-<p><b>1.</b> Too little history: fewer than 120 normal trading days in the year before, so we can't learn how the stock usually behaves.</p>
-<p><b>2.</b> Missing days in the 26 days around the disaster.</p>
-<p><b>3.</b> Freshly listed: on the market for less than 6 months.</p>
-<p><b>4.</b> Penny stocks: price under $5 a month before.</p>
-<p><b>5.</b> Barely traded: no trades on more than 10 % of days.</p>
+<p>1. Too little history: fewer than 120 normal trading days in the year before, so we can't learn how the stock usually behaves.</p>
+<p>2. Missing days in the 26 days around the disaster.</p>
+<p>3. Freshly listed: on the market for less than 6 months.</p>
+<p>4. Penny stocks: price under $5 a month before.</p>
+<p>5. Barely traded: no trades on more than 10 % of days.</p>
 <p>For insurers and utilities, that leaves <b>11,571</b> (stock, disaster) pairs out of 17,479, from 222 different companies. The early years suffer most: in the '80s there are only a handful of firms per disaster. Keep that in mind when we look at trends.</p>
 <div class="chart">
 <iframe src="assets/charts/pairs_funnel.html" height="870"></iframe>
@@ -317,7 +313,7 @@
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>And for the "bad day on Wall Street" part: think of the market as a class taking an exam every day. If the exam was hard and the whole class fell 2 %, an insurer that fell 2 % did nothing special. So for each stock, I first learn its habits over about a year before the storm: some stocks are nervous and overreact to the class, others barely move. That tells me what it <i>should</i> have done on any given day.</p>
-<p>The gap between what it did and what it should have done is the <b>abnormal return</b>. Add those gaps up over a window around the disaster: that's the <b>CAR</b>. Average it over all the insurers of a disaster, then over all the disasters: that's the <b>CAAR</b>, the number you'll see everywhere below. I leave a month gap before the disaster, so the "normal" behaviour can't already contain the disaster.</p>
+<p>The gap between what it did and what it should have done is the abnormal return. Add those gaps up over a window around the disaster: that's the CAR. Average it over all the insurers of a disaster, then over all the disasters: that's the CAAR, the number you'll see everywhere below. I leave a month gap before the disaster, so the "normal" behaviour can't already contain the disaster.</p>
 <div class="chart">
 <iframe src="assets/charts/windows_diagram.html" height="360"></iframe>
 <div class="chart-caption">Timeline for each disaster: the estimation window (about one year, 221 clean trading days that exclude other disasters) ends 30 days before day 0; the reaction is measured from 5 days before to 20 days after.</div>
@@ -344,7 +340,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>Exactly, and that's the trap most backtests fall into. A typical stock does move about ±1.3 % a day against the market, so one storm proves nothing. And the insurers of the same storm move together, so I don't count them separately: I average them into <b>one number per storm</b>, and test across storms. That leaves 29 hurricanes, not 1,270 "observations". Fewer, but honest.</p>
+<p>Exactly, and that's the trap most backtests fall into. A typical stock does move about ±1.3 % a day against the market, so one storm proves nothing. And the insurers of the same storm move together, so I don't count them separately: I average them into one number per storm, and test across storms. That leaves 29 hurricanes, not 1,270 "observations". Fewer, but honest.</p>
 <p>Then I ask: is the average across storms far enough from zero, given how much it varies from storm to storm? That's the t-test and the 95 % interval below. If the interval contains zero, I can't rule out that nothing happened. The main result: for insurers in the 10 days after hurricanes, the average is −0.72 %, t = −1.75, p = 0.09, and the 95 % interval (−1.57 % to +0.12 %) contains zero. Suggestive, not proof.</p>
 <details class="math">
 <summary>show the math</summary>
@@ -386,7 +382,10 @@
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 3 hr. ago</span></div>
 <div class="c-body">
 <p>OK, enough anecdotes. I ran the whole thing: 116 disasters since 1980, about a hundred insurers and a hundred utilities. For every disaster and every stock, I measured how much it beat or missed what the market predicted, then averaged everything by sector and disaster type.</p>
-<p>Three things jump out. <b>One:</b> nothing happens on landfall day. No crash, no panic. <b>Two:</b> after hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and −1.2 % after 20. <b>Three:</b> after floods and severe storms, basically nothing, for both sectors.</p>
+<p>Three things jump out.</p>
+<p>1. Nothing happens on landfall day. No crash, no panic.</p>
+<p>2. After hurricanes, insurers slowly slide: about <b>−0.7 %</b> against the market over the next 10 trading days, and <b>−1.2 %</b> after 20.</p>
+<p>3. After floods and severe storms, basically nothing, for both sectors.</p>
 <p>But before you get excited: with only 29 hurricanes, a statistician would say p = 0.09. Not enough to be sure. And once you account for the fact that I tested three disaster types, it's even weaker.</p>
 <div class="chart">
 <iframe src="assets/charts/sector_caar_explorer.html" height="580"></iframe>
@@ -406,11 +405,9 @@
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
 <p>Good point, so I ran every disaster type for both sectors. None of these reactions is statistically significant, at least with the data I could find.</p>
-<p>Overall, utilities show nothing (+0.10 %):</p>
-<ul>
-<li>For hurricanes it's slightly negative (−0.30 % at day +10, −0.65 % at day +20), which is the opposite of what you suggested.</li>
-<li>For floods (+0.37 %) and severe storms (+0.20 %) it's very slightly positive, so slightly we can't even exclude that it's just noise.</li>
-</ul>
+<p>Overall, utilities show nothing (<b>+0.10 %</b>):</p>
+<p>1. For hurricanes it's slightly negative (−0.30 % at day +10, −0.65 % at day +20), which is the opposite of what you suggested.</p>
+<p>2. For floods (<b>+0.37 %</b>) and severe storms (<b>+0.20 %</b>) it's very slightly positive, so slightly we can't even exclude that it's just noise.</p>
 <p>Same goes for insurers, for floods (−0.09 %) as well as severe storms (−0.20 %). Pick any of them in the menu of sigma_hat's chart above to see the curves.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">412</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -425,7 +422,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
-<p>I backtested all three trades, from landfall to 20 trading days later. Shorting insurers after hurricanes would have beaten the market by <b>+1.2 %</b> per storm on average, but the 95 % range goes from −0.06 % to +2.4 %. Going long utilities after hurricanes actually <i>lost</i> 0.65 %. And the combo (long utilities, short insurers) made only +0.5 % after hurricanes, range −1.1 % to +2.1 %: worse than shorting insurers alone, because utilities dropped too.</p>
+<p>I backtested all three trades, from landfall to 20 trading days later. Shorting insurers after hurricanes would have beaten the market by <b>+1.2 %</b> per storm on average, but the 95 % range goes from −0.06 % to +2.4 %. Going long utilities after hurricanes actually <i>lost</i> 0.65 %. And the combo (long utilities, short insurers) made only <b>+0.5 %</b> after hurricanes, range −1.1 % to +2.1 %: worse than shorting insurers alone, because utilities dropped too.</p>
 <p>Funny thing: over all 116 disasters, the combo is the best of the three (+0.8 %, range 0.0 % to +1.6 %). But it leans on the utility numbers, and I don't trust those (see my placebo below).</p>
 <p>And all of that is before trading costs and borrowing fees, these are returns <i>relative</i> to the market (so you'd have to hedge it), and you'd get only 29 hurricane trades in 40 years. Not a free lunch. A free snack, maybe.</p>
 <div class="chart">
@@ -441,7 +438,7 @@
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 2 hr. ago</span></div>
 <div class="c-body">
 <p>Before anyone opens a position: is the −0.7 % (insurers, 10 days after hurricanes) even real, or just noise? Stocks move every day for a hundred reasons. So I ran a placebo. I took every disaster, moved it to a random date of the same year with no disaster nearby, and re-ran the <i>exact</i> same analysis. 200 times.</p>
-<p>If our method invents effects, the fake dates should look just as bad as the real ones. They don't. Read the chart like this: each bar counts fake runs, i.e. how many of the 200 fake-date analyses gave a result of that size. Most land between −1.7 and +1.7. The red line is the result with the real hurricanes (t = −1.75): only 9 fake runs out of 200, about 1 in 20, are as extreme. So the dip after hurricanes is probably not pure luck. But "1 in 20" is right at the edge, and the effect gets smaller if you drop the storms that hit during a market crash (Ike + Lehman, 2008). Suggestive, not proof.</p>
+<p>If our method invents effects, the fake dates should look just as bad as the real ones. They don't. Read the chart like this: each bar counts fake runs, i.e. how many of the 200 fake-date analyses gave a result of that size. Most land between −1.7 and +1.7. The red line is the result with the real hurricanes (t = −1.75): only <b>9 fake runs out of 200</b>, about 1 in 20, are as extreme. So the dip after hurricanes is probably not pure luck. But "1 in 20" is right at the edge, and the effect gets smaller if you drop the storms that hit during a market crash (Ike + Lehman, 2008). Suggestive, not proof.</p>
 <div class="chart">
 <iframe src="assets/charts/placebo_insurers_cyclones.html" height="440"></iframe>
 <div class="chart-caption">Test statistic of insurers after hurricanes (CAR over the 10 days after day 0): real disasters (red line) vs 200 random dates without any disaster. Orange bars: fake runs at least as extreme as the real one in either direction (|t| ≥ 1.75). None happened to land above +1.75, which is why they are all on the left.</div>
@@ -481,7 +478,9 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 58 min. ago</span></div>
 <div class="c-body">
-<p>Two more checks that don't care about the average at all. Stock returns have extreme days, and a few big losers can drag an average down on their own, so these tests only look at signs and rankings. <b>Sign test:</b> on a normal day, about 49 % of insurers beat the market. After hurricanes, 45 % do. That's fewer, but not clearly fewer (p = 0.23). <b>Rank test:</b> p = 0.53.</p>
+<p>Two more checks that don't care about the average at all. Stock returns have extreme days, and a few big losers can drag an average down on their own, so these tests only look at signs and rankings.</p>
+<p>1. Sign test: on a normal day, about 49 % of insurers beat the market. After hurricanes, <b>45 %</b> do. That's fewer, but not clearly fewer (p = 0.23).</p>
+<p>2. Rank test: p = 0.53.</p>
 <p>So more insurers than usual end up below the market: the drop is shared, it's not just a few big losers. But the gap is small, and once you account for insurers moving together, these tests can't confirm it either. (After floods it's the opposite: most insurers actually go up, and the slightly negative average comes from a few big losers.)</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">341</span> ▼</span><span>Reply</span><span>Share</span></div>
@@ -509,7 +508,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 56 firms) vs the other insurers (50 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, −0.5 % after 20 days, while the other insurers drop to −2.1 %.</p>
+<p>Good call, so I split them by industry code: property &amp; casualty insurers (SIC 6331, 56 firms) vs the other insurers (50 firms: life, health, surety and title insurers). Plot twist: it's the <i>other way around</i>. After hurricanes, the P&amp;C insurers barely move, <b>−0.5 %</b> after 20 days, while the other insurers drop to <b>−2.1 %</b>.</p>
 <p>My guess: P&amp;C insurers are reinsured, and everyone knows they'll hike premiums after a big storm, like you said earlier. The formal test over the 10 days after says the same: P&amp;C −0.54 %, the others −1.05 %, and the difference is far from significant (p = 0.39). But don't build a trade on it: both ranges include zero (−1.5 % to +0.5 % for P&amp;C, −4.1 % to 0 % for the other insurers) and they overlap almost everywhere, so with 29 hurricanes we can't really tell the groups apart.</p>
 <div class="chart">
 <iframe src="assets/charts/pc_vs_other_insurers.html" height="440"></iframe>
@@ -533,8 +532,8 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Fair, so I took the top 10 % by cost: every disaster above <b>$15B</b>. That gives 12 monsters, 11 hurricanes plus the 1993 Midwest floods. I fixed that cutoff <i>before</i> looking at the results, so I couldn't move it until it gave a nice answer.</p>
-<p>Over the 10 days after, insurers lose <b>−0.57 %</b> against the market after a monster, against −0.28 % after the other 101 disasters. Bigger, but the gap is nowhere near significant (p = 0.70). Utilities: same story (p = 0.22). Look at the bars: Harvey and Michael sink insurers by 3–4 %, but Hugo and the '93 floods push them <i>up</i>. Twelve storms that disagree that much won't settle anything.</p>
+<p>Fair, so I took the top 10 % by cost: every disaster above $15B. That gives 12 monsters, 11 hurricanes plus the 1993 Midwest floods. I fixed that cutoff <i>before</i> looking at the results, so I couldn't move it until it gave a nice answer.</p>
+<p>Over the 10 days after, insurers lose <b>−0.57 %</b> against the market after a monster, against <b>−0.28 %</b> after the other 101 disasters. Bigger, but the gap is nowhere near significant (p = 0.70). Utilities: same story (p = 0.22). Look at the bars: Harvey and Michael sink insurers by 3–4 %, but Hugo and the '93 floods push them <i>up</i>. Twelve storms that disagree that much won't settle anything.</p>
 <div class="chart">
 <iframe src="assets/charts/largest_disasters.html" height="440"></iframe>
 <div class="chart-caption">Insurers' return against the market over days 0 to +10 for the 12 disasters above $15B (top 10 % of the 116 by cost, 2024 USD), costliest at the top. Lines: average over these 12 (−0.57 %) and over the 101 others (−0.28 %). Welch test of the difference: p = 0.70 for insurers, p = 0.22 for utilities.</div>
@@ -546,8 +545,12 @@
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 55 min. ago</span></div>
 <div class="c-body">
 <p>Don't throw OP's idea away yet. With 12 events, that test can only spot a <i>huge</i> gap, it can't rule out a moderate one. And the "monster" group mixes 11 hurricanes with a flood, which is apples and oranges.</p>
-<p>So instead of a cutoff, I used the cost of every hurricane, as a sliding scale. And there something shows up: <b>each time a hurricane's cost doubles, insurers lose about 0.4 points more</b> against the market (−0.39, 95 % CI [−0.78; −0.004], p = 0.048, 29 hurricanes). The four costliest hurricanes in our data (Katrina, Harvey, Sandy, Andrew) are all followed by a drop.</p>
-<p>Two checks. If I drop the 2 hurricanes whose window was hit by a market shock (an extreme market move, or a crisis like Lehman during Ike), the slope barely moves: −0.38 (p = 0.06). If I give more weight to the storms where we observe many insurers, it gets steeper: −0.45 (p = 0.008). And it's not just costs growing over time: without controlling for the decade, −0.37 (p = 0.01). One honest caveat: nobody planned this test, and once I correct for the 8 regressions I tried, p becomes about 0.38. And nothing like it for floods, severe storms or utilities.</p>
+<p>So instead of a cutoff, I used the cost of every hurricane, as a sliding scale. And there something shows up: each time a hurricane's cost doubles, insurers lose about <b>0.4 points</b> more against the market (−0.39, 95 % CI [−0.78; −0.004], p = 0.048, 29 hurricanes). The four costliest hurricanes in our data (Katrina, Harvey, Sandy, Andrew) are all followed by a drop.</p>
+<p>Three checks:</p>
+<p>1. If I drop the 2 hurricanes whose window was hit by a market shock (an extreme market move, or a crisis like Lehman during Ike), the slope barely moves: −0.38 (p = 0.06).</p>
+<p>2. If I give more weight to the storms where we observe many insurers, it gets steeper: −0.45 (p = 0.008).</p>
+<p>3. It's not just costs growing over time: without controlling for the decade, −0.37 (p = 0.01).</p>
+<p>One honest caveat: nobody planned this test, and once I correct for the 8 regressions I tried, p becomes about 0.38. And nothing like it for floods, severe storms or utilities.</p>
 <p>It makes sense: the market prices real losses, and most "billion-dollar" disasters are just too small to dent a listed insurer. That would also explain why the average in the results branch is so small.</p>
 <details class="math">
 <summary>show the math</summary>
@@ -585,15 +588,16 @@
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
 <p>Fine, let's split them. <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a> tells me which states got a major disaster declaration for each disaster, and <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC filings</a> tell me where each company has its headquarters. So for the <i>same</i> disaster and the <i>same</i> sector, I compare the firms at home in a hit state with all the others. Anything national (interest rates, a bad day on Wall Street) hits both groups the same way and cancels out.</p>
-<p><b>Utilities: you're half right.</b> The ones headquartered in a hit state do <b>0.64 points worse</b> over the 10 days after the storm (73 disasters, p = 0.056), and 0.83 points worse after hurricanes. <b>Insurers: nothing at all</b>, +0.04 points, p = 0.93. sigma_hat's chart below has all eight comparisons.</p>
+<p>Utilities: you're half right. The ones headquartered in a hit state do <b>0.64 points</b> worse over the 10 days after the storm (73 disasters, p = 0.056), and 0.83 points worse after hurricanes. Insurers: nothing at all, <b>+0.04 points</b>, p = 0.93. sigma_hat's chart below has all eight comparisons.</p>
 </div>
 <div class="c-actions"><span>▲ <span class="score">488</span> ▼</span><span>Reply</span><span>Share</span></div>
 <div class="replies">
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 1 hr. ago</span></div>
 <div class="c-body">
-<p>Two things before anyone celebrates. <b>One:</b> a headquarters is not where the assets are. An insurer in Hartford can write half its home policies in Florida, so "HQ in the hit state" says almost nothing about its losses. That's why insurers show no gap. Utilities are different: their wires and plants are mostly in their home state, so for them the test actually means something.</p>
-<p><b>Two:</b> I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 disasters (mostly hail storms) have no <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a>-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same disaster, the bias we found for utilities in the placebo should mostly cancel out (that is our guess, we did not test it). So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
+<p>Two things before anyone celebrates.</p>
+<p>1. A headquarters is not where the assets are. An insurer in Hartford can write half its home policies in Florida, so "HQ in the hit state" says almost nothing about its losses. That's why insurers show no gap. Utilities are different: their wires and plants are mostly in their home state, so for them the test actually means something.</p>
+<p>2. I ran 8 comparisons here, and the best one is p = 0.056. That's borderline, not proof. And 17 disasters (mostly hail storms) have no <a href="https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2">FEMA</a>-declared state, so they can't enter this test at all. The good news: since this compares utilities with utilities in the same disaster, the bias we found for utilities in the placebo should mostly cancel out (that is our guess, we did not test it). So of all our utility results, this is the one I'd trust most. Every bar below crosses zero, but the utility diamonds all sit on the negative side.</p>
 <div class="chart">
 <iframe src="assets/charts/state_exposure_delta.html" height="440"></iframe>
 <div class="chart-caption">Extra return over the 10 days after the disaster of firms headquartered in a hit state, compared with the same sector elsewhere in the same disaster. Diamond: estimate; bar: 95 % interval.</div>
@@ -625,7 +629,7 @@
 <div class="c-head"><span class="avatar photo a-pandas">P</span><span class="user">u/pandas_and_chill</span><span class="tag tag-data">Data</span><span class="time">· 50 min. ago</span></div>
 <div class="c-body">
 <p>Here's the whole history: one dot per disaster since 1980, how much insurers beat or missed the market in the 10 days after. Hover a dot for the disaster's name and cost, click the legend to hide a disaster type.</p>
-<p>Honestly? It's a cloud. Single disasters swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.90), already controlling for the fact that disasters got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. <b>The bill grew. The reaction to each disaster didn't.</b></p>
+<p>Honestly? It's a cloud. Single disasters swing the sector by several points in both directions, and the line through it is flat: <b>+0.04 points per decade</b> (p = 0.90), already controlling for the fact that disasters got more expensive. Remember my chart at the top: we went from about 3 billion-dollar disasters a year to more than 20. The bill grew. The reaction to each disaster didn't.</p>
 <div class="chart">
 <iframe src="assets/charts/time_trend_chart.html" height="460"></iframe>
 <div class="chart-caption">Return of the insurer portfolio against the market over the 10 days after each disaster, 1980–2019. Colour: disaster type. Solid line: trend over all insurers (at the median disaster cost). Dashed: only the insurers listed over the whole period (exploratory).</div>
@@ -636,7 +640,7 @@
 <div class="comment">
 <div class="c-head"><span class="avatar photo a-sigma">Σ</span><span class="user">u/sigma_hat</span><span class="tag tag-stats">Stats</span><span class="time">· 45 min. ago</span></div>
 <div class="c-body">
-<p>"Flat" means "we can't see a change", not "nothing changed". 116 disasters over 40 years, with only a handful of insurers per storm in the '80s (the $5 rule from earlier), is not much to see a trend. What the data does say: a change of more than about 2.5 points over the four decades is unlikely. Utilities: flat too (−0.17 points per decade, p = 0.45). And across all disaster types together, bigger ones don't clearly hit harder (p = 0.40 for insurers). Within hurricanes it's a different story, see <a href="#size">the monsters branch</a>.</p>
+<p>"Flat" means "we can't see a change", not "nothing changed". 116 disasters over 40 years, with only a handful of insurers per storm in the '80s (the $5 rule from earlier), is not much to see a trend. What the data does say: a change of more than about 2.5 points over the four decades is unlikely. Utilities: flat too (<b>−0.17 points per decade</b>, p = 0.45). And across all disaster types together, bigger ones don't clearly hit harder (p = 0.40 for insurers). Within hurricanes it's a different story, see <a href="#size">the monsters branch</a>.</p>
 <p>One hint in OldDeskTrader's direction: if I keep only the insurers listed over the whole period (the dashed line), the drop does get stronger over time. But that's a small group of survivors, and remember that firms which went under aren't in our data at all. Exploratory, not a result.</p>
 <details class="math">
 <summary>show the math</summary>
@@ -954,6 +958,7 @@
   #rx-tip.show { opacity: 1; }
   #rx-tip b { color: #ffd166; }
   .gloss { border-bottom: 1.5px dotted #0079d3; cursor: help; }
+  .gloss:not(.pv) { font-weight: 700; }
   .gloss.pv { border-bottom-color: #d93a00; }
   /* hover card */
   #rx-tip.card { background: #fff; color: #1c1c1c; border: 1px solid #e2e4e6; width: 250px; padding: 12px; }
