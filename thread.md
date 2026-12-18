@@ -577,7 +577,7 @@
 </div>
 </div>
 <!-- ===================== BRANCH F ===================== -->
-<!-- Numbers: geographic test of results_P3 (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
+<!-- Numbers: geographic test of results (6.6), CAR(0,+10), event fixed effects, SE clustered by event.
      CHECK them against the table printed by make_story_figures --all before publishing. -->
 <div class="comment branch" id="location" data-kicker="DOES LOCATION MATTER?">
 <div class="c-head"><span class="avatar photo a-grid">G</span><span class="user">u/GridBull</span><span class="tag tag-bull">Long utilities</span><span class="time">· 2 hr. ago</span></div>
@@ -618,7 +618,7 @@
 </div>
 </div>
 <!-- ===================== BRANCH G ===================== -->
-<!-- Numbers: results_P3 6.5 outputs (CAR(0,+10), CAR ~ C(sector) + C(sector):decade + log_cost, SE clustered by event).
+<!-- Numbers: results 6.5 outputs (CAR(0,+10), CAR ~ C(sector) + C(sector):decade + log_cost, SE clustered by event).
      Constant panel: CHECK the exact slope in 6.6 before adding a number. -->
 <div class="comment branch" id="time" data-kicker="IS IT GETTING WORSE?">
 <div class="c-head"><span class="avatar photo a-old">O</span><span class="user">u/OldDeskTrader</span><span class="tag tag-trader">Ex-trader</span><span class="time">· 1 hr. ago</span></div>
