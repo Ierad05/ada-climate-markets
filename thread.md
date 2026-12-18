@@ -1217,7 +1217,8 @@
       u.tabIndex = 0;
       hover(u, function () {
         var av = document.querySelector(".avatar." + key); var letter = av ? av.textContent : "?";
-        return '<div class="rx-card-top"><span class="avatar ' + key + '">' + letter + '</span><div><div class="rx-card-name">' + p.name +
+        var photo = av && av.classList.contains("photo") ? " photo" : "";
+        return '<div class="rx-card-top"><span class="avatar' + photo + ' ' + key + '">' + letter + '</span><div><div class="rx-card-name">' + p.name +
           '</div><div class="rx-card-role">' + (roles[p.name] || "Member of r/ClimateTrades") + '</div></div></div>' +
           '<div class="rx-card-stats"><div><b>' + p.karma + '</b>karma</div><div><b>' + p.cake + '</b>cake day</div></div>' +
           '<div class="rx-card-bio">' + p.bio + '</div>' +
